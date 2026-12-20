@@ -251,3 +251,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .card .checks li::before, .checks li::before { background: none; height: .4rem; width: .7rem; left: .2rem; top: .5em; }
 .lesson > *, .split > *, .io > *, .compare > *, .cards > * { min-width: 0; }
 @media (max-width: 47.99rem) { figure.fig.wide figcaption::before { content: "옆으로 밀어 전체 보기 · "; font-weight: 700; color: var(--accent); } }
+/* case study extras */
+.hero-btns { margin-top: var(--s-8); display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-ghost { border-color: var(--line); background: var(--bg); color: var(--text); }
+@media (hover: hover) { .btn-primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--text)); } .btn-ghost:hover { border-color: var(--text-muted); } }
+.inline-link { color: var(--accent); font-weight: 600; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.video video { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; }
+.video-cap { margin-top: var(--s-2); font-size: .875rem; color: var(--text-muted); }

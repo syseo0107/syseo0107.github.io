@@ -435,6 +435,7 @@
   /* lesson examples */
   .lesson-list { display: grid; gap: var(--s-4); }
   @media (min-width: 48rem) { .lesson-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 80rem) { .lesson-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .lesson-card {
     display: flex; flex-direction: column; gap: var(--s-2); height: 100%;
     padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
@@ -853,6 +854,7 @@
             <div><dt>결과물</dt><dd>배포된 개인 또는 팀 웹 서비스</dd></div>
             <div><dt>운영 이력</dt><dd>구름 · 생성형 AI 활용 프로덕트 디자인 및 FE개발 실무 (2025.06 – 2025.10)</dd></div>
             <div><dt>교안 예시</dt><dd><a class="inline-link" href="/lessons/vibe-coding/">바이브코딩 활용 · 비개발자 3시간 과정</a></dd></div>
+            <div><dt>교육 사례</dt><dd><a class="inline-link" href="/cases/supermarket-ai-helper/">동네 슈퍼 AI 발주 도우미 프로토타입</a></dd></div>
           </dl>
         </article>
         <article class="course">
@@ -901,6 +903,7 @@
             <div><dt>권장 시수</dt><dd>특강 3시간, 멘토링 회차당 2시간</dd></div>
             <div><dt>주요 내용</dt><dd>아이템 발굴, 비즈니스 모델 캔버스, MVP 기획·사업화 전략, IR 피치덱</dd></div>
             <div><dt>결과물</dt><dd>BMC, MVP 기획서, 피치덱 초안</dd></div>
+            <div><dt>교육 사례</dt><dd><a class="inline-link" href="/cases/supermarket-ai-helper/">공공 AI 공모전 출품작 · 동네 슈퍼 AI 발주 도우미</a></dd></div>
           </dl>
         </article>
         <article class="course">
@@ -922,8 +925,8 @@
   <section id="lessons" class="band" aria-labelledby="lessons-h">
     <div class="wrap sec">
       <div class="sec-head">
-        <h2 id="lessons-h">교안 예시</h2>
-        <p>실제 강의 제안에 넣은 교안입니다. 수업이 어떤 흐름으로 진행되는지 미리 확인해 보세요.</p>
+        <h2 id="lessons-h">교안 예시와 교육 사례</h2>
+        <p>실제 강의 제안에 넣은 교안과, 수업 실습으로 그대로 쓰는 제작 사례입니다. 수업이 어떤 흐름으로 진행되는지 미리 확인해 보세요.</p>
       </div>
       <ul class="lesson-list">
         <li>
@@ -940,6 +943,14 @@
             <span class="lc-title">Claude Code로 만드는 LangGraph 멀티 에이전트</span>
             <span class="lc-desc">사내 문의 챗봇(도구 호출 슈퍼바이저)과 자동 조사 보고서 파이프라인(플래닝 슈퍼바이저)을 시연합니다.</span>
             <span class="lc-go">교안 보기</span>
+          </a>
+        </li>
+        <li id="cases">
+          <a class="lesson-card" href="/cases/supermarket-ai-helper/">
+            <span class="lc-meta">교육 사례 · 공공 AI 공모전 출품 프로토타입</span>
+            <span class="lc-title">동네 슈퍼 AI 발주 도우미</span>
+            <span class="lc-desc">Muse와 Claude Code로 기획부터 웹 프로토타입·샘플 데이터·시연 영상까지 완성한 과정을 4회 실습 과정으로 풀어냅니다.</span>
+            <span class="lc-go">사례 보기</span>
           </a>
         </li>
       </ul>
