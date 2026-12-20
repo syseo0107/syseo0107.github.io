@@ -447,6 +447,10 @@
   .lc-title { font-family: var(--font-display); font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
   .lc-desc { font-size: 0.9375rem; color: var(--text-muted); }
   .lc-go { margin-top: auto; padding-top: var(--s-3); font-weight: 700; color: var(--accent); }
+  .lc-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin-top: auto; }
+  .lc-links .lc-go { display: inline-flex; align-items: center; min-height: 44px; padding-top: var(--s-2); text-decoration: none; text-underline-offset: 3px; }
+  .lc-links .lc-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  @media (hover: hover) { .lesson-card--multi:hover { border-color: var(--line); } .lesson-card--multi:hover .lc-go { text-decoration: none; } .lesson-card--multi .lc-links .lc-go:hover { text-decoration: underline; } }
   .inline-link { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
 
   /* contact band */
@@ -854,7 +858,7 @@
             <div><dt>결과물</dt><dd>배포된 개인 또는 팀 웹 서비스</dd></div>
             <div><dt>운영 이력</dt><dd>구름 · 생성형 AI 활용 프로덕트 디자인 및 FE개발 실무 (2025.06 – 2025.10)</dd></div>
             <div><dt>교안 예시</dt><dd><a class="inline-link" href="/lessons/vibe-coding/">바이브코딩 활용 · 비개발자 3시간 과정</a></dd></div>
-            <div><dt>교육 사례</dt><dd><a class="inline-link" href="/cases/supermarket-ai-helper/">동네 슈퍼 AI 발주 도우미 프로토타입</a></dd></div>
+            <div><dt>교육 사례</dt><dd><a class="inline-link" href="/cases/supermarket-ai-helper/">동네 슈퍼 AI 발주 도우미 프로토타입</a> · <a class="inline-link" href="/cases/supermarket-ai-helper/demo/">개선판 대시보드</a></dd></div>
           </dl>
         </article>
         <article class="course">
@@ -903,7 +907,7 @@
             <div><dt>권장 시수</dt><dd>특강 3시간, 멘토링 회차당 2시간</dd></div>
             <div><dt>주요 내용</dt><dd>아이템 발굴, 비즈니스 모델 캔버스, MVP 기획·사업화 전략, IR 피치덱</dd></div>
             <div><dt>결과물</dt><dd>BMC, MVP 기획서, 피치덱 초안</dd></div>
-            <div><dt>교육 사례</dt><dd><a class="inline-link" href="/cases/supermarket-ai-helper/">공공 AI 공모전 출품작 · 동네 슈퍼 AI 발주 도우미</a></dd></div>
+            <div><dt>교육 사례</dt><dd><a class="inline-link" href="/cases/supermarket-ai-helper/">공공 AI 공모전 출품작 · 동네 슈퍼 AI 발주 도우미</a> · <a class="inline-link" href="/cases/supermarket-ai-helper/demo/">개선판 대시보드</a></dd></div>
           </dl>
         </article>
         <article class="course">
@@ -946,12 +950,15 @@
           </a>
         </li>
         <li id="cases">
-          <a class="lesson-card" href="/cases/supermarket-ai-helper/">
+          <div class="lesson-card lesson-card--multi">
             <span class="lc-meta">교육 사례 · 공공 AI 공모전 출품 프로토타입</span>
             <span class="lc-title">동네 슈퍼 AI 발주 도우미</span>
-            <span class="lc-desc">Muse와 Claude Code로 기획부터 웹 프로토타입·샘플 데이터·시연 영상까지 완성한 과정을 4회 실습 과정으로 풀어냅니다.</span>
-            <span class="lc-go">사례 보기</span>
-          </a>
+            <span class="lc-desc">Muse와 Claude Code로 기획부터 웹 프로토타입·샘플 데이터·시연 영상까지 완성한 과정을 4회 실습 과정으로 풀어냅니다. 제출 후 차트를 더한 개선판 대시보드도 직접 써 볼 수 있어요.</span>
+            <span class="lc-links">
+              <a class="lc-go" href="/cases/supermarket-ai-helper/">사례 보기</a>
+              <a class="lc-go" href="/cases/supermarket-ai-helper/demo/">개선판 대시보드 써 보기</a>
+            </span>
+          </div>
         </li>
       </ul>
     </div>
