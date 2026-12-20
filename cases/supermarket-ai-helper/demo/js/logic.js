@@ -141,7 +141,9 @@
       stock, perishable, coverDays, safety, need: Math.max(0, need), qty,
       packs: qty / it.주문묶음,
       extra: qty - Math.max(0, need), // 묶음 단위 때문에 더 들어오는 양
-      stockoutRisk: stock < fc.value,
+      // 화면에는 반올림한 예상치가 보이므로, 같은 숫자로 판정해야 "재고 20 · 예상 20인데 품절 위험" 같은 모순이 없습니다.
+      stockoutRisk: stock < fc.expected,
+      tight: stock >= fc.expected && stock < fc.value, // 반올림하면 같지만 실제로는 살짝 모자람
     };
   }
 

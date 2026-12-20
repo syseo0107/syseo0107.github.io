@@ -4,6 +4,7 @@
   const L = window.Logic;
   const data = L.loadData(window.SAMPLE_CSV);
   const $ = (id) => document.getElementById(id);
+  const escTip = (s) => esc(esc(s)); // data-tip은 innerHTML로 다시 그려지므로 한 번 더 이스케이프
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const SUPS = data.suppliers.map((s) => s.공급처);
   const SUP_INFO = Object.fromEntries(data.suppliers.map((s) => [s.공급처, s]));
@@ -73,7 +74,7 @@
       return `<tr>
         <th scope="row">${esc(r.item.품목명)}</th>
         <td>${spark(r.history)}</td>
-        <td><div class="bar" tabindex="0" data-tip="${esc(r.item.품목명)}<br>내일 예상 <b>${r.expected}${esc(r.item.단위)}</b><br>지난 14일 하루 평균 ${r.avg14.toFixed(1)}${esc(r.item.단위)}" aria-label="${esc(r.item.품목명)} 내일 예상 ${r.expected}${esc(r.item.단위)}, 지난 14일 하루 평균 ${r.avg14.toFixed(1)}">
+        <td><div class="bar" tabindex="0" data-tip="${escTip(r.item.품목명)}<br>내일 예상 <b>${r.expected}${esc(r.item.단위)}</b><br>지난 14일 하루 평균 ${r.avg14.toFixed(1)}${esc(r.item.단위)}" aria-label="${esc(r.item.품목명)} 내일 예상 ${r.expected}${esc(r.item.단위)}, 지난 14일 하루 평균 ${r.avg14.toFixed(1)}">
           <span class="bar__track"><span class="bar__fill" style="width:${(r.value / max) * 100}%"></span><i class="bar__avg" style="left:${(r.avg14 / max) * 100}%"></i></span><b>${r.expected}</b><small>${esc(r.item.단위)}</small></div></td>
         <td class="chips">${chips || '<span class="muted">–</span>'}</td>
       </tr>`;
@@ -82,6 +83,7 @@
 
   function badgeOf(r) {
     if (r.stockoutRisk) return '<span class="badge badge--risk">품절 위험</span>';
+    if (r.tight) return '<span class="badge badge--tight">빠듯함</span>';
     if (r.perishable) return '<span class="badge badge--fresh">신선 · 하루치</span>';
     return '<span class="badge">채워 두기</span>';
   }
@@ -98,8 +100,9 @@
           <span class="meta">재고 ${r.stock}${u} · 내일 ${r.expected}${u} ${badgeOf(r)}</span></th>
         <td class="num c-stock">${r.stock}${u}</td>
         <td class="num c-exp">${r.expected}${u}</td>
-        <td class="num c-qty"><input class="qty" type="number" inputmode="numeric" min="0" step="${r.item.주문묶음}" value="${state.qty[id]}" data-qty="${id}" aria-label="${esc(r.item.품목명)} 주문 수량(${u})"> <span class="unit">${u}</span>
-          <span class="rec" data-rec="${id}" hidden>추천 ${r.qty}${u}</span></td>
+        <td class="num c-qty"><input class="qty" type="number" inputmode="numeric" min="0" max="9999" step="${r.item.주문묶음}" value="${state.qty[id]}" data-qty="${id}" aria-label="${esc(r.item.품목명)} 주문 수량(${u})"> <span class="unit">${u}</span>
+          <span class="rec" data-rec="${id}" hidden>추천 ${r.qty}${u}</span>
+          <span class="qwarn" data-warn="${id}" hidden>${r.item.주문묶음}${u} 단위로 주문해요</span></td>
         <td class="c-state">${badgeOf(r)}</td>
       </tr>`;
     }).join("");
@@ -164,7 +167,7 @@
       opts.map((o) => {
         const ship = o.sup === "C 온라인도매몰" && sum.single[o.sup] - act.reduce((a, r) => a + r.prices.find((p) => p.공급처 === o.sup).매입단가 * r.qty, 0) > 0 ? " · 배송비 포함" : "";
         return `<div class="hbar" tabindex="0"
-          data-tip="${esc(o.label)} 살 때${ship}<br>총 <b>${L.won(o.v)}</b><br>나눠 살 때보다 ${L.won(o.extra)} 더"
+          data-tip="${escTip(o.label)} 살 때${ship}<br>총 <b>${L.won(o.v)}</b><br>나눠 살 때보다 ${L.won(o.extra)} 더"
           aria-label="${esc(o.label)} 살 때 총 ${L.won(o.v)}, 나눠 살 때보다 ${L.won(o.extra)} 더 듦">
         <span class="hbar__k">${dot(o.sup)}${esc(o.label)}</span>
         <span class="hbar__track"><span class="hbar__fill" style="width:${Math.max(0, o.extra / maxExtra) * 100}%"></span></span>
@@ -178,7 +181,7 @@
       const share = Math.round((p.v / total) * 100);
       const n = act.filter((r) => r.best === p.s).length;
       return `<span class="seg__part" tabindex="0" style="flex:${p.v};background:${SUP_COLOR[p.s]}"
-          data-tip="${esc(p.s)}<br><b>${L.won(p.v)}</b> · ${share}%<br>${n}개 품목" aria-label="${esc(p.s)} ${L.won(p.v)}, ${share}%, ${n}개 품목">
+          data-tip="${escTip(p.s)}<br><b>${L.won(p.v)}</b> · ${share}%<br>${n}개 품목" aria-label="${esc(p.s)} ${L.won(p.v)}, ${share}%, ${n}개 품목">
         <b>${share >= 12 ? share + "%" : ""}</b></span>`;
     }).join("");
     $("split-legend").innerHTML = parts.map((p) => {
@@ -210,6 +213,13 @@
   function renderSend(act, sum) {
     const on = $("confirm").checked && act.length > 0;
     $("send").hidden = !on;
+    $("confirm").disabled = act.length === 0;
+    if (act.length === 0) {
+      $("confirm").checked = false;
+      $("confirm-hint").textContent = "주문에 넣은 품목이 없어요. 품목을 체크하거나 수량을 넣어 주세요.";
+    } else if (!$("confirm").checked && !/다시 확인/.test($("confirm-hint").textContent)) {
+      $("confirm-hint").textContent = "수량을 확인하고 체크하면 공급처별 주문 문자가 아래에 정리돼요.";
+    }
     $("confirm-hint").hidden = $("confirm").checked;
     if (!on) return;
     $("send-list").innerHTML = groupBySupplier(act).map(({ sup, list }, i) => {
@@ -262,6 +272,7 @@
   $("why-more").addEventListener("click", () => { whyAll = !whyAll; renderWhy(); });
 
   function recalc() {
+    if (state && state.edited) toast("조건이 바뀌어 추천을 다시 계산했어요. 고친 수량은 처음 추천값으로 돌아갔어요.");
     const ctx = ctxNow();
     const res = L.run(data, ctx);
     state = { ctx, rows: res.rows, orders: res.orders, include: {}, qty: {} };
@@ -285,17 +296,30 @@
     }
     if (t.dataset.qty) {
       const id = t.dataset.qty;
-      state.qty[id] = Math.max(0, Math.round(Number(t.value) || 0));
+      const raw = Number(t.value);
+      state.qty[id] = Number.isFinite(raw) ? Math.min(9999, Math.max(0, Math.round(raw))) : 0;
+      // 입력이 끝나면(change) 칸의 숫자도 실제로 쓰는 값으로 맞춥니다. 예: -5 → 0, 3.7 → 4, 빈칸 → 0
+      if (e.type === "change" && String(state.qty[id]) !== t.value) t.value = state.qty[id];
+      const it = state.orders.find((r) => r.item.품목ID === id).item;
+      document.querySelector(`[data-warn="${id}"]`).hidden = state.qty[id] % it.주문묶음 === 0;
+      t.closest("tr").classList.toggle("is-zero", state.qty[id] === 0);
       const rec = state.orders.find((r) => r.item.품목ID === id).qty;
       const edited = state.qty[id] !== rec;
       t.classList.toggle("is-edited", edited);
       document.querySelector(`[data-rec="${id}"]`).hidden = !edited;
+    }
+    state.edited = true;
+    // 확인 뒤에 주문을 고치면 확인을 다시 받습니다. (확인한 내용과 보낼 내용이 달라지지 않게)
+    if ($("confirm").checked) {
+      $("confirm").checked = false;
+      $("confirm-hint").textContent = "주문이 바뀌었어요. 다시 확인하고 체크해 주세요.";
     }
     renderPriceAndKpis();
   }
   $("order-body").addEventListener("change", onOrderEdit);
   $("order-body").addEventListener("input", (e) => { if (e.target.dataset.qty) onOrderEdit(e); });
   $("confirm").addEventListener("change", () => {
+    if ($("confirm").checked) $("confirm-hint").textContent = "";
     renderPriceAndKpis();
     if ($("confirm").checked) $("send").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
   });
