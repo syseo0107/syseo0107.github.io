@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>데이터로 근거를 대는 PRD 쓰기 · PM·기획 부트캠프 예시 교안 | AI 강사 서승연</title>
+<meta name="description" content="PM·서비스 기획 취업준비생과 주니어 기획자 대상 TPM 부트캠프 4시간 모듈의 3교시 「SQL로 근거 찾고 PRD 완성」 60분 교안. 주문 데이터로 근거 SQL 2개를 돌리고 PRD 한 장을 완성합니다.">
+<meta name="author" content="서승연">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://uxdbea.com/lessons/tpm-prd/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="uxdbea">
+<meta property="og:url" content="https://uxdbea.com/lessons/tpm-prd/">
+<meta property="og:title" content="데이터로 근거를 대는 PRD 쓰기 · PM·기획 부트캠프 예시 교안 | AI 강사 서승연">
+<meta property="og:description" content="PM·서비스 기획 취업준비생과 주니어 기획자 대상 TPM 부트캠프 4시간 모듈의 3교시 「SQL로 근거 찾고 PRD 완성」 60분 교안. 주문 데이터로 근거 SQL 2개를 돌리고 PRD 한 장을 완성합니다.">
+<meta property="og:image" content="https://uxdbea.com/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-8ExtraBold.woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/lesson.css?v=7">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "LearningResource",
+   "@id": "https://uxdbea.com/lessons/tpm-prd/#lesson",
+   "url": "https://uxdbea.com/lessons/tpm-prd/",
+   "name": "데이터로 근거를 대는 PRD 쓰기",
+   "description": "PM·서비스 기획 취업준비생과 주니어 기획자 대상 TPM 부트캠프 4시간 모듈의 3교시 「SQL로 근거 찾고 PRD 완성」 60분 교안. 주문 데이터로 근거 SQL 2개를 돌리고 PRD 한 장을 완성합니다.",
+   "inLanguage": "ko",
+   "learningResourceType": "교안",
+   "educationalLevel": "입문",
+   "teaches": "4D 프로세스, 문제 정의, 사용자 스토리와 인수 조건, SQL 기초 집계, OKR 수립, PRD 작성, AI 초안 검증",
+   "timeRequired": "PT4H",
+   "author": {
+    "@id": "https://uxdbea.com/#person"
+   },
+   "isPartOf": {
+    "@id": "https://uxdbea.com/#website"
+   },
+   "dateModified": "2026-12-20",
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "PM·서비스 기획 직무 취업준비생, 주니어 기획자"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "홈",
+     "item": "https://uxdbea.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "교안 예시",
+     "item": "https://uxdbea.com/#lessons"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "데이터로 근거를 대는 PRD 쓰기",
+     "item": "https://uxdbea.com/lessons/tpm-prd/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://uxdbea.com/#person",
+   "name": "서승연",
+   "url": "https://uxdbea.com/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="uxdbea 서승연 프로필로 이동"><svg class="brand-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M8 0H24A8 8 0 0 1 32 8V24A8 8 0 0 1 24 32H8A8 8 0 0 1 0 24V8A8 8 0 0 1 8 0ZM10 6H11A1.5 1.5 0 0 1 12.5 7.5V12H18.5A5 5 0 0 1 23.5 17V26H10A1.5 1.5 0 0 1 8.5 24.5V7.5A1.5 1.5 0 0 1 10 6ZM14 16H18A1.5 1.5 0 0 1 19.5 17.5V20.5A1.5 1.5 0 0 1 18 22H14A1.5 1.5 0 0 1 12.5 20.5V17.5A1.5 1.5 0 0 1 14 16Z"/></svg><span class="brand-name">uxdbea</span></a>
+    <nav class="nav" aria-label="사이트 이동">
+      <a href="/#courses">교육 과정</a>
+      <a href="/#lessons">교안 예시</a>
+      <a href="/#contact">문의</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol><li><a href="/">홈</a></li><li><a href="/#lessons">교안 예시</a></li><li aria-current="page">데이터로 근거를 대는 PRD 쓰기</li></ol>
+    </nav>
+    <div class="lesson-hero">
+      <p class="kicker"><span class="pill">예시 교안</span>교육 과정 「테크니컬 PM · 서비스 기획 실무」의 한 교시를 교안으로 구성</p>
+      <h1>데이터로 근거를 대는 PRD 쓰기</h1>
+      <p class="sub">TPM 부트캠프 2주차 모듈 (4시간) · 3교시 「SQL로 근거 찾고 PRD 완성」 60분 교안</p>
+      <p class="lead">"사용자가 원할 것 같다"로는 PRD가 통과되지 않습니다. 주문 데이터에 SQL 두 줄을 돌려 근거를 찾고, AI로 초안을 쓰고, 숫자와 판단은 직접 채웁니다.</p>
+      <dl class="facts">
+        <div><dt>대상</dt><dd>PM·기획 취업준비생, 주니어 기획자</dd></div>
+        <div><dt>시간</dt><dd>4시간 모듈 (교시당 50~60분)</dd></div>
+        <div><dt>형태</dt><dd>실습형</dd></div>
+        <div><dt>결과물</dt><dd>PRD 1장 + 근거 SQL 2개</dd></div>
+      </dl>
+      <p class="by"><strong>강사 서승연</strong>서비스 기획 실무 8년+ · 고용노동부 NCS 확인강사</p>
+    </div>
+
+    <div class="lesson">
+      <aside class="toc">
+        <nav aria-label="교안 차례">
+          <h2>차례</h2>
+          <ol>
+            <li><a href="#why">교육 설계 이유</a></li>
+            <li><a href="#target">교육 대상 및 페인포인트</a></li>
+            <li><a href="#structure">교육 흐름과 산출물</a></li>
+            <li><a href="#case">실습 사례와 데이터</a></li>
+            <li><a href="#sql">근거 SQL 2개</a></li>
+            <li><a href="#prd">PRD 한 장 구조</a></li>
+            <li><a href="#ai">AI로 초안 쓰기</a></li>
+            <li><a href="#practice">60분 실습 진행</a></li>
+            <li><a href="#stuck">막혔을 때</a></li>
+            <li><a href="#review">산출물 체크리스트와 과제</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <div>
+        <section class="part" id="why" aria-labelledby="why-h">
+          <p class="part-label">교육 설계 이유</p>
+          <h2 id="why-h">기획안이 "좋아 보이는 아이디어"에서 멈추지 않도록, 근거와 목표를 붙이는 법을 배웁니다</h2>
+          <p class="desc">PM·기획 직무를 준비하는 수강생 대부분은 이미 아이디어를 잘 냅니다. 막히는 곳은 그다음입니다.</p>
+          <div class="block">
+            <p>부트캠프 1주차에 고객 조사, 페르소나, 고객 여정 지도, OKR을 배우고 나면 수강생은 기능 아이디어를 쉽게 냅니다. 그런데 그 아이디어를 PRD로 옮기는 순간 문장이 흐려집니다. "사용자가 편리해질 것입니다", "재방문이 늘 것으로 예상됩니다" 같은 문장이 근거 자리를 채우고, 목표 칸에는 출처 없는 "30% 상승"이 들어갑니다.</p>
+            <p style="margin-top:1rem">문제는 글솜씨가 아니라 근거를 찾는 순서를 모른다는 데 있습니다. 현업에서는 기획안을 올리면 "그거 데이터로 보면 몇 명이에요?"라는 질문이 먼저 돌아옵니다. 이 질문에 답하려면 SQL로 숫자를 직접 꺼내 보고, 그 숫자로 목표를 세울 줄 알아야 합니다.</p>
+            <p style="margin-top:1rem">그래서 이 모듈은 하루 동안 문제 정의 → 사용자 스토리 → SQL 근거 → OKR → PRD 한 장을 한 사례로 이어서 만듭니다. AI는 초안을 쓰는 데만 쓰고, 숫자 검산과 판단은 수강생이 직접 합니다. 결과물은 면접에서 "왜 이 기능인가"에 답할 수 있는 PRD 한 장입니다.</p>
+          </div>
+          <h3 class="sub-h">학습 목표</h3>
+          <ul class="checks block">
+            <li>기능 아이디어를 [누가] [어떤 상황에서] [무엇 때문에] [어떤 불편] 문제 정의 문장으로 되돌려 쓸 수 있습니다.</li>
+            <li>주문 데이터에 기초 SQL을 실행해 기능의 근거가 되는 숫자를 찾고, 원본과 대조해 검산할 수 있습니다.</li>
+            <li>근거 숫자로 OKR(Objective 1개 + Key Result 2~3개)과 가드레일을 세우고, 이를 PRD 한 장에 담는 이유를 설명할 수 있습니다.</li>
+          </ul>
+          <h3 class="sub-h">이 교육에서 쓰는 도구와 비용</h3>
+          <dl class="kv block">
+            <div><dt>SQLite</dt><dd><b>역할</b> 샘플 주문 데이터에 SQL을 실행하는 실습 DB (설치형 또는 브라우저 기반 SQL 실습 환경)<br><b>비용</b> 무료 (오픈소스)</dd></div>
+            <div><dt>생성형 AI 채팅</dt><dd><b>역할</b> PRD 초안 작성, SQL 오류 원인 묻기<br><b>비용</b> 무료 플랜으로 충분합니다. 기관 계정이 있으면 그 계정을 씁니다. API 키는 쓰지 않으므로 종량제 비용이 없습니다</dd></div>
+            <div><dt>공유 문서</dt><dd><b>역할</b> 단계별 결과 붙여 넣기, 짝 점검과 동료 리뷰 (노션·구글 문서 등)<br><b>비용</b> 무료 플랜</dd></div>
+            <div><dt>강사 시연 도구</dt><dd><b>역할</b> SQL 실행과 AI 초안 작성 시연<br><b>비용</b> 강사 구독 (고정비). 수강생은 따로 결제하지 않습니다</dd></div>
+          </dl>
+          <p class="callout block">실습 데이터는 모두 가상 데이터입니다. 회사 데이터나 개인 정보를 AI 채팅에 붙여 넣지 않는 것을 첫 규칙으로 안내합니다.</p>
+        </section>
+
+        <section class="part" id="target" aria-labelledby="target-h">
+          <p class="part-label">교육 대상 및 페인포인트</p>
+          <h2 id="target-h">아이디어는 낼 줄 알지만, 근거와 목표를 붙여 본 적 없는 수강생이 대상입니다</h2>
+          <p class="desc">PM·서비스 기획 직무 취업준비생과 1~2년 차 주니어 기획자입니다. 부트캠프 1주차에서 고객 조사, 페르소나, 고객 여정 지도, OKR 개념을 배웠고, 기능 아이디어를 내고 화면을 그려 본 경험이 있습니다. SQL은 SELECT를 처음 써 보는 수준이어도 됩니다. 개발 지식, 데이터 분석 도구 설치, 유료 AI 구독은 필요 없습니다.</p>
+          <ol class="cards c4 block">
+            <li class="card"><span class="no">1교시</span><h3>"PRD를 쓰면 근거 칸에 '편리할 것이다'밖에 못 쓰겠다"</h3><p>문제 정의 문장 템플릿으로 아이디어를 [누가] [어떤 상황에서] [무엇 때문에] [어떤 불편]으로 되돌립니다</p></li>
+            <li class="card"><span class="no">2교시</span><h3>"기능은 정했는데 어디까지 만들면 끝인지 모르겠다"</h3><p>사용자 스토리와 Given / When / Then 인수 조건으로 완료 기준을 문장으로 고정합니다</p></li>
+            <li class="card"><span class="no">3교시</span><h3>"면접에서 '데이터로 보면 몇 명이냐'고 물으면 답을 못 한다"</h3><p>근거 SQL 2개를 직접 실행하고 원본과 대조해 검산합니다</p></li>
+            <li class="card"><span class="no">3교시 → 4교시</span><h3>"목표 칸에 넣는 숫자가 그냥 감이다"</h3><p>기준선을 재고 OKR(Objective + KR 2~3개)과 가드레일을 세운 뒤, 동료 리뷰에서 "왜 이 KR인가"를 설명합니다</p></li>
+          </ol>
+        </section>
+
+        <section class="part" id="structure" aria-labelledby="structure-h">
+          <p class="part-label">전체 교육 흐름 · 4시간</p>
+          <h2 id="structure-h">문제 정의부터 발표까지, 교시마다 산출물 하나씩 쌓아 PRD 한 장을 끝냅니다</h2>
+          <p class="desc">교시마다 산출물이 하나씩 쌓이고, 앞 교시의 산출물이 다음 교시의 재료가 됩니다. 모듈 단위로 떼어 운영할 수도 있습니다.</p>
+          <ol class="cards c4 block">
+            <li class="card">
+              <div class="top"><span class="no">1교시</span><span class="tag num">13:00–13:50</span></div>
+              <h3>문제 정의</h3>
+              <ul><li>기능 아이디어를 문제로 되돌리기</li><li>문제 정의 문장 템플릿<br>[누가] [어떤 상황에서] [무엇 때문에] [어떤 불편]</li></ul>
+              <p class="out">산출물 · 문제 정의 문장 1개</p>
+            </li>
+            <li class="card">
+              <div class="top"><span class="no">2교시</span><span class="tag num">14:00–14:50</span></div>
+              <h3>사용자 스토리와 인수 조건</h3>
+              <ul><li>As a / I want / so that</li><li>Given / When / Then으로 완료 기준 쓰기</li></ul>
+              <p class="out">산출물 · 스토리 1개 + 인수 조건 3개</p>
+            </li>
+            <li class="card on">
+              <div class="top"><span class="no">3교시</span><span class="tag num">15:00–16:00</span></div>
+              <h3>SQL로 근거 찾고 PRD 완성 <small class="tag">이 교안</small></h3>
+              <ul><li>주문 데이터에 근거 SQL 2개</li><li>목표 지표 정하기</li><li>AI 초안 + 사람 검산</li></ul>
+              <p class="out">산출물 · PRD 1장 + 근거 SQL 2개</p>
+            </li>
+            <li class="card">
+              <div class="top"><span class="no">4교시</span><span class="tag num">16:10–17:00</span></div>
+              <h3>리뷰와 발표</h3>
+              <ul><li>동료 리뷰 체크리스트로 서로 점검</li><li>3분 발표와 질의응답</li></ul>
+              <p class="out">산출물 · 리뷰 반영한 최종 PRD</p>
+            </li>
+          </ol>
+          <p class="callout block">문제 정의 → 사용자 스토리·인수 조건 → SQL 근거·OKR → PRD 완성 → 리뷰·발표</p>
+          <h3 class="sub-h">이 순서인 이유</h3>
+          <ul class="checks block">
+            <li>문제 정의가 먼저 있어야 SQL로 무엇을 셀지 정해집니다. 문제 없이 데이터를 열면 아무 숫자나 근거처럼 보입니다.</li>
+            <li>인수 조건으로 범위를 먼저 고정해야 3교시에 OKR과 '하지 않는 것'을 정할 수 있고, 4교시 리뷰도 같은 기준으로 할 수 있습니다.</li>
+          </ul>
+          <h3 class="sub-h">최종 산출물 정의</h3>
+          <dl class="kv block">
+            <div><dt>① 문제 정의 문장</dt><dd><b>1교시</b> 공유 문서 <code>01_문제정의</code> · 네 칸을 채운 문장 1개</dd></div>
+            <div><dt>② 사용자 스토리</dt><dd><b>2교시</b> 공유 문서 <code>02_스토리_인수조건</code> · 스토리 1개 + Given / When / Then 인수 조건 3개</dd></div>
+            <div><dt>③ 근거 SQL 2개</dt><dd><b>3교시</b> <code>evidence_1_order_gap.sql</code>, <code>evidence_2_past_menu.sql</code> + 실행 결과 표</dd></div>
+            <div><dt>④ PRD 1장</dt><dd><b>3교시</b> <code>PRD_찬찬_다시담기</code> · 일곱 칸 (배경·문제, 근거, OKR, 스토리, 범위, 인수 조건, 출시 후 확인)</dd></div>
+            <div><dt>⑤ 최종 PRD</dt><dd><b>4교시</b> 동료 리뷰를 반영한 PRD + 3분 발표</dd></div>
+          </dl>
+          <p class="callout strong block">결과물: 면접 포트폴리오에 바로 넣을 수 있는 PRD 1장과 근거 SQL 2개를 가져갑니다</p>
+          <h3 class="sub-h">4D 프로세스에서 이 모듈의 위치 · Define → Develop</h3>
+          <ol class="cards c4 block">
+            <li class="card"><span class="no">Discover</span><h3>발견</h3><p>고객 조사, 1:1 심층 인터뷰, 문제·니즈 발견</p><p class="out">1주차에서 다룹니다</p></li>
+            <li class="card on"><span class="no">Define</span><h3>정의</h3><p>문제 정의, 가설 수립, 페르소나, 고객 여정 지도, OKR</p><p class="out">이 모듈 · 1교시 문제 정의, 3교시 근거와 OKR</p></li>
+            <li class="card on"><span class="no">Develop</span><h3>발전</h3><p>아이디에이션, 솔루션, 화면 설계, 프로토타입</p><p class="out">이 모듈 · 2교시 스토리와 인수 조건, 3교시 PRD 범위</p></li>
+            <li class="card"><span class="no">Deliver</span><h3>전달·실행</h3><p>사용성 테스트, A/B 테스트, 피드백 반영</p><p class="out">PRD의 '출시 후 확인'으로 연결합니다</p></li>
+          </ol>
+          <p class="callout block">PRD는 Define에서 찾은 문제와 근거를 Develop으로 넘기는 문서입니다. 부트캠프의 하루는 수업내용 → 이론 → 실습 → 과제 → Q&amp;A 순서로 진행하고, 이 모듈도 같은 순서를 따릅니다.</p>
+        </section>
+
+        <section class="part" id="case" aria-labelledby="case-h">
+          <p class="part-label">3교시 · 실습 사례</p>
+          <h2 id="case-h">오늘은 반찬 배달 앱의 '지난 주문 다시 담기' 버튼을 검증합니다</h2>
+          <p class="desc">가상의 동네 반찬 배달 앱 '찬찬'이 사례입니다. 1·2교시에 만든 문제 정의와 사용자 스토리를 그대로 가져와 씁니다.</p>
+          <div class="io block">
+            <div class="card">
+              <h3>1교시에서 가져온 문제 정의</h3>
+              <p>[매주 반찬을 시키는 단골 고객이] [지난번과 같은 반찬을 다시 주문할 때] [메뉴를 하나씩 다시 찾아 담아야 해서] [주문을 마치기까지 번거롭습니다].</p>
+            </div>
+            <div class="card">
+              <h3>2교시에서 가져온 사용자 스토리</h3>
+              <p><b>As a</b> 매주 반찬을 시키는 단골 고객으로서<br><b>I want</b> 지난 주문을 한 번에 장바구니에 담고 싶다<br><b>so that</b> 메뉴를 다시 찾지 않고 바로 주문할 수 있도록</p>
+            </div>
+            <div class="card on">
+              <h3>3교시에서 답할 질문</h3>
+              <ul class="checks" style="margin-top:.75rem">
+                <li>다시 주문하는 고객이 실제로 있는가</li>
+                <li>다시 주문할 때 지난 메뉴를 또 고르는가</li>
+                <li>그렇다면 무엇으로 성공을 판단할 것인가</li>
+              </ul>
+            </div>
+          </div>
+          <h3 class="sub-h">실습용 샘플 데이터 · 2026년 11월 주문 10건</h3>
+          <div class="split block">
+            <div>
+              <p><strong>orders</strong> 주문 한 건이 한 줄입니다.</p>
+              <pre class="data">order_id | user_id | ordered_at       | amount
+1001     | u01     | 2026-11-02 18:40 | 23000
+1002     | u02     | 2026-11-03 12:10 | 15000
+1003     | u01     | 2026-11-09 19:05 | 21000
+1004     | u03     | 2026-11-10 17:30 | 32000
+1005     | u02     | 2026-11-13 12:20 | 18000
+1006     | u01     | 2026-11-16 18:55 | 23000
+1007     | u04     | 2026-11-17 20:10 | 12000
+1008     | u01     | 2026-11-23 18:30 | 25000
+1009     | u02     | 2026-11-24 11:50 | 15000
+1010     | u03     | 2026-11-28 17:45 | 29000</pre>
+            </div>
+            <div>
+              <p><strong>order_items</strong> 메뉴 하나가 한 줄입니다. 아래는 보기 쉽게 주문별로 묶었습니다.</p>
+              <pre class="data">1001 | 멸치볶음, 시금치나물, 제육볶음
+1002 | 계란장조림, 미역국
+1003 | 멸치볶음, 오이소박이
+1004 | 갈비찜, 잡채
+1005 | 계란장조림, 콩나물무침
+1006 | 멸치볶음, 시금치나물, 제육볶음
+1007 | 김치찌개
+1008 | 닭볶음탕, 깍두기
+1009 | 계란장조림, 미역국
+1010 | 불고기, 연근조림</pre>
+            </div>
+          </div>
+          <p class="callout block">고객 4명, 주문 10건의 실습용 가상 데이터입니다. 손으로 세어 SQL 결과를 검산할 수 있도록 일부러 작게 만들었습니다.</p>
+        </section>
+
+        <section class="part" id="sql" aria-labelledby="sql-h">
+          <p class="part-label">3교시 · 실습 1</p>
+          <h2 id="sql-h">근거는 SQL 두 개면 충분합니다</h2>
+          <p class="desc">질문 하나에 쿼리 하나입니다. 먼저 "다시 주문하는 고객이 있나", 다음으로 "다시 주문할 때 지난 메뉴를 또 고르나"를 확인합니다. 실습 환경은 SQLite 기준입니다.</p>
+
+          <h3 class="sub-h">근거 1 · 고객별 주문 횟수와 평균 주문 간격</h3>
+          <div class="split block">
+            <div class="prompt">
+              <div class="prompt-head">
+                <span>SQL 1 · 그대로 복사해 실행할 수 있습니다</span>
+                <button class="copy" type="button" data-copy="sql-1"><span>복사</span></button>
+              </div>
+              <div class="prompt-body"><pre id="sql-1">-- 근거 1: 고객별 주문 횟수와 평균 주문 간격
+SELECT
+  user_id,
+  COUNT(*) AS order_cnt,
+  ROUND(
+    (JULIANDAY(DATE(MAX(ordered_at)))
+     - JULIANDAY(DATE(MIN(ordered_at))))
+    / NULLIF(COUNT(*) - 1, 0), 1
+  ) AS avg_gap_days
+FROM orders
+GROUP BY user_id
+ORDER BY order_cnt DESC;</pre></div>
+            </div>
+            <div>
+              <p><strong>실행 결과</strong></p>
+              <pre class="data">user_id | order_cnt | avg_gap_days
+u01     | 4         | 7.0
+u02     | 3         | 10.5
+u03     | 2         | 18.0
+u04     | 1         | (NULL)</pre>
+              <div class="result">
+                <p><b>읽는 법</b> 고객 4명 중 3명(75%)이 두 번 이상 주문했습니다.</p>
+                <p>u01은 11/2 → 11/23, 21일 동안 간격 3번이라 평균 7.0일입니다.</p>
+                <p>u04는 한 번만 주문해 간격이 없습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-h">근거 2 · 재주문 가운데 지난 메뉴가 다시 담긴 비율</h3>
+          <div class="split block">
+            <div class="prompt">
+              <div class="prompt-head">
+                <span>SQL 2 · 그대로 복사해 실행할 수 있습니다</span>
+                <button class="copy" type="button" data-copy="sql-2"><span>복사</span></button>
+              </div>
+              <div class="prompt-body"><pre id="sql-2">-- 근거 2: 재주문 가운데 지난 메뉴가 다시 담긴 비율
+WITH reorders AS (
+  -- 고객별 첫 주문을 뺀 나머지 = 재주문
+  SELECT o.order_id, o.user_id, o.ordered_at
+  FROM orders o
+  WHERE o.ordered_at &gt; (
+    SELECT MIN(ordered_at) FROM orders f
+    WHERE f.user_id = o.user_id
+  )
+),
+flagged AS (
+  -- 같은 고객이 예전에 시킨 메뉴가 하나라도 있으면 1
+  SELECT r.order_id,
+    EXISTS (
+      SELECT 1
+      FROM order_items i
+      JOIN order_items p ON p.menu = i.menu
+      JOIN orders po ON po.order_id = p.order_id
+      WHERE i.order_id = r.order_id
+        AND po.user_id = r.user_id
+        AND po.ordered_at &lt; r.ordered_at
+    ) AS has_past_menu
+  FROM reorders r
+)
+SELECT
+  COUNT(*) AS reorder_cnt,
+  SUM(has_past_menu) AS with_past_menu,
+  ROUND(100.0 * SUM(has_past_menu) / COUNT(*), 1) AS past_menu_pct
+FROM flagged;</pre></div>
+            </div>
+            <div>
+              <p><strong>실행 결과</strong></p>
+              <pre class="data">reorder_cnt | with_past_menu | past_menu_pct
+6           | 4              | 66.7</pre>
+              <div class="result">
+                <p><b>읽는 법</b> 재주문 6건 중 4건(66.7%)에 지난 메뉴가 다시 들어 있었습니다.</p>
+                <p>해당 주문: 1003, 1005, 1006, 1009</p>
+                <p>1006과 1009는 첫 주문과 메뉴 구성이 완전히 같습니다.</p>
+                <p class="warn">확인 필요: 표본 10건입니다. 실제 서비스 데이터로 다시 돌려야 합니다.</p>
+              </div>
+            </div>
+          </div>
+          <p class="callout block">SQL 결과는 반드시 손으로 한 줄 검산합니다. u01의 주문을 원본 표에서 세어 4건이 맞는지부터 봅니다.</p>
+        </section>
+
+        <section class="part" id="prd" aria-labelledby="prd-h">
+          <p class="part-label">3교시 · 완성 예시</p>
+          <h2 id="prd-h">PRD 한 장은 일곱 칸을 채우면 완성됩니다</h2>
+          <p class="desc">아래는 '찬찬' 사례로 채운 완성 예시입니다. 칸마다 앞 교시의 산출물이나 오늘의 SQL 결과가 들어갑니다.</p>
+          <dl class="kv block">
+            <div><dt>배경·문제</dt><dd>매주 반찬을 시키는 단골 고객이 지난번과 같은 반찬을 다시 주문할 때, 메뉴를 하나씩 다시 찾아 담아야 해서 주문을 마치기까지 번거롭습니다. (1교시 문제 정의)</dd></div>
+            <div><dt>근거 데이터</dt><dd>2026년 11월 샘플 주문 10건 기준. 고객 4명 중 3명(75%)이 두 번 이상 주문했고, 평균 주문 간격은 7.0~18.0일입니다 (SQL 1). 재주문 6건 중 4건(66.7%)에 지난 메뉴가 다시 담겼고, 그중 2건은 첫 주문과 구성이 같습니다 (SQL 2).</dd></div>
+            <div><dt>목표 (OKR)</dt><dd><b>Objective</b> 단골 고객이 지난번에 먹은 반찬을 더 쉽고 빠르게 다시 주문하게 한다<br><b>KR 1</b> 30일 안에 두 번 이상 주문한 고객 비율을 기준선 대비 [ ]%p 높인다<br><b>KR 2</b> 재주문 가운데 '다시 담기'로 시작한 주문 비율 [ ]% 달성<br><b>KR 3</b> 재주문 시 주문 완료까지 걸린 시간을 기준선 대비 [ ]% 줄인다<br><b>가드레일</b> 새 메뉴를 처음 주문하는 비율, 품절 메뉴 때문에 주문이 실패한 비율은 떨어지면 안 됩니다</dd></div>
+            <div><dt>사용자 스토리</dt><dd>매주 반찬을 시키는 단골 고객으로서, 지난 주문을 한 번에 장바구니에 담고 싶다. 메뉴를 다시 찾지 않고 바로 주문할 수 있도록. (2교시)</dd></div>
+            <div><dt>범위</dt><dd><b>하는 것</b> 주문 내역 화면의 '다시 담기' 버튼, 품절 메뉴 제외 처리, 현재 가격으로 담기<br><b>하지 않는 것</b> 정기 배송·구독, 메뉴 추천, 홈 화면 노출 (다음 단계에서 검토)</dd></div>
+            <div><dt>인수 조건</dt><dd>
+              ① Given 지난 주문이 있는 로그인 고객이 주문 내역 화면에 있을 때, When '다시 담기'를 누르면, Then 그 주문의 메뉴와 수량이 장바구니에 담기고 장바구니 화면으로 이동한다.<br>
+              ② Given 지난 주문 메뉴 중 오늘 품절인 메뉴가 있을 때, When '다시 담기'를 누르면, Then 품절 메뉴는 빼고 담고 어떤 메뉴를 뺐는지 안내한다.<br>
+              ③ Given 장바구니에 이미 다른 메뉴가 있을 때, When '다시 담기'를 누르면, Then 기존 메뉴를 유지할지 비울지 먼저 묻는다.
+            </dd></div>
+            <div><dt>출시 후 확인</dt><dd>출시 2주, 4주 뒤 SQL 1·2를 같은 조건으로 다시 실행합니다. KR이 출시 전 4주 기준선보다 오르고 가드레일이 떨어지지 않으면 홈 화면 노출을 검토합니다. 가드레일이 떨어지면 노출 위치부터 다시 봅니다.</dd></div>
+          </dl>
+          <p class="callout block">KR의 [ ] 칸은 기준선을 먼저 재고 채웁니다. 1주차 OKR 실습(CX팀 문의 대기 시간 상황)처럼 Objective는 방향을, KR은 측정 가능한 숫자를 말합니다.</p>
+        </section>
+
+        <section class="part" id="ai" aria-labelledby="ai-h">
+          <p class="part-label">3교시 · 실습 2</p>
+          <h2 id="ai-h">초안은 AI가 쓰고, 숫자와 판단은 사람이 채웁니다</h2>
+          <p class="desc">문제 정의와 SQL 결과를 그대로 넣고 일곱 칸 틀을 지정합니다. 숫자를 지어내지 말라는 조건을 꼭 넣습니다.</p>
+          <div class="prompt block">
+            <div class="prompt-head">
+              <span>PRD 초안 요청문 · 그대로 복사해 쓸 수 있습니다</span>
+              <button class="copy" type="button" data-copy="prompt-prd"><span>복사</span></button>
+            </div>
+            <div class="prompt-body" id="prompt-prd">
+              <p><span class="k">역할</span>너는 서비스 기획자의 PRD 초안 작성을 돕는 조수야.</p>
+              <p><span class="k">문제 정의</span>[1교시에 쓴 문제 정의 문장을 붙여 넣기]</p>
+              <p><span class="k">사용자 스토리</span>[2교시에 쓴 스토리와 인수 조건을 붙여 넣기]</p>
+              <p><span class="k">근거 데이터</span>[SQL 1·2 결과 표를 그대로 붙여 넣기]</p>
+              <p><span class="k">틀</span>배경·문제, 근거 데이터, 목표(OKR: Objective 1개 + Key Result 2~3개, 가드레일), 사용자 스토리, 범위(하는 것·하지 않는 것), 인수 조건, 출시 후 확인. 이 일곱 칸으로 한 장 분량의 PRD 초안을 써 줘.</p>
+              <p><span class="k">조건</span>내가 준 데이터에 없는 숫자는 쓰지 마. KR의 목표 수치는 비워 두고 [기준선 측정 후 결정]이라고 표시해. 판단이 필요한 곳에는 [확인 필요]를 붙이고, 마지막에 내가 결정해야 할 질문을 세 개 적어 줘.</p>
+            </div>
+          </div>
+          <div class="compare block">
+            <div class="bad">
+              <h3>그대로 쓰면 안 되는 초안</h3>
+              <p class="ask">재주문 고객이 많아 수요가 높을 것으로 예상됩니다. 출시 후 재주문율 30% 상승을 목표로 합니다.</p>
+              <ul><li>"많아"가 몇 명인지 없음</li><li>30%는 데이터 어디에도 없는 숫자</li><li>표본 크기와 기간이 빠짐</li></ul>
+            </div>
+            <div class="good">
+              <h3>사람이 고친 문장</h3>
+              <p class="ask">11월 샘플 주문 10건에서 고객 4명 중 3명(75%)이 두 번 이상 주문했고, 재주문 6건 중 4건(66.7%)에 지난 메뉴가 다시 담겼습니다. 표본이 작아 최근 3개월 실제 데이터로 다시 확인하고, 목표 수치는 기준선을 잰 뒤 정합니다.</p>
+              <ul><li><b>숫자</b>SQL 결과와 한 글자도 다르지 않음</li><li><b>출처</b>기간과 표본 크기를 밝힘</li><li><b>판단</b>다음 행동을 사람이 정함</li></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="part" id="practice" aria-labelledby="practice-h">
+          <p class="part-label">3교시 · 60분 실습</p>
+          <h2 id="practice-h">60분 동안 SQL 두 번, AI 초안 한 번, 검산 한 번을 거칩니다</h2>
+          <p class="desc">강사가 먼저 한 번 시연하고, 수강생은 같은 순서로 따라 합니다. 각 단계가 끝나면 결과를 공유 문서에 붙여 넣습니다.</p>
+          <ol class="tl block">
+            <li><p class="when num">0–5분</p><h3>오늘의 질문 세 개 확인</h3><p>1·2교시 산출물을 열고, 샘플 데이터 두 표를 함께 읽습니다</p></li>
+            <li><p class="when num">5–20분</p><h3>SQL 1 실행과 해석</h3><p>복사해 실행하고, u01의 주문 4건을 원본 표에서 손으로 세어 검산합니다. 결과를 한 문장으로 적습니다</p></li>
+            <li><p class="when num">20–32분</p><h3>SQL 2 실행과 해석</h3><p>재주문 6건을 원본에서 직접 찾아보고, 지난 메뉴가 들어 있는 4건에 표시합니다</p></li>
+            <li class="main"><p class="when num">32–50분 · PRD 완성</p><h3>AI 초안 받고 사람이 채우기</h3>
+              <ol><li>요청문에 문제 정의, 스토리, SQL 결과를 넣어 초안 받기</li><li>초안의 숫자를 SQL 결과와 한 줄씩 대조하기</li><li>Objective 1개와 KR 2~3개, 가드레일을 직접 정하고 이유 한 줄 쓰기</li><li>'하지 않는 것'을 두 개 이상 적기</li></ol></li>
+            <li><p class="when num">50–60분</p><h3>짝 점검</h3><p>옆 사람과 PRD를 바꿔 산출물 체크리스트로 점검하고, 4교시 발표 전에 고칠 점 하나를 정합니다</p></li>
+          </ol>
+        </section>
+
+        <section class="part" id="stuck" aria-labelledby="stuck-h">
+          <p class="part-label">3교시 · 막혔을 때</p>
+          <h2 id="stuck-h">막히는 곳은 대부분 SQL 오류, 이상한 숫자, OKR 세우기입니다</h2>
+          <p class="desc">손을 들기 전에 아래 순서로 먼저 확인합니다. 강사는 순회하며 같은 순서로 질문합니다.</p>
+          <ol class="cards c3 block">
+            <li class="card"><span class="no">1</span><h3>SQL 오류가 날 때</h3><p>"no such column"이면 열 이름 오타, "syntax error"면 쉼표와 괄호를 먼저 봅니다. 테이블 구조부터 확인합니다.</p>
+              <p class="say"><b>이렇게 확인합니다</b>PRAGMA table_info(orders); 로 열 이름을 보고, 오류 문장을 통째로 AI에게 붙여 넣어 원인을 묻습니다.</p></li>
+            <li class="card"><span class="no">2</span><h3>결과 숫자가 이상할 때</h3><p>쿼리를 의심하기 전에 원본 표에서 한 고객만 손으로 세어 봅니다. JOIN 뒤 행 수가 늘어나 숫자가 부풀지 않았는지 봅니다.</p>
+              <p class="say"><b>이렇게 확인합니다</b>WHERE user_id = 'u01' 을 붙여 한 고객 결과만 보고, 원본과 같은지 대조합니다.</p></li>
+            <li class="card"><span class="no">3</span><h3>OKR이 안 정해질 때</h3><p>Objective는 "이 기능이 잘되면 고객에게 무엇이 달라지나"를 숫자 없이 한 문장으로 씁니다. KR은 그 변화를 잴 숫자, 가드레일은 "이 기능 때문에 나빠지면 안 되는 것"입니다.</p>
+              <p class="say"><b>이렇게 말해 봅니다</b>'다시 담기'가 잘되면 [ ]가 늘고(KR), 대신 [ ]가 줄면 안 된다(가드레일).</p></li>
+          </ol>
+        </section>
+
+        <section class="part" id="review" aria-labelledby="review-h">
+          <p class="part-label">3교시 · 산출물 확인</p>
+          <h2 id="review-h">PRD는 체크리스트 여덟 줄을 통과해야 완성이고, 과제로 한 번 더 씁니다</h2>
+          <p class="desc">짝 점검과 4교시 동료 리뷰에서 같은 체크리스트를 씁니다. 하나라도 빠지면 발표 전에 고칩니다.</p>
+          <div class="split block">
+            <ul class="checks">
+              <li>문제 정의에 [누가] [어떤 상황에서] [무엇 때문에] [어떤 불편]이 모두 있다</li>
+              <li>근거 데이터에 기간과 표본 크기가 적혀 있다</li>
+              <li>PRD의 모든 숫자가 SQL 결과와 일치한다</li>
+              <li>근거 SQL 2개가 첨부되어 있고, 다시 실행하면 같은 결과가 나온다</li>
+              <li>Objective는 하나이고, KR은 측정 가능한 숫자로 2~3개, 가드레일이 최소 하나 있다</li>
+              <li>'하지 않는 것'이 두 개 이상 적혀 있다</li>
+              <li>인수 조건이 Given / When / Then 형식이고, 예외 상황이 하나 이상 있다</li>
+              <li>출시 후 언제, 무엇을 다시 볼지 적혀 있다</li>
+            </ul>
+            <div class="card on">
+              <h3>평가 기준</h3>
+              <p>문장 솜씨보다 근거와 숫자가 맞는지를 봅니다. 숫자 하나가 SQL 결과와 다르면, 나머지가 좋아도 4교시 전에 다시 고칩니다.</p>
+              <p class="say"><b>4교시로 이어집니다</b>동료 리뷰를 반영한 PRD를 3분 안에 발표합니다. "왜 이 KR인가"에 답할 준비를 해 옵니다.</p>
+            </div>
+          </div>
+          <h3 class="sub-h">과제 · 2주차 모듈</h3>
+          <ol class="cards c3 block">
+            <li class="card on">
+              <div class="top"><span class="no">과제</span><span class="tag">다음 수업 전 제출</span></div>
+              <h3>실제 서비스 1개, 기능 1개의 PRD 한 장</h3>
+              <ul><li>평소 실제로 쓰는 서비스를 고릅니다</li><li>개선하고 싶은 기능 하나로 오늘의 일곱 칸을 채웁니다</li></ul>
+              <p class="out">제출 · PRD 1장 (노션·구글 문서 등 자유 양식)</p>
+            </li>
+            <li class="card">
+              <div class="top"><span class="no">조건</span></div>
+              <h3>데이터가 없을 때의 근거</h3>
+              <ul><li>사내 데이터가 없으니 근거 칸에는 "이 SQL로 확인할 것"을 쿼리와 함께 적습니다</li><li>공개 자료나 직접 한 인터뷰 결과는 출처를 밝힙니다</li></ul>
+              <p class="out">근거 SQL 또는 확인 계획 2개</p>
+            </li>
+            <li class="card">
+              <div class="top"><span class="no">Q&amp;A</span></div>
+              <h3>다음 수업 시작 10분</h3>
+              <ul><li>과제 중 막힌 점을 모아 함께 답합니다</li><li>잘 쓴 OKR 두세 개를 익명으로 같이 읽습니다</li></ul>
+              <p class="out">피드백 · 체크리스트 기준</p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section class="next" aria-labelledby="next-h">
+    <div class="wrap inner">
+      <div>
+        <h2 id="next-h">이 과정을 우리 기관 수강생에 맞게 운영해 보세요</h2>
+        <p>실습 데이터와 사례는 기관의 대상과 직무 방향에 맞춰 바꿔 구성합니다. 대상과 시간을 알려 주시면 커리큘럼 초안을 보내 드립니다.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-light" href="mailto:syseo0107@gmail.com?subject=%5B%EA%B5%90%EC%9C%A1%20%EB%AC%B8%EC%9D%98%5D%20%ED%85%8C%ED%81%AC%EB%8B%88%EC%BB%AC%20PM%20%C2%B7%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EA%B8%B0%ED%9A%8D%20%EC%8B%A4%EB%AC%B4&amp;body=%EA%B8%B0%EA%B4%80%EB%AA%85%3A%0A%EB%8C%80%EC%83%81%C2%B7%EC%9D%B8%EC%9B%90%3A%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B0%84%20%2860%EB%B6%84%2F120%EB%B6%84%2F180%EB%B6%84%20%EB%98%90%EB%8A%94%20%ED%9A%8C%EC%B0%A8%29%3A%0A%EC%9D%BC%EC%A0%95%C2%B7%EC%9E%A5%EC%86%8C%3A%0A%ED%98%84%EC%9E%A5%20%EA%B3%A0%EB%AF%BC%3A%0A">이 과정 문의하기</a>
+        <a class="btn btn-line" href="/#courses">다른 교육 과정 보기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span class="num">2026</span> 서승연 Seo Seung Yeon</span><a href="/">uxdbea.com</a></div>
+</footer>
+<script src="/assets/lesson.js?v=3" defer></script>
+</body>
+</html>
