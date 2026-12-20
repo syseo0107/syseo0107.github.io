@@ -431,6 +431,23 @@
   @media (hover: hover) { .faq summary:hover h3 { color: var(--accent); } }
   .faq details p { padding-bottom: var(--s-5); color: var(--text-muted); max-width: 44rem; }
 
+
+  /* lesson examples */
+  .lesson-list { display: grid; gap: var(--s-4); }
+  @media (min-width: 48rem) { .lesson-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .lesson-card {
+    display: flex; flex-direction: column; gap: var(--s-2); height: 100%;
+    padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
+    text-decoration: none; transition: border-color var(--t-micro) ease-out, transform var(--t-micro) ease-out;
+  }
+  .lesson-card:active { transform: scale(0.99); }
+  @media (hover: hover) { .lesson-card:hover { border-color: var(--accent); } .lesson-card:hover .lc-go { text-decoration: underline; } }
+  .lc-meta { font-size: 0.8125rem; font-weight: 600; color: var(--text-muted); }
+  .lc-title { font-family: var(--font-display); font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+  .lc-desc { font-size: 0.9375rem; color: var(--text-muted); }
+  .lc-go { margin-top: auto; padding-top: var(--s-3); font-weight: 700; color: var(--accent); }
+  .inline-link { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+
   /* contact band */
     --on-ink: #F3F4F6;
     --on-ink-muted: #B4B9C4;
@@ -771,7 +788,7 @@
     <nav class="nav" aria-label="섹션 이동">
       <a href="#courses">교육 과정</a>
       <a href="#teaching">운영 이력</a>
-      <a href="#fields">강의 분야</a>
+      <a href="#lessons">교안</a>
       <a href="#projects">경력</a>
       <a href="#contact">문의</a>
     </nav>
@@ -835,6 +852,7 @@
             <div><dt>주요 내용</dt><dd>서비스 기획·화면 설계, Figma AI 프로토타이핑, Claude Code·Cursor 개발 실습, GitHub·배포</dd></div>
             <div><dt>결과물</dt><dd>배포된 개인 또는 팀 웹 서비스</dd></div>
             <div><dt>운영 이력</dt><dd>구름 · 생성형 AI 활용 프로덕트 디자인 및 FE개발 실무 (2025.06 – 2025.10)</dd></div>
+            <div><dt>교안 예시</dt><dd><a class="inline-link" href="/lessons/vibe-coding/">바이브코딩 활용 · 비개발자 3시간 과정</a></dd></div>
           </dl>
         </article>
         <article class="course">
@@ -871,6 +889,7 @@
             <div><dt>주요 내용</dt><dd>프롬프트·대화 시나리오 설계, ChatGPT API, LangChain, 벡터DB·문서 검색, AI 서비스 UX</dd></div>
             <div><dt>결과물</dt><dd>동작하는 챗봇 프로토타입과 발표</dd></div>
             <div><dt>운영 이력</dt><dd>프롬프트길드 · 타로챗봇 개발 스터디, LangChain 챗봇 개발 스터디 (2023)</dd></div>
+            <div><dt>교안 예시</dt><dd><a class="inline-link" href="/lessons/multi-agent/">Claude Code로 만드는 LangGraph 멀티 에이전트 · 120분</a></dd></div>
           </dl>
         </article>
         <article class="course">
@@ -900,7 +919,34 @@
     </div>
   </section>
 
-  <section id="teaching" class="band" aria-labelledby="teaching-h">
+  <section id="lessons" class="band" aria-labelledby="lessons-h">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2 id="lessons-h">교안 예시</h2>
+        <p>실제 강의 제안에 넣은 교안입니다. 수업이 어떤 흐름으로 진행되는지 미리 확인해 보세요.</p>
+      </div>
+      <ul class="lesson-list">
+        <li>
+          <a class="lesson-card" href="/lessons/vibe-coding/">
+            <span class="lc-meta">비개발자 대상 · 3시간 과정 · 실습형</span>
+            <span class="lc-title">바이브코딩 활용</span>
+            <span class="lc-desc">2교시 「따라 만들기」 50분 교안. 요청 → 확인 → 고치기를 반복해 실험 측정값 정리 도구를 완성합니다.</span>
+            <span class="lc-go">교안 보기</span>
+          </a>
+        </li>
+        <li>
+          <a class="lesson-card" href="/lessons/multi-agent/">
+            <span class="lc-meta">개발자·엔지니어 대상 · 120분 · 강사 시연형</span>
+            <span class="lc-title">Claude Code로 만드는 LangGraph 멀티 에이전트</span>
+            <span class="lc-desc">사내 문의 챗봇(도구 호출 슈퍼바이저)과 자동 조사 보고서 파이프라인(플래닝 슈퍼바이저)을 시연합니다.</span>
+            <span class="lc-go">교안 보기</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="teaching" aria-labelledby="teaching-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="teaching-h">교육 운영 이력</h2>
@@ -924,7 +970,7 @@
     </div>
   </section>
 
-  <section id="fields" aria-labelledby="fields-h">
+  <section id="fields" class="band" aria-labelledby="fields-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="fields-h">강의 가능 분야</h2>
@@ -954,7 +1000,7 @@
     </div>
   </section>
 
-  <section id="projects" class="band" aria-labelledby="projects-h">
+  <section id="projects" aria-labelledby="projects-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="projects-h">실무 프로젝트</h2>
@@ -977,7 +1023,7 @@
     </div>
   </section>
 
-  <section id="career" aria-labelledby="career-h">
+  <section id="career" class="band" aria-labelledby="career-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="career-h">경력 사항</h2>
@@ -999,7 +1045,7 @@
     </div>
   </section>
 
-  <section id="credentials" class="band" aria-labelledby="cred-h">
+  <section id="credentials" aria-labelledby="cred-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="cred-h">학력 · 자격</h2>
@@ -1021,7 +1067,7 @@
     </div>
   </section>
 
-  <section id="faq" class="faq-sec" aria-labelledby="faq-h">
+  <section id="faq" class="faq-sec band" aria-labelledby="faq-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="faq-h">자주 묻는 질문</h2>
@@ -1091,8 +1137,8 @@
     var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
     var map = {};
     links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-    var ids = ['glance', 'courses', 'teaching', 'fields', 'projects', 'career', 'credentials', 'faq', 'contact'];
-    var owner = { glance: null, career: 'projects', credentials: 'projects', faq: 'contact' };
+    var ids = ['glance', 'courses', 'lessons', 'teaching', 'fields', 'projects', 'career', 'credentials', 'faq', 'contact'];
+    var owner = { glance: null, fields: 'teaching', career: 'projects', credentials: 'projects', faq: 'contact' };
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
