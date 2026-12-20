@@ -265,3 +265,102 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 /* kv with long labels (e.g. learner pain-point quotes) */
 @media (min-width: 48rem) { .kv.wide div { grid-template-columns: 15rem minmax(0, 1fr); } }
 .kv.wide dt { word-break: keep-all; line-height: 1.55; }
+
+/* ===================== diagrams (.dg) =====================
+   All diagram text is real HTML; arrows/lines are decorative pseudo-elements.
+   Every diagram reflows to a vertical layout below 48rem, so no horizontal scroll. */
+.dg { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s-5); background: var(--bg); }
+.dg-cap { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; line-height: 1.4; margin-bottom: var(--s-4); }
+.dg-cap small { display: block; margin-top: var(--s-1); font-family: var(--font-body); font-size: .8125rem; font-weight: 500; color: var(--text-muted); }
+.dg-note { margin-top: var(--s-4); font-size: .8125rem; color: var(--text-muted); }
+.dg-node { display: grid; gap: .125rem; align-content: start; padding: var(--s-3) var(--s-4); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); font-size: .875rem; line-height: 1.5; }
+.dg-node strong { font-family: var(--font-display); font-size: .9375rem; font-weight: 700; color: var(--text); }
+.dg-node span, .dg-node small { color: var(--text-muted); }
+.dg-node em { font-style: normal; font-size: .75rem; font-weight: 700; color: var(--accent); }
+.is-on.dg-node, .dg-node.is-on { border-color: var(--accent); background: var(--accent-soft); }
+.dg-node.is-human { border-style: dashed; }
+.dg-node.is-warn { border-color: var(--bad); background: var(--bad-soft); }
+.dg-node.is-good { border-color: var(--good); background: var(--good-soft); }
+
+/* 1) flow: ordered steps with arrows (→ desktop, ↓ mobile) */
+.dg-flow { display: grid; gap: var(--s-6); counter-reset: dgf; }
+.dg-flow > li { position: relative; }
+.dg-flow > li:not(:last-child)::after { content: ""; position: absolute; left: 50%; bottom: calc(-1 * var(--s-6) + .25rem); width: .625rem; height: .625rem;
+  border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); transform: translateX(-50%) rotate(45deg); }
+@media (min-width: 48rem) {
+  .dg-flow { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s-8); }
+  .dg-flow > li:not(:last-child)::after { left: auto; right: calc(-1 * var(--s-8) / 2 - .375rem); top: 50%; bottom: auto; transform: translateY(-50%) rotate(-45deg); }
+}
+.dg-flow.is-numbered > li > .dg-node::before { counter-increment: dgf; content: counter(dgf); font-family: var(--font-display); font-weight: 800; font-size: .8125rem; color: var(--accent); }
+.dg-back { margin-top: var(--s-3); padding: var(--s-2) var(--s-3); border: 2px dashed var(--line); border-top: 0; border-radius: 0 0 var(--radius-sm) var(--radius-sm); text-align: center; font-size: .8125rem; font-weight: 600; color: var(--text-muted); }
+
+/* 2) gantt: time bars proportional to minutes. Set --total on .dg-gantt, --s (start) and --d (duration) on .dg-bar */
+.dg-gantt { display: grid; gap: var(--s-2); }
+.dg-row { display: grid; gap: var(--s-1); }
+@media (min-width: 48rem) { .dg-row { grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s-3); align-items: center; } }
+.dg-lab { font-size: .8125rem; font-weight: 700; color: var(--text-muted); }
+.dg-track { position: relative; height: 2.25rem; border-radius: var(--radius-sm); background: var(--band); }
+.dg-bar { position: absolute; top: 0; bottom: 0; left: calc(var(--s) / var(--total) * 100%); width: calc(var(--d) / var(--total) * 100% - 2px);
+  display: flex; align-items: center; padding-inline: .5rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  border-radius: 4px; background: color-mix(in srgb, var(--accent) 22%, var(--bg)); color: var(--text); font-size: .75rem; font-weight: 600; }
+.dg-bar.is-on { background: var(--accent); color: var(--on-accent); }
+.dg-bar.is-break { background: repeating-linear-gradient(135deg, var(--line) 0 4px, transparent 4px 8px); color: var(--text-muted); }
+.dg-axis { display: flex; justify-content: space-between; font-size: .6875rem; color: var(--text-muted); }
+@media (min-width: 48rem) { .dg-axis { margin-left: calc(7rem + var(--s-3)); } }
+.dg-legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-3); font-size: .75rem; color: var(--text-muted); }
+.dg-legend i { display: inline-block; width: .75rem; height: .75rem; border-radius: 3px; margin-right: .375rem; vertical-align: -1px; background: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
+.dg-legend i.is-on { background: var(--accent); }
+.dg-legend i.is-break { background: repeating-linear-gradient(135deg, var(--line) 0 3px, transparent 3px 6px); border: 1px solid var(--line); }
+
+/* 3) tree: one root and its children (hub/supervisor, structure) */
+.dg-tree { display: grid; justify-items: center; gap: var(--s-6); }
+.dg-tree > .dg-node { position: relative; min-width: 12rem; text-align: center; }
+.dg-tree > .dg-node::after { content: ""; position: absolute; left: 50%; bottom: calc(-1 * var(--s-6)); height: var(--s-6); border-left: 2px solid var(--line); }
+.dg-kids { width: 100%; display: grid; gap: var(--s-3); position: relative; padding-top: var(--s-3); border-top: 2px solid var(--line); }
+@media (min-width: 48rem) { .dg-kids { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+.dg-kids > li > .dg-node { height: 100%; }
+
+/* 4) matrix: 2×2 with axis labels */
+.dg-matrix { display: grid; grid-template-columns: auto 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: var(--s-2); }
+.dg-matrix .ax { font-size: .75rem; font-weight: 700; color: var(--text-muted); display: grid; place-items: center; text-align: center; }
+.dg-matrix .ax.y { max-width: 4.5rem; }
+@media (max-width: 30rem) { .dg-matrix { grid-template-columns: 1fr; grid-template-rows: none; } .dg-matrix .ax { display: none; } .dg-matrix .dg-node::before { content: attr(data-ax); font-size: .6875rem; font-weight: 700; color: var(--text-muted); } }
+
+/* 5) lanes: who does what (AI vs 사람, 강사 vs 학습자). Place cells with style="--c:2" (column, 1-based) */
+.dg-lanes { display: grid; gap: var(--s-2); }
+.dg-lane { display: grid; gap: var(--s-2); padding: var(--s-3); border-radius: var(--radius-sm); background: var(--band); }
+.dg-lane > b { font-size: .8125rem; color: var(--text-muted); }
+@media (min-width: 48rem) {
+  .dg-lanes { --cols: 4; }
+  .dg-lane { grid-template-columns: 6rem repeat(var(--cols), minmax(0, 1fr)); align-items: stretch; }
+  .dg-lane > b { align-self: center; }
+  .dg-lane > .dg-node { grid-column: calc(var(--c, 1) + 1); }
+}
+
+/* 6) bars: quantitative comparison (starts at 0, value label at bar end). Set --v (0–100 %) */
+.dg-bars { display: grid; gap: var(--s-3); }
+.dg-bars > li { display: grid; gap: var(--s-1); font-size: .8125rem; }
+@media (min-width: 48rem) { .dg-bars > li { grid-template-columns: 8rem minmax(0, 1fr); align-items: center; gap: var(--s-3); } }
+.dg-bars .lab { color: var(--text-muted); font-weight: 600; }
+.dg-bars .bar { display: flex; align-items: center; gap: var(--s-2); }
+.dg-bars .bar::before { content: ""; height: 1rem; width: calc(var(--v) * 1%); max-width: calc(100% - 4.5rem); min-width: 2px; border-radius: 0 4px 4px 0; background: var(--accent); }
+.dg-bars .bar.is-muted::before { background: color-mix(in srgb, var(--accent) 30%, var(--bg)); }
+.dg-bars .bar b { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+/* 7) canvas: named-area grid (e.g. Business Model Canvas). Children get style="grid-area:kp" etc. */
+.dg-bmc { display: grid; gap: var(--s-2); }
+@media (min-width: 56rem) {
+  .dg-bmc { grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-areas: "kp kp ka ka vp vp cr cr cs cs" "kp kp kr kr vp vp ch ch cs cs" "co co co co co rv rv rv rv rv"; }
+}
+.dg-bmc > .dg-node { min-height: 5.5rem; }
+
+/* 8) stack: layers top→bottom (e.g. PRD sections, architecture) */
+.dg-stack { display: grid; gap: 2px; border-radius: var(--radius-sm); overflow: hidden; }
+.dg-stack > .dg-node { border-radius: 0; border-width: 0; background: var(--band); }
+@media (min-width: 48rem) { .dg-stack > .dg-node { grid-template-columns: 10rem minmax(0, 1fr); align-items: baseline; gap: var(--s-4); } }
+.dg-stack > .dg-node.is-on { background: var(--accent-soft); }
+@media (max-width: 55.99rem) { .dg-bmc > .dg-node { grid-area: auto !important; } }
+@media (max-width: 55.99rem) { .dg-bmc > .dg-node { min-height: 0; } }
+
+.dg-lab .dg-sub { display: block; font-size: .75rem; font-weight: 500; color: var(--text); }

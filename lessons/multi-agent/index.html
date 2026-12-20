@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-8ExtraBold.woff2" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/lesson.css?v=7">
+<link rel="stylesheet" href="/assets/lesson.css?v=9">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -153,6 +153,12 @@
             <li class="card"><h3>동작 추적 불가</h3><p>어떤 에이전트가 언제 무엇을 했는지 몰라 고치기 어려움</p></li>
           </ul>
           <p class="callout block">개발자에게 필요한 역량은 프롬프트를 더 길게 쓰는 것이 아니라 역할·위임·계획의 경계를 설계하는 것입니다.</p>
+          <h3 class="block">학습 목표와 확인 방법</h3>
+          <dl class="kv block">
+            <div><dt>목표 1 · 구조 고르기</dt><dd>세 가지 질문으로 자기 업무에 맞는 구조를 고를 수 있습니다.<br>확인: 인트로 끝에 자기 업무 하나를 네 가지 구조 중 하나로 골라 채팅창이나 메모에 적습니다.</dd></div>
+            <div><dt>목표 2 · 병렬 핸드오프</dt><dd>슈퍼바이저가 두 담당을 동시에 부르는 과정을 실행 기록에서 찾을 수 있습니다.<br>확인: 세션 1 관찰 포인트 4개를 Studio 화면에서 함께 짚습니다.</dd></div>
+            <div><dt>목표 3 · 재계획 루프</dt><dd>라운드마다 <code>plan</code>과 <code>past_steps</code>가 어떻게 바뀌는지 설명할 수 있습니다.<br>확인: 세션 2 Round 2 화면에서 "다음에 빠질 단계"를 수강생이 먼저 맞힙니다.</dd></div>
+          </dl>
         </section>
 
         <section class="part" id="choose" aria-labelledby="choose-h">
@@ -176,6 +182,16 @@
         <section class="part" id="plan" aria-labelledby="plan-h">
           <p class="part-label">인트로 · 10분</p>
           <h2 id="plan-h">120분 동안 인트로, 세션 1, 세션 2 순서로 시연합니다</h2>
+          <figure class="dg block">
+            <figcaption class="dg-cap">120분 중 110분이 두 세션 시연입니다<small>세션 2는 계획 → 실행 → 재계획까지 보여 주므로 10분 더 씁니다</small></figcaption>
+            <div class="dg-gantt" style="--total:120">
+              <div class="dg-row"><span class="dg-lab">인트로</span><div class="dg-track"><span class="dg-bar" style="--s:0;--d:10">10분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">세션 1</span><div class="dg-track"><span class="dg-bar" style="--s:10;--d:50">사내 문의 챗봇 50분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">세션 2</span><div class="dg-track"><span class="dg-bar is-on" style="--s:60;--d:60">조사 보고서 파이프라인 60분</span></div></div>
+            </div>
+            <div class="dg-axis" aria-hidden="true"><span>0</span><span>40</span><span>80</span><span>120분</span></div>
+            <p class="dg-legend"><span><i></i>인트로·세션 1</span><span><i class="is-on"></i>가장 긴 시연</span></p>
+          </figure>
           <ol class="cards c3 block">
             <li class="card">
               <div class="top"><span class="no">인트로</span><span class="tag num">10분</span></div>
@@ -209,23 +225,38 @@
               <figcaption>멀티 에이전트는 "에이전트를 여러 개 만든다"가 아니라 "누가 무엇을 맡는가"를 먼저 정하는 일입니다.</figcaption>
             </figure>
           </div>
-          <div class="compare block">
-            <div class="bad"><h3>단일 에이전트</h3><ul><li>도구가 늘수록 엉뚱한 도구를 고른다</li><li>두 가지를 물으면 한쪽만 답한다</li><li>긴 작업은 중간에 방향을 잃는다</li></ul></div>
-            <div class="good"><h3>멀티 에이전트 (오늘 시연)</h3><ul><li>담당마다 도구 1~4개 → 선택이 정확하다</li><li>서로 기다리지 않는 일은 동시에 처리한다</li><li>긴 작업은 계획과 실행을 나눈다 (세션 2)</li></ul></div>
-          </div>
+          <figure class="dg block">
+            <figcaption class="dg-cap">단일 에이전트의 문제 네 가지를 오늘 시연에서 하나씩 풉니다<small>위 칸은 문제, 가운데 칸은 해법, 아래 칸은 확인하는 시점입니다</small></figcaption>
+            <div class="dg-lanes" style="--cols:4">
+              <div class="dg-lane"><b>문제</b><div class="dg-node is-warn" style="--c:1"><strong>도구 과적재</strong><span>엉뚱한 도구 선택</span></div><div class="dg-node is-warn" style="--c:2"><strong>복합 질문 누락</strong><span>한쪽만 답함</span></div><div class="dg-node is-warn" style="--c:3"><strong>긴 작업 이탈</strong><span>단계 누락·반복</span></div><div class="dg-node is-warn" style="--c:4"><strong>추적 불가</strong><span>누가 했는지 모름</span></div></div>
+              <div class="dg-lane"><b>해법</b><div class="dg-node" style="--c:1"><strong>담당별 도구 1~4개</strong></div><div class="dg-node is-on" style="--c:2"><strong>동시 핸드오프</strong><span>Command · Send</span></div><div class="dg-node" style="--c:3"><strong>계획과 실행 분리</strong><span>plan · past_steps</span></div><div class="dg-node" style="--c:4"><strong>실행 기록</strong><span>LangGraph Studio</span></div></div>
+              <div class="dg-lane"><b>확인</b><div class="dg-node is-human" style="--c:1"><strong>세션 1 Step 1</strong></div><div class="dg-node is-human" style="--c:2"><strong>세션 1 Step 2</strong></div><div class="dg-node is-human" style="--c:3"><strong>세션 2</strong></div><div class="dg-node is-human" style="--c:4"><strong>두 세션 모두</strong></div></div>
+            </div>
+          </figure>
         </section>
 
         <section class="part" id="method" aria-labelledby="method-h">
           <p class="part-label">진행 방식</p>
           <h2 id="method-h">강사가 Claude Code에 설계를 말하고, 수강생은 구조를 봅니다</h2>
           <p class="desc">멀티 에이전트 코드는 2시간 안에 직접 작성하며 배우기 어렵습니다. 그래서 강사 시연 중심으로 진행합니다.</p>
-          <ol class="cards c4 block">
-            <li class="card"><span class="no">1</span><h3>설계 설명</h3><p>강사가 Claude Code에 만들 파일·조건·완료 기준을 전달</p></li>
-            <li class="card"><span class="no">2</span><h3>코드 생성</h3><p>Claude Code가 에이전트 코드를 생성</p></li>
-            <li class="card"><span class="no">3</span><h3>Studio 실행</h3><p>LangGraph Studio에서 생성된 코드를 실행</p></li>
-            <li class="card on"><span class="no">4</span><h3>실행 기록 관찰</h3><p>누가 언제 무엇을 맡았는지 화면으로 확인</p></li>
-          </ol>
+          <figure class="dg block">
+            <figcaption class="dg-cap">Step마다 설명 → 생성 → 실행 → 관찰을 한 바퀴 돕니다<small>점선은 강사가 직접 하는 일, 강조는 수강생이 집중할 단계입니다</small></figcaption>
+            <ol class="dg-flow is-numbered">
+              <li><div class="dg-node is-human"><strong>설계 설명</strong><span>파일·조건·완료 기준 전달</span></div></li>
+              <li><div class="dg-node"><strong>코드 생성</strong><span>Claude Code가 작성</span></div></li>
+              <li><div class="dg-node"><strong>Studio 실행</strong><span>LangGraph Studio</span></div></li>
+              <li><div class="dg-node is-on"><strong>실행 기록 관찰</strong><span>누가 언제 무엇을 맡았나</span></div></li>
+            </ol>
+            <p class="dg-back"><span>↻ 완료 기준과 다르면 1로 돌아가 조건을 고쳐 말합니다</span></p>
+          </figure>
           <p class="callout block">수강생 준비물은 없습니다. 시연이 끝나면 완성 코드를 공유해 각자 다시 실행해 볼 수 있게 합니다.</p>
+          <h3 class="block">강사 운영 메모</h3>
+          <dl class="kv block">
+            <div><dt>강사 준비물</dt><dd>LLM API 키와 Tavily API 키, Studio가 열린 상태의 시연 환경, 미리 실행해 둔 완성 코드와 실행 기록 화면(생성이 늦거나 실패할 때 바로 전환)</dd></div>
+            <div><dt>전환 멘트</dt><dd>인트로 → 세션 1: "질문 두 개를 한 번에 던지면 누가 받는지 보겠습니다."<br>세션 1 → 세션 2: "이번에는 서로 기다려야 하는 일, 앞 결과가 뒤 단계의 입력이 되는 일을 나눠 보겠습니다."</dd></div>
+            <div><dt>빠른 수강생</dt><dd>공유된 완성 코드에서 질문을 바꿔 실행하고, 어느 담당이 불렸는지 실행 기록으로 확인합니다. 세션 2는 계획 단계 수를 늘려 스텝 수가 어떻게 바뀌는지 계산합니다.</dd></div>
+            <div><dt>따라오기 어려운 수강생</dt><dd>코드는 넘기고 그래프 그림과 관찰 포인트만 따라갑니다. 질문은 세션 끝 Q&amp;A에 모아 답합니다.</dd></div>
+          </dl>
         </section>
 
         <section class="part" id="s1" aria-labelledby="s1-h">
@@ -296,10 +327,10 @@
             <div>
               <p><strong>질문: "연차 규정 알려주고 최근 AI 뉴스도 찾아줘"</strong></p>
               <ul class="checks" style="margin-top:1rem">
-                <li>supervisor의 AI 메시지에 <code>tool_calls</code>가 2개 들어 있다</li>
-                <li>그래프에서 web_search와 faq 노드가 동시에 켜진다</li>
-                <li>각 에이전트가 받은 입력은 전체 대화가 아니라 <code>query</code> 한 줄이다</li>
-                <li>두 결과가 supervisor로 돌아와 하나의 답으로 합쳐진다</li>
+                <li>supervisor의 AI 메시지에 <code>tool_calls</code>가 2개 들어 있습니다</li>
+                <li>그래프에서 web_search와 faq 노드가 동시에 켜집니다</li>
+                <li>각 에이전트가 받은 입력은 전체 대화가 아니라 <code>query</code> 한 줄입니다</li>
+                <li>두 결과가 supervisor로 돌아와 하나의 답으로 합쳐집니다</li>
               </ul>
             </div>
           </div>
@@ -315,6 +346,15 @@
               <figcaption>State (MessagesState): <code>messages</code> · <code>plan: List[str]</code> · <code>past_steps: List[tuple]</code> · <code>next: str</code></figcaption>
             </figure>
           </div>
+          <figure class="dg block">
+            <figcaption class="dg-cap">네 에이전트는 State 네 칸을 함께 읽고 씁니다<small>재계획의 기준은 <code>plan</code>입니다</small></figcaption>
+            <div class="dg-stack">
+              <div class="dg-node"><strong>messages</strong><span>사용자 요청과 대화 기록</span></div>
+              <div class="dg-node is-on"><strong>plan · List[str]</strong><span>남은 단계. planning이 쓰고, 끝난 단계는 빠집니다</span></div>
+              <div class="dg-node"><strong>past_steps · List[tuple]</strong><span>끝난 (작업, 결과). 다음 계획의 근거가 됩니다</span></div>
+              <div class="dg-node"><strong>next · str</strong><span>다음 담당. supervisor가 research 또는 canvas로 정합니다</span></div>
+            </div>
+          </figure>
         </section>
 
         <section class="part" id="s2-replan" aria-labelledby="s2-replan-h">
@@ -327,10 +367,19 @@
               <figcaption>Round 1 → Round 2 → Round 3 → 완료</figcaption>
             </figure>
           </div>
+          <figure class="dg block">
+            <figcaption class="dg-cap">한 라운드는 4스텝이고, plan이 빌 때까지 반복합니다<small>3단계 계획이면 4스텝 × 3라운드 + 마지막 planning = 13스텝</small></figcaption>
+            <ol class="dg-flow is-numbered">
+              <li><div class="dg-node is-on"><strong>planning</strong><span>계획 수립·재계획</span></div></li>
+              <li><div class="dg-node"><strong>supervisor</strong><span>plan[0]을 담당에 배정</span></div></li>
+              <li><div class="dg-node"><strong>research · canvas</strong><span>단계 실행</span></div></li>
+              <li><div class="dg-node"><strong>supervisor</strong><span>past_steps에 기록</span></div></li>
+            </ol>
+            <p class="dg-back"><span>↻ 1로 돌아가 남은 plan을 다시 세웁니다. plan이 비면 planning이 최종 답변 → END</span></p>
+          </figure>
           <ul class="checks block">
-            <li>한 라운드 = planning → supervisor(배정) → 에이전트 → supervisor(기록)</li>
-            <li>끝난 단계는 plan에서 빠지고, (작업, 결과)가 past_steps에 쌓인다</li>
-            <li>3단계 계획이면 총 13스텝 (4스텝 × 3라운드 + 마지막 planning)</li>
+            <li>끝난 단계는 plan에서 빠지고, (작업, 결과)가 past_steps에 쌓입니다</li>
+            <li>조사 결과가 부족하면 planning이 남은 계획에 조사 단계를 추가할 수 있습니다</li>
           </ul>
         </section>
 
@@ -367,6 +416,6 @@
 <footer>
   <div class="wrap"><span>© <span class="num">2026</span> 서승연 Seo Seung Yeon</span><a href="/">uxdbea.com</a></div>
 </footer>
-<script src="/assets/lesson.js?v=3" defer></script>
+<script src="/assets/lesson.js?v=4" defer></script>
 </body>
 </html>

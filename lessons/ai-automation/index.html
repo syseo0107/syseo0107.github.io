@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-8ExtraBold.woff2" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/lesson.css?v=7">
+<link rel="stylesheet" href="/assets/lesson.css?v=9">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -152,10 +152,11 @@
           </div>
           <h3 class="sub-h">학습 목표</h3>
           <ul class="checks block">
-            <li>역할·맥락·작업·형식·조건 5요소로 업무 요청문을 쓸 수 있습니다.</li>
-            <li>AI가 쓴 보고서 초안을 원문과 대조해 숫자·이름·빠진 결정 사항을 찾아낼 수 있습니다.</li>
-            <li>내 업무를 입력·판단·출력 단계로 나누고, AI에 맡길 단계와 사람이 확인할 단계를 설명할 수 있습니다.</li>
+            <li>역할·맥락·작업·형식·조건 5요소로 업무 요청문을 쓸 수 있습니다. <small class="tag">1·2교시</small></li>
+            <li>AI가 쓴 보고서 초안을 원문과 대조해 숫자·이름·빠진 결정 사항을 찾아낼 수 있습니다. <small class="tag">2교시</small></li>
+            <li>내 업무를 입력·판단·출력 단계로 나누고, AI에 맡길 단계와 사람이 확인할 단계를 설명할 수 있습니다. <small class="tag">3교시</small></li>
           </ul>
+          <p class="desc block">프롬프트는 AI에게 보내는 요청문입니다. 이 교안에서는 '요청문'으로 부릅니다. 목표마다 어떤 실습으로 익히고 무엇으로 확인하는지는 <a class="inline-link" href="#outcome">최종 산출물</a>에 정리했습니다.</p>
           <h3 class="sub-h">이 교육에서 쓰는 도구와 비용</h3>
           <dl class="kv block">
             <div><dt>생성형 AI</dt><dd><b>역할</b> ChatGPT 등 수강생이 요청문을 넣고 초안을 받는 실습 도구<br><b>비용</b> 무료 플랜으로 실습 가능 (사용량 제한이 있을 수 있음). 기관이 허용한 계정이 있으면 그 계정을 씁니다</dd></div>
@@ -182,6 +183,18 @@
           <p class="part-label">과정 구성 · 3시간</p>
           <h2 id="structure-h">3시간 동안 내 업무 템플릿 3개를 만들어 갑니다</h2>
           <p class="desc">교시마다 실제 업무 하나를 정해 AI에게 맡기고, 결과를 확인하고, 다시 쓰는 템플릿으로 저장합니다.</p>
+          <figure class="dg block">
+            <figcaption class="dg-cap">180분은 세 교시와 쉬는 시간 두 번으로 나뉘고, 이 교안은 가운데 2교시입니다<small>13:00 시작 기준 · 교시 사이 10분 휴식</small></figcaption>
+            <div class="dg-gantt" style="--total:180">
+              <div class="dg-row"><span class="dg-lab">1교시 기본기</span><div class="dg-track"><span class="dg-bar" style="--s:0;--d:50">50분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">쉬는 시간</span><div class="dg-track"><span class="dg-bar is-break" style="--s:50;--d:10"></span></div></div>
+              <div class="dg-row"><span class="dg-lab">2교시 보고서</span><div class="dg-track"><span class="dg-bar is-on" style="--s:60;--d:50">회의록 → 보고서 50분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">쉬는 시간</span><div class="dg-track"><span class="dg-bar is-break" style="--s:110;--d:10"></span></div></div>
+              <div class="dg-row"><span class="dg-lab">3교시 Excel·PPT</span><div class="dg-track"><span class="dg-bar" style="--s:120;--d:60">60분</span></div></div>
+            </div>
+            <div class="dg-axis" aria-hidden="true"><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span></div>
+            <p class="dg-legend"><span><i></i>다른 교시</span><span><i class="is-on"></i>이 교안</span><span><i class="is-break"></i>휴식 10분</span></p>
+          </figure>
           <ol class="cards c3 block">
             <li class="card">
               <div class="top"><span class="no">1교시</span><span class="tag num">13:00–13:50</span></div>
@@ -204,18 +217,34 @@
           </ol>
           <p class="callout strong block">결과물: 보고서 · Excel · 발표 개요용 프롬프트 템플릿 3개를 내 파일로 저장해 갑니다</p>
           <h3 class="sub-h">전체 교육 흐름</h3>
-          <p class="callout block">요청문 쓰는 법 → 결과를 검증하는 법 → 내 업무에 넓혀 쓰는 법</p>
+          <figure class="dg block">
+            <figcaption class="dg-cap">요청문을 고정해야 검증할 수 있고, 검증할 수 있어야 업무를 넓힐 수 있습니다<small>앞 교시의 산출물이 다음 교시의 재료가 됩니다</small></figcaption>
+            <ol class="dg-flow is-numbered">
+              <li><div class="dg-node"><em>1교시</em><strong>요청문 쓰는 법</strong><span>5요소로 요청을 고정</span></div></li>
+              <li><div class="dg-node is-on"><em>2교시 · 이 교안</em><strong>결과를 검증하는 법</strong><span>원문과 대조하고 고쳐 달라고 요청</span></div></li>
+              <li><div class="dg-node"><em>3교시</em><strong>내 업무에 넓혀 쓰는 법</strong><span>Excel 수식·발표 개요로 확장</span></div></li>
+            </ol>
+          </figure>
           <ul class="checks block">
             <li>요청문이 일정해야 결과를 비교하고 검증할 수 있으므로, 5요소를 1교시에 먼저 익힙니다.</li>
             <li>검증하는 습관이 생긴 뒤에 Excel 수식처럼 틀리면 바로 숫자가 어긋나는 업무로 넓힙니다.</li>
           </ul>
           <h3 class="sub-h">업무 분해표 · 3교시에 내 업무로 채웁니다</h3>
           <p class="desc block">업무 하나를 입력·판단·출력 세 단계로 쪼개고, 단계마다 AI가 할지 사람이 볼지 정합니다. 아래는 2교시 회의록 업무를 채운 예시입니다.</p>
-          <dl class="kv block">
-            <div><dt>입력</dt><dd><b>사람</b> 회의 중 메모를 적고, 실명·연락처를 가명으로 바꿔 붙여 넣습니다.</dd></div>
-            <div><dt>판단</dt><dd><b>AI 초안 → 사람 확인</b> 결정 사항·할 일·미정 사항을 AI가 나누고, 사람이 메모와 대조해 빠지거나 잘못 들어간 줄을 고릅니다.</dd></div>
-            <div><dt>출력</dt><dd><b>AI</b> 개요·결정 사항·할 일 표·확인 필요 네 칸으로 1쪽 초안을 씁니다.<br><b>사람</b> 숫자·이름을 검증하고 실명을 되돌린 뒤 결재에 올립니다.</dd></div>
-          </dl>
+          <figure class="dg block">
+            <figcaption class="dg-cap">AI가 초안을 쓸 때마다 사람이 바로 뒤에서 확인합니다<small>왼쪽에서 오른쪽으로 진행 · 점선 = 사람이 하는 일</small></figcaption>
+            <div class="dg-lanes" style="--cols:5">
+              <div class="dg-lane"><b>사람</b>
+                <div class="dg-node is-human" style="--c:1"><em>입력</em><strong>메모 가명 처리</strong><span>실명·연락처를 가명으로 바꿔 붙여 넣기</span></div>
+                <div class="dg-node is-human" style="--c:3"><em>판단</em><strong>메모와 대조</strong><span>빠지거나 잘못 들어간 줄 고르기</span></div>
+                <div class="dg-node is-human" style="--c:5"><em>출력</em><strong>검증 후 결재</strong><span>숫자·이름 확인, 실명 되돌리기</span></div>
+              </div>
+              <div class="dg-lane"><b>AI</b>
+                <div class="dg-node" style="--c:2"><em>판단</em><strong>내용 나누기</strong><span>결정 사항·할 일·미정 사항</span></div>
+                <div class="dg-node is-on" style="--c:4"><em>출력</em><strong>1쪽 초안</strong><span>개요·결정 사항·할 일 표·확인 필요</span></div>
+              </div>
+            </div>
+          </figure>
           <h3 class="sub-h">더 길게 운영할 때</h3>
           <dl class="kv block">
             <div><dt>특강 4시간</dt><dd>3교시 뒤에 60분을 더해, 수강생이 가져온 업무 1건을 템플릿으로 바꾸는 개별 실습을 합니다.</dd></div>
@@ -286,7 +315,19 @@
  ○ 휠체어석 확보 기한</pre>
             </div>
           </div>
-          <p class="callout block">메모의 숫자가 보고서에 그대로 있습니다. 60 + 80 + 40 = 180만 원, 150 + 50 = 200석. 물음표와 '미정'은 결정 사항이 아니라 '확인 필요'로 갔습니다.</p>
+          <figure class="dg block">
+            <figcaption class="dg-cap">메모 한 줄 한 줄이 보고서 네 칸 중 한 곳으로 갑니다<small>물음표와 '미정'은 결정 사항이 아니라 확인 필요로 보냅니다</small></figcaption>
+            <div class="dg-tree">
+              <div class="dg-node"><strong>회의 메모</strong><span>받아 적은 그대로</span></div>
+              <ul class="dg-kids">
+                <li><div class="dg-node"><em>1</em><strong>개요</strong><span>일시·장소·참석 4명</span></div></li>
+                <li><div class="dg-node is-on"><em>2</em><strong>결정 사항 3건</strong><span>설명회 일시·장소, 좌석 200석, 예산 180만 원</span></div></li>
+                <li><div class="dg-node"><em>3</em><strong>할 일 4건</strong><span>신청서·홍보물·공문·휠체어석, 담당과 기한</span></div></li>
+                <li><div class="dg-node is-warn"><em>4</em><strong>확인 필요 3건</strong><span>신청 방식(물음표), 수어 통역 업체, 휠체어석 기한</span></div></li>
+              </ul>
+            </div>
+            <p class="dg-note">합계도 메모와 같습니다. 60 + 80 + 40 = 180만 원, 150 + 50 = 200석. '작년 참석 112명'은 결정이 아니므로 결정 사항 아래 참고로 붙었습니다.</p>
+          </figure>
         </section>
 
         <section class="part" id="prompt" aria-labelledby="prompt-h">
@@ -331,7 +372,17 @@
         <section class="part" id="verify" aria-labelledby="verify-h">
           <p class="part-label">2교시 · 실습 2</p>
           <h2 id="verify-h">보고서를 올리기 전에 네 가지를 원문과 대조합니다</h2>
-          <p class="desc">AI 초안은 그럴듯해 보여도 숫자 하나, 이름 한 글자가 바뀔 수 있습니다. 메모와 보고서를 나란히 놓고 봅니다.</p>
+          <p class="desc">AI 초안은 그럴듯해 보여도 숫자 하나, 이름 한 글자가 바뀔 수 있습니다. 메모와 보고서를 나란히 놓고 봅니다. 네 번째 항목인 개인정보는 대조가 아니라 입력 전에 하는 확인이므로, 실제 순서는 아래와 같습니다.</p>
+          <figure class="dg block">
+            <figcaption class="dg-cap">가명 처리는 넣기 전에, 대조는 받은 뒤에 하고, 다른 점이 없어질 때까지 반복합니다<small>2교시 실습 전체의 기본 흐름</small></figcaption>
+            <ol class="dg-flow is-numbered">
+              <li><div class="dg-node is-human"><strong>가명 처리</strong><span>검증 ④ · 입력 전</span></div></li>
+              <li><div class="dg-node"><strong>초안 받기</strong><span>5요소 요청문 + 메모</span></div></li>
+              <li><div class="dg-node is-on"><strong>원문과 대조</strong><span>검증 ①②③ · 숫자, 이름, 빠진 줄</span></div></li>
+              <li><div class="dg-node is-human"><strong>고쳐 달라고 요청</strong><span>"어디가, 어떻게" 한 문장</span></div></li>
+            </ol>
+            <p class="dg-back"><span>↻ 다른 점이 없으면 실명을 되돌려 결재에 올리고, 있으면 3으로 돌아갑니다</span></p>
+          </figure>
           <ol class="cards c4 block">
             <li class="card"><span class="no">1</span><h3>숫자·날짜</h3><p>금액·인원·날짜·요일을 메모와 하나씩 대조합니다. 합계는 계산기로 다시 셉니다.</p><p class="num">예: 60 + 80 + 40 = 180만 원</p></li>
             <li class="card"><span class="no">2</span><h3>이름·기관명</h3><p>사람 이름, 직급, 부서·기관명의 글자를 확인합니다.</p><p>예: '행복동 주민센터'가 다른 동 이름으로 바뀌지 않았는지</p></li>
@@ -403,14 +454,32 @@
           <p class="part-label">2교시 · 50분 진행</p>
           <h2 id="practice-h">50분은 시연 → 요청 → 검증 → 템플릿 순서로 진행합니다</h2>
           <p class="desc">강사가 먼저 한 번 보여 주고, 같은 예제로 따라 한 뒤, 마지막 15분에 각자 업무로 바꿉니다.</p>
+          <figure class="dg block">
+            <figcaption class="dg-cap">50분 중 18분, 가장 긴 시간을 검증하고 고치는 데 씁니다<small>시연 7 + 요청 10 + 검증 18 + 템플릿 15 = 50분</small></figcaption>
+            <div class="dg-gantt" style="--total:50">
+              <div class="dg-row"><span class="dg-lab">시연 7분</span><div class="dg-track"><span class="dg-bar" style="--s:0;--d:7"></span></div></div>
+              <div class="dg-row"><span class="dg-lab">첫 보고서 받기</span><div class="dg-track"><span class="dg-bar" style="--s:7;--d:10">10분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">검증하고 고치기</span><div class="dg-track"><span class="dg-bar is-on" style="--s:17;--d:18">18분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">내 템플릿</span><div class="dg-track"><span class="dg-bar" style="--s:35;--d:15">15분 · 45분 제출</span></div></div>
+            </div>
+            <div class="dg-axis" aria-hidden="true"><span>0</span><span>25</span><span>50분</span></div>
+          </figure>
           <ol class="tl block">
             <li><p class="when num">0–7분</p><h3>시연</h3><p>강사 화면에서 메모 → 보고서 한 번 보여 주기. 나쁜 예 결과도 함께 띄웁니다</p></li>
             <li><p class="when num">7–17분</p><h3>첫 보고서 받기</h3><p>5요소 요청문에 예제 메모를 붙여 넣고 초안을 받습니다</p></li>
             <li class="main"><p class="when num">17–35분 · 검증하고 고치기</p><h3>네 가지 대조와 수정 요청</h3>
               <ol><li>메모와 보고서를 나란히 놓고 숫자·날짜, 이름·기관명 대조</li><li>메모 줄마다 체크하며 빠진 결정 사항 찾기</li><li>다른 점 하나씩 "어디가, 어떻게"로 고쳐 달라고 요청</li></ol></li>
-            <li><p class="when num">35–50분</p><h3>내 템플릿 만들기</h3><p>대괄호를 내 업무로 채워 저장하고, 옆 사람과 서로 검증해 봅니다</p></li>
+            <li><p class="when num">35–50분</p><h3>내 템플릿 만들기</h3><p>대괄호를 내 업무로 채워 저장하고, 옆 사람과 서로 검증해 봅니다. 45분에 보고서 초안과 템플릿을 제출하고, 남은 5분에 잘된 예 하나를 함께 봅니다</p></li>
           </ol>
           <p class="callout block">실제 회의록을 쓰고 싶은 수강생은 35분부터, 가명 처리를 마친 메모로만 실습합니다.</p>
+          <h3 class="sub-h">강사 운영 메모</h3>
+          <dl class="kv block">
+            <div><dt>7분 전환</dt><dd><b>멘트</b> "두 결과 중 결재에 바로 올릴 수 있는 쪽은 어디일까요? 차이는 요청문 한 장입니다. 이제 같은 요청문을 직접 넣어 봅니다."</dd></div>
+            <div><dt>17분 전환</dt><dd><b>멘트</b> "보고서가 그럴듯해 보여도 아직 올리지 않습니다. 메모 옆에 놓고 숫자부터 하나씩 짚어 봅니다."</dd></div>
+            <div><dt>35분 전환</dt><dd><b>멘트</b> "방금 쓴 요청문에서 다음 회의 때 바뀌는 단어에만 대괄호를 칩니다. 나머지는 그대로 둡니다."</dd></div>
+            <div><dt>빨리 끝낸 수강생</dt><dd><b>심화</b> 같은 메모로 '과장님 보고용 다섯 줄 요약'을 추가로 요청하거나, Claude·Gemini에 같은 요청문을 넣어 결과 차이를 검증 4단계로 비교합니다.</dd></div>
+            <div><dt>따라오기 어려운 수강생</dt><dd><b>보충</b> 17분까지 초안을 못 받았다면 강사가 나눠 준 완성 초안으로 검증부터 합니다. 템플릿은 [부서명]과 [보고 받는 사람] 두 칸만 채워도 제출로 인정합니다.</dd></div>
+          </dl>
         </section>
 
         <section class="part" id="stuck" aria-labelledby="stuck-h">
@@ -439,11 +508,18 @@
             <div><dt>② 2교시</dt><dd><b>보고서 자동화 템플릿</b> [대괄호 변수] 템플릿 파일 1개 + 검증 표시를 한 회의 결과 보고서 초안 1건</dd></div>
             <div><dt>③ 3교시</dt><dd><b>내 업무 템플릿 3종</b> 보고서·Excel 수식·발표 개요 템플릿 + 업무 분해표 1장 + 전후 소요 시간 기록</dd></div>
           </dl>
+          <h3 class="sub-h">학습 목표별 확인 방법</h3>
+          <dl class="kv block">
+            <div><dt>목표 1 · 5요소 요청문</dt><dd><b>활동</b> 1교시 첫 프롬프트, 2교시 실습 1<br><b>확인</b> 2교시 체크리스트 첫 항목</dd></div>
+            <div><dt>목표 2 · 원문 대조</dt><dd><b>활동</b> 2교시 실습 2 검증 4단계<br><b>확인</b> 대조 표시를 한 보고서 초안, 확인 필요 칸</dd></div>
+            <div><dt>목표 3 · 업무 분해</dt><dd><b>활동</b> 3교시 업무 분해표 (2교시 회의록 업무를 예시로 먼저 봅니다)<br><b>확인</b> 3교시 산출물의 업무 분해표 1장</dd></div>
+          </dl>
           <p class="desc block">2교시 수강생은 종료 5분 전에 보고서 초안과 템플릿을 제출합니다. 아래 항목이 모두 채워지면 2교시 목표를 달성한 것입니다.</p>
           <div class="split block">
             <div>
               <h3 class="sub-h">2교시 산출물 체크리스트</h3>
               <ul class="checks block">
+                <li>제출한 요청문에 역할·맥락·작업·형식·조건 5요소가 모두 들어 있다</li>
                 <li>보고서 초안 1건에 개요·결정 사항·할 일 표·확인 필요 네 칸이 모두 있다</li>
                 <li>예산 180만 원, 좌석 200석, 날짜가 메모와 같다고 대조 표시를 했다</li>
                 <li>'수어 통역 업체 미정'과 '신청 방식'이 확인 필요에 들어 있다</li>
@@ -485,6 +561,6 @@
 <footer>
   <div class="wrap"><span>© <span class="num">2026</span> 서승연 Seo Seung Yeon</span><a href="/">uxdbea.com</a></div>
 </footer>
-<script src="/assets/lesson.js?v=3" defer></script>
+<script src="/assets/lesson.js?v=4" defer></script>
 </body>
 </html>

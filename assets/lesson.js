@@ -24,6 +24,31 @@
     });
   });
 
+
+  // Gantt bars: when a label does not fit inside its bar (narrow screens), show it under the row label instead.
+  var bars = Array.prototype.slice.call(document.querySelectorAll('.dg-bar'));
+  function fitBars() {
+    bars.forEach(function (b) {
+      if (b.dataset.t == null) b.dataset.t = b.textContent.trim();
+      var row = b.closest('.dg-row');
+      var old = row && row.querySelector('.dg-sub');
+      if (old) old.remove();
+      b.textContent = b.dataset.t;
+      if (row && b.scrollWidth > b.clientWidth + 1) {
+        b.textContent = '';
+        var lab = row.querySelector('.dg-lab');
+        if (lab && lab.textContent.trim() !== b.dataset.t) {
+          var sm = document.createElement('small'); sm.className = 'dg-sub'; sm.textContent = b.dataset.t; lab.appendChild(sm);
+        }
+      }
+    });
+  }
+  if (bars.length) {
+    var t; fitBars();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBars);
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fitBars, 150); });
+  }
+
   if (!('IntersectionObserver' in window)) return;
   var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
   var byId = {};

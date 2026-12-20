@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-8ExtraBold.woff2" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/lesson.css?v=7">
+<link rel="stylesheet" href="/assets/lesson.css?v=9">
 <style>
 /* 평가표 표와 설계 이유 문단: lesson.css 변수만 사용 */
 .eval { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: .9375rem; border-top: 1px solid var(--text); }
@@ -157,7 +157,7 @@
           <div class="block why-text">
             <p>많은 직장인이 이미 ChatGPT에 사내 규정을 물어봤습니다. 답은 빠르고 그럴듯합니다. 그런데 "교육비는 연 얼마까지 지원되나요?"처럼 우리 회사에만 있는 숫자를 물으면, 모델은 일반적인 회사 이야기를 지어냅니다. 그래서 규정 전문을 통째로 붙여 넣어 보지만, 문서가 길어질수록 답이 흐려지고 어느 조항이 근거인지 알 수 없습니다.</p>
             <p>문제는 모델 성능이 아니라, 질문에 맞는 조항을 먼저 찾아서 근거로 넣는 구조를 만들지 않았다는 데 있습니다. 사람도 규정집을 처음부터 다 읽지 않고, 목차에서 해당 조항을 찾아 읽은 뒤 답합니다. RAG는 이 "찾아 읽고 답하기"를 코드로 옮기는 일입니다.</p>
-            <p>이 교시에서는 가상 회사의 복리후생 규정을 조각으로 나눠 벡터DB(ChromaDB)에 넣고, 질문하면 비슷한 조항 3개를 찾아 그 안에서만 답하게 만듭니다. 답 끝에는 출처 조항을 붙이고, 규정에 없는 질문에는 "찾지 못했습니다"라고 답하게 합니다.</p>
+            <p>이 교시에서는 가상 회사의 복리후생 규정을 조각으로 나눠 벡터DB(뜻이 비슷한 글을 찾아 주는 저장소, 여기서는 ChromaDB)에 넣고, 질문하면 비슷한 조항 3개를 찾아 그 안에서만 답하게 만듭니다. 답 끝에는 출처 조항을 붙이고, 규정에 없는 질문에는 "찾지 못했습니다"라고 답하게 합니다.</p>
           </div>
           <h3 class="sub-h">학습 목표</h3>
           <ul class="checks block">
@@ -182,7 +182,15 @@
         <section class="part" id="structure" aria-labelledby="structure-h">
           <p class="part-label">전체 교육 흐름 · 4회 × 3시간</p>
           <h2 id="structure-h">4회 동안 프롬프트에서 시작해 시연할 수 있는 챗봇까지 만듭니다</h2>
-          <p class="callout strong block">프롬프트 (1회) → RAG 기초 (2회) → 평가와 개선 (3회) → 화면과 시연 (4회)</p>
+          <figure class="dg block">
+            <figcaption class="dg-cap">검색을 먼저 완성하고, 평가로 고친 뒤, 화면은 마지막에 붙입니다<small>4회 × 3시간 · 이 교안은 2회차</small></figcaption>
+            <ol class="dg-flow is-numbered">
+              <li><div class="dg-node"><strong>프롬프트</strong><span>API 키 설정, 코드로 첫 질문</span></div></li>
+              <li><div class="dg-node is-on"><strong>RAG 기초</strong><span>조각 → 벡터DB → 출처 있는 답</span><em>이 교안 회차</em></div></li>
+              <li><div class="dg-node"><strong>평가와 개선</strong><span>평가표 10개로 고치기</span></div></li>
+              <li><div class="dg-node"><strong>화면과 시연</strong><span>웹 화면 연결, 발표</span></div></li>
+            </ol>
+          </figure>
           <ul class="checks block">
             <li>검색이 먼저 되어야 답 품질을 평가할 수 있습니다. 그래서 2회차에 검색과 출처 표기를 끝내고, 3회차에 평가표로 고칩니다.</li>
             <li>화면은 마지막에 붙입니다. 평가표로 확인하지 않은 챗봇에 화면부터 붙이면, 틀린 답도 그럴듯해 보이기 때문입니다.</li>
@@ -214,7 +222,19 @@
             </li>
           </ol>
           <h3 class="sub-h">2회차 3시간은 이렇게 나눕니다</h3>
-          <p class="block"><strong>RAG가 필요한 이유 (1교시) → 문서를 넣고 검색되게 만들기 (2교시) → 내 문서로 바꿔 보기 (3교시)</strong></p>
+          <figure class="dg block">
+            <figcaption class="dg-cap">180분 중 직접 실행하는 시간이 2·3교시 110분입니다<small>1교시 이해 → 2교시 예시 문서로 만들기 → 3교시 내 문서로 바꾸기</small></figcaption>
+            <div class="dg-gantt" style="--total:180">
+              <div class="dg-row"><span class="dg-lab">1교시</span><div class="dg-track"><span class="dg-bar" style="--s:0;--d:50">RAG가 필요한 이유 50분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">쉬는 시간</span><div class="dg-track"><span class="dg-bar is-break" style="--s:50;--d:10">10분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">2교시</span><div class="dg-track"><span class="dg-bar is-on" style="--s:60;--d:60">검색되게 만들기 60분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">쉬는 시간</span><div class="dg-track"><span class="dg-bar is-break" style="--s:120;--d:10">10분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">3교시</span><div class="dg-track"><span class="dg-bar" style="--s:130;--d:50">내 문서로 바꾸기 50분</span></div></div>
+            </div>
+            <div class="dg-axis" aria-hidden="true"><span>0</span><span>60</span><span>120</span><span>180분</span></div>
+            <p class="dg-legend"><span><i></i>1·3교시</span><span><i class="is-on"></i>이 교안 (2교시)</span><span><i class="is-break"></i>쉬는 시간</span></p>
+            <p class="dg-note">수업 50 + 60 + 50분, 쉬는 시간 10분 두 번으로 3시간입니다.</p>
+          </figure>
           <ol class="cards c3 block">
             <li class="card">
               <div class="top"><span class="no">1교시</span><span class="tag num">50분</span></div>
@@ -261,18 +281,25 @@
           <h2 id="pipeline-h">RAG는 미리 넣어 두고, 질문할 때 찾아서 답합니다</h2>
           <p class="desc">RAG는 "검색해서 찾은 글을 프롬프트에 붙여 답하게 하는 방식"입니다. 준비 단계 4개는 문서가 바뀔 때, 질문 단계 3개는 질문할 때마다 실행합니다.</p>
           <h3 class="sub-h">준비 단계 · 문서를 넣어 둡니다 (인덱싱)</h3>
-          <ol class="cards c4 block">
-            <li class="card"><span class="no">1</span><h3>문서</h3><p>복리후생 규정 텍스트 파일을 읽습니다</p></li>
-            <li class="card"><span class="no">2</span><h3>조각 나누기</h3><p>조항 하나 크기(청크)로 자릅니다</p></li>
-            <li class="card"><span class="no">3</span><h3>임베딩</h3><p>조각마다 뜻을 숫자 목록(벡터)으로 바꿉니다</p></li>
-            <li class="card"><span class="no">4</span><h3>벡터DB 저장</h3><p>조각 글과 벡터를 함께 ChromaDB에 넣습니다</p></li>
-          </ol>
+          <figure class="dg block">
+            <figcaption class="dg-cap">1~4단계는 문서가 바뀔 때만 다시 합니다<small>준비 단계 · 결과는 <code>chroma_db/</code> 폴더에 저장됩니다</small></figcaption>
+            <ol class="dg-flow">
+              <li><div class="dg-node"><em>1단계</em><strong>문서</strong><span>규정 텍스트 파일을 읽습니다</span></div></li>
+              <li><div class="dg-node"><em>2단계</em><strong>조각 나누기</strong><span>조항 하나 크기(청크)로 자릅니다</span></div></li>
+              <li><div class="dg-node"><em>3단계</em><strong>임베딩</strong><span>조각의 뜻을 숫자 목록(벡터)으로 바꿉니다</span></div></li>
+              <li><div class="dg-node is-on"><em>4단계</em><strong>벡터DB 저장</strong><span>조각 글과 벡터를 함께 ChromaDB에 넣습니다</span></div></li>
+            </ol>
+            <p class="dg-back"><span>↻ 규정이 바뀌면 1단계부터 다시 저장합니다</span></p>
+          </figure>
           <h3 class="sub-h">질문 단계 · 찾아서 답합니다 (질문마다)</h3>
-          <ol class="cards c3 block">
-            <li class="card"><span class="no">5</span><h3>질문 임베딩</h3><p>질문도 같은 방식으로 벡터로 바꿉니다</p></li>
-            <li class="card"><span class="no">6</span><h3>비슷한 조각 검색</h3><p>질문과 뜻이 가장 가까운 조각 3개를 가져옵니다</p></li>
-            <li class="card on"><span class="no">7</span><h3>답변 + 출처</h3><p>찾은 조각을 프롬프트에 넣고, 근거 조항과 함께 답하게 합니다</p></li>
-          </ol>
+          <figure class="dg block">
+            <figcaption class="dg-cap">5~7단계는 질문할 때마다 실행하고, 답은 찾은 조각 안에서만 만듭니다<small>질문 단계 · 4단계에서 저장한 벡터DB를 씁니다</small></figcaption>
+            <ol class="dg-flow">
+              <li><div class="dg-node"><em>5단계</em><strong>질문 임베딩</strong><span>질문도 같은 방식으로 벡터로 바꿉니다</span></div></li>
+              <li><div class="dg-node"><em>6단계</em><strong>비슷한 조각 검색</strong><span>뜻이 가장 가까운 조각 3개를 가져옵니다</span></div></li>
+              <li><div class="dg-node is-on"><em>7단계</em><strong>답변 + 출처</strong><span>찾은 조각을 프롬프트에 넣고 근거 조항과 함께 답합니다</span></div></li>
+            </ol>
+          </figure>
           <p class="callout block">검색은 늘 "가장 비슷한 3개"를 가져옵니다. 관련이 없어도 가져옵니다. 그래서 7단계 프롬프트에 "없으면 찾지 못했다고 답하라"는 규칙이 꼭 필요합니다.</p>
         </section>
 
@@ -316,6 +343,15 @@
           <p class="part-label">2교시 · 실습 1</p>
           <h2 id="chunk-h">조각은 조항 하나가 들어가는 크기로 자릅니다</h2>
           <p class="desc">조각 크기(chunk_size)는 조각 하나의 최대 글자 수, 겹침(chunk_overlap)은 긴 글이 잘릴 때 앞 조각 끝을 다음 조각 앞에 다시 붙이는 글자 수입니다.</p>
+          <figure class="dg block">
+            <figcaption class="dg-cap">조각을 작게 자를수록 수가 늘어납니다. 오늘은 조항이 하나씩 들어가는 9개입니다<small>같은 규정 파일을 나누기 단계(주석 1번)만 실행해 센 조각 수</small></figcaption>
+            <ul class="dg-bars">
+              <li><span class="lab">1000자 · 겹침 100</span><span class="bar is-muted" style="--v:8.7"><b>2개</b></span></li>
+              <li><span class="lab">200자 · 겹침 30</span><span class="bar" style="--v:39.1"><b>9개</b></span></li>
+              <li><span class="lab">60자 · 겹침 0</span><span class="bar is-muted" style="--v:100"><b>23개</b></span></li>
+            </ul>
+            <p class="dg-note">겹침은 조각 크기보다 작아야 합니다. 60자에서 겹침 30을 그대로 두면 조각이 더 늘어나므로, 60자 실험은 겹침 0으로 맞춥니다.</p>
+          </figure>
           <div class="compare block">
             <div class="bad">
               <h3>너무 큰 조각</h3>
@@ -329,9 +365,9 @@
             </div>
           </div>
           <dl class="kv block">
-            <div><dt>너무 작으면</dt><dd><code>chunk_size=60</code>이면 조각이 23개로 늘고, "부모 또는 배우자 사망 100만 원…"처럼 조항 이름이 빠진 조각이 생깁니다. 금액은 찾아도 어느 조항인지 알 수 없습니다.</dd></div>
+            <div><dt>너무 작으면</dt><dd><code>chunk_size=60, chunk_overlap=0</code>이면 조각이 23개로 늘고, "부모 또는 배우자 사망 100만 원…"처럼 조항 이름이 빠진 조각이 생깁니다. 금액은 찾아도 어느 조항인지 알 수 없습니다.</dd></div>
             <div><dt>겹침의 역할</dt><dd>오늘 문서는 조항이 모두 200자 이하라 겹침이 실제로 쓰이지 않습니다. 200자를 넘는 긴 조항이 있는 실제 규정에서는, 잘린 문장의 앞뒤 맥락을 이어 주는 역할을 합니다.</dd></div>
-            <div><dt>실습 방법</dt><dd>조각 크기를 1000, 200, 60으로 바꿔 나누기 단계(주석 1번)만 실행하고 <code>조각 N개</code> 출력이 2개, 9개, 23개로 바뀌는지 확인합니다. 이 단계는 API를 부르지 않아 비용이 들지 않습니다.</dd></div>
+            <div><dt>실습 방법</dt><dd>조각 크기·겹침을 1000·100, 200·30, 60·0으로 바꿔 나누기 단계(주석 1번)만 실행하고 <code>조각 N개</code> 출력이 2개, 9개, 23개로 바뀌는지 확인합니다. 이 단계는 API를 부르지 않아 비용이 들지 않습니다.</dd></div>
           </dl>
         </section>
 
@@ -408,6 +444,24 @@ print(answer.content)</pre></div>
               <div><dt>모델 이름</dt><dd>모델 이름과 가격은 자주 바뀝니다. 수업 당일 기준으로 안내하고, <code>MODEL</code>, <code>EMBED_MODEL</code> 두 줄만 바꿉니다.</dd></div>
             </dl>
           </div>
+          <figure class="dg block">
+            <figcaption class="dg-cap">문서 조각이 내 PC 밖으로 나가는 곳은 OpenAI 칸뿐입니다<small>비용과 보안 점검은 이 칸에서 합니다 · 열은 코드 주석 1)~4)</small></figcaption>
+            <div class="dg-lanes" style="--cols:4">
+              <div class="dg-lane"><b>코드 · 내 PC</b>
+                <div class="dg-node" style="--c:1"><em>1) 나누기</em><strong>조각 9개</strong><span>규정 파일을 200자 이하로</span></div>
+                <div class="dg-node" style="--c:4"><em>4) 답변</em><strong>프롬프트 조립</strong><span>규칙 3개 + 조각 3개 + 질문</span></div>
+              </div>
+              <div class="dg-lane"><b>OpenAI · 외부</b>
+                <div class="dg-node is-on" style="--c:2"><em>2) 저장</em><strong>조각 임베딩</strong><span>조각 9개를 벡터로</span></div>
+                <div class="dg-node is-on" style="--c:3"><em>3) 검색</em><strong>질문 임베딩</strong><span>질문 1개를 벡터로</span></div>
+                <div class="dg-node is-on" style="--c:4"><em>4) 답변</em><strong>답변 생성</strong><span>출처 조항을 붙여 답</span></div>
+              </div>
+              <div class="dg-lane"><b>ChromaDB</b>
+                <div class="dg-node" style="--c:2"><em>2) 저장</em><strong><code>chroma_db/</code></strong><span>내 PC 폴더에 조각 글과 벡터 보관</span></div>
+                <div class="dg-node" style="--c:3"><em>3) 검색</em><strong>비슷한 조각 3개</strong><span><code>k=3</code></span></div>
+              </div>
+            </div>
+          </figure>
           <h3 class="sub-h">API 키는 환경 변수로 넣습니다</h3>
           <pre class="data block"># macOS · Linux 터미널
 export OPENAI_API_KEY="발급받은 키"
@@ -480,10 +534,18 @@ $env:OPENAI_API_KEY="발급받은 키"</pre>
               </tbody>
             </table>
           </div>
-          <dl class="kv block">
-            <div><dt>Q2 원인</dt><dd>맞는 조각을 받았지만 출처 규칙을 놓쳤습니다. 프롬프트 문제입니다.</dd></div>
-            <div><dt>Q4 원인</dt><dd>검색된 조각 3개에 제2조가 없었습니다. 검색 문제입니다. 3회차에서 <code>k</code>와 조각 구성을 바꿔 다시 확인합니다.</dd></div>
-          </dl>
+          <figure class="dg block">
+            <figcaption class="dg-cap">틀린 답은 검색된 조각부터 보고, 검색 문제인지 프롬프트 문제인지 나눕니다<small>평가표 5행을 두 질문으로 분류: 맞는 조각이 왔는가? 답변 규칙을 지켰는가?</small></figcaption>
+            <div class="dg-matrix">
+              <span></span><span class="ax">답변 규칙 지킴</span><span class="ax">답변 규칙 놓침</span>
+              <span class="ax y">맞는 조각 옴</span>
+              <div class="dg-node is-good" data-ax="맞는 조각 옴 · 규칙 지킴"><strong>정상 · Q1, Q3, Q5</strong><span>Q5는 정답 조항이 없어 "찾지 못했습니다"가 정답</span></div>
+              <div class="dg-node" data-ax="맞는 조각 옴 · 규칙 놓침"><strong>프롬프트 문제 · Q2</strong><span>조각은 맞는데 출처 규칙을 놓침 → 규칙 문장 고치기</span></div>
+              <span class="ax y">맞는 조각 빠짐</span>
+              <div class="dg-node is-on" data-ax="맞는 조각 빠짐 · 규칙 지킴"><strong>검색 문제 · Q4</strong><span>제2조가 검색되지 않음 → 3회차에 <code>k</code>와 조각 구성 조정</span></div>
+              <div class="dg-node" data-ax="맞는 조각 빠짐 · 규칙 놓침"><strong>둘 다 문제</strong><span>검색부터 고친 뒤 다시 판정</span></div>
+            </div>
+          </figure>
           <h3 class="sub-h">산출물 ② 확인 체크리스트</h3>
           <ul class="checks block">
             <li>실행하면 <code>조각 9개</code>가 출력되고, <code>chroma_db/</code> 폴더가 생긴다</li>
@@ -491,6 +553,7 @@ $env:OPENAI_API_KEY="발급받은 키"</pre>
             <li>교육비 질문의 답에 100만 원과 출처 조항이 함께 나오고, 그 화면을 캡처했다</li>
             <li>주차 질문에 "규정에서 찾지 못했습니다"라고 답하고, 그 화면을 캡처했다</li>
             <li>평가표 5행을 채우고, 틀린 행에 원인(검색 / 프롬프트)을 적었다</li>
+            <li>코드 주석 1)~4)가 RAG 7단계 중 어느 단계인지 짝지어 말할 수 있다</li>
             <li>코드 파일 어디에도 API 키 문자열이 없다</li>
           </ul>
         </section>
@@ -499,13 +562,31 @@ $env:OPENAI_API_KEY="발급받은 키"</pre>
           <p class="part-label">2교시 · 60분 실습</p>
           <h2 id="practice-h">60분 동안 나누고, 저장하고, 검색하고, 평가합니다</h2>
           <p class="desc">강사가 한 단계를 화면으로 보여 주면, 수강생이 같은 단계를 바로 실행합니다. 한 단계가 끝나야 다음으로 넘어갑니다.</p>
+          <figure class="dg block">
+            <figcaption class="dg-cap">60분 중 25분을 저장 → 검색 → 답변에 씁니다<small>앞 20분은 준비와 무료 실험, 마지막 15분은 평가표</small></figcaption>
+            <div class="dg-gantt" style="--total:60">
+              <div class="dg-row"><span class="dg-lab">환경 확인</span><div class="dg-track"><span class="dg-bar" style="--s:0;--d:10">10분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">조각 나누기</span><div class="dg-track"><span class="dg-bar" style="--s:10;--d:10">10분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">저장·검색·답변</span><div class="dg-track"><span class="dg-bar is-on" style="--s:20;--d:25">출처 있는 답 25분</span></div></div>
+              <div class="dg-row"><span class="dg-lab">평가표 5행</span><div class="dg-track"><span class="dg-bar" style="--s:45;--d:15">15분</span></div></div>
+            </div>
+            <div class="dg-axis" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60분</span></div>
+            <p class="dg-legend"><span><i></i>준비·평가</span><span><i class="is-on"></i>핵심 실습</span></p>
+          </figure>
           <ol class="tl block">
             <li><p class="when num">0–10분</p><h3>환경 확인</h3><p>설치 확인, 환경 변수 설정, 선불 충전 여부 확인, 예시 규정 파일을 같은 폴더에 둡니다</p></li>
-            <li><p class="when num">10–20분</p><h3>조각 나누기</h3><p>조각 크기 1000, 200, 60으로 바꿔 조각 수 2·9·23개를 확인합니다</p></li>
+            <li><p class="when num">10–20분</p><h3>조각 나누기</h3><p>조각 크기·겹침을 1000·100, 200·30, 60·0으로 바꿔 조각 수 2·9·23개를 확인합니다. API를 부르지 않아 비용이 들지 않습니다</p></li>
             <li class="main"><p class="when num">20–45분 · 저장 → 검색 → 답변</p><h3>질문해서 출처 있는 답 받기</h3>
               <ol><li>임베딩해 ChromaDB에 저장 (<code>chroma_db/</code> 폴더 생성 확인)</li><li>교육비 질문으로 조각 3개 확인</li><li>프롬프트 연결 후 답변과 출처 확인, 화면 캡처</li><li>주차 질문으로 "찾지 못했습니다" 확인, 화면 캡처</li></ol></li>
             <li><p class="when num">45–60분</p><h3>평가표 5행</h3><p>Q1~Q5를 넣어 판정을 적고, 옆 사람과 틀린 행의 원인을 비교합니다</p></li>
           </ol>
+          <h3 class="sub-h">강사 운영 메모</h3>
+          <dl class="kv block">
+            <div><dt>준비물</dt><dd>설치가 끝난 강사 PC, <code>welfare_rules.txt</code>와 <code>rag_basic.py</code> 배포 링크, 선불 충전이 된 강사 계정(수강생 결제 문제 시 시연용), 평가표 5행 빈 양식</dd></div>
+            <div><dt>진행 멘트</dt><dd>20분: "지금부터 코드 주석 2)~4)가 아까 그린 7단계의 3~7단계입니다. 단계마다 무엇이 출력되는지 먼저 확인합니다."<br>45분: "답이 틀렸다면 모델 탓을 하기 전에 검색된 조각 3개를 다시 봅니다."</dd></div>
+            <div><dt>빨리 끝낸 분</dt><dd><code>k</code>를 3에서 5로 바꿔 Q4를 다시 실행하고, 제2조가 검색되는지와 답이 바뀌는지 평가표에 한 줄 더 적습니다.</dd></div>
+            <div><dt>늦어진 분</dt><dd>설치·결제 문제로 20분을 넘기면 강사 화면 시연을 보며 평가표 판정만 함께 적고, 실행은 쉬는 시간이나 3교시 시작 전에 맞춥니다. 산출물 ②는 3교시 끝까지 제출하면 됩니다.</dd></div>
+          </dl>
         </section>
 
         <section class="part" id="stuck" aria-labelledby="stuck-h">
@@ -546,6 +627,6 @@ $env:OPENAI_API_KEY="발급받은 키"</pre>
 <footer>
   <div class="wrap"><span>© <span class="num">2026</span> 서승연 Seo Seung Yeon</span><a href="/">uxdbea.com</a></div>
 </footer>
-<script src="/assets/lesson.js?v=3" defer></script>
+<script src="/assets/lesson.js?v=4" defer></script>
 </body>
 </html>
