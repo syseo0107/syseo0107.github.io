@@ -787,6 +787,20 @@
   @media (min-width: 48rem) { .why li { grid-template-columns: 2.5rem 15rem minmax(0, 1fr); gap: var(--s-6); align-items: baseline; } .why li::before { grid-row: auto; } }
 
 
+
+  /* guide: who it's for + differentiation */
+  .guide { display: grid; gap: var(--s-10) var(--s-8); }
+  @media (min-width: 56rem) { .guide { grid-template-columns: 1.15fr 1fr; } }
+  .guide-h { padding-bottom: var(--s-3); border-bottom: 1px solid var(--text); font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; }
+  .rec-list a { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 2.75rem; padding-block: var(--s-3); border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 1rem; line-height: 1.5; word-break: keep-all; transition: color var(--t-micro) var(--ease-out); }
+  .rec-list svg { flex: none; width: 1rem; height: 1rem; stroke: var(--text-muted); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--t-micro) var(--ease-out), stroke var(--t-micro) var(--ease-out); }
+  @media (hover: hover) { .rec-list a:hover { color: var(--accent); } .rec-list a:hover svg { stroke: var(--accent); transform: translateX(2px); } }
+  .diff-list { counter-reset: diff; }
+  .diff-list li { counter-increment: diff; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); padding-block: var(--s-3); border-bottom: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.6; word-break: keep-all; }
+  .diff-list li::before { content: counter(diff); font-family: var(--font-display); font-weight: 800; color: var(--accent); }
+  .guide-more { display: inline-block; margin-top: var(--s-4); font-size: 0.9375rem; }
+  .tg h3 { scroll-margin-top: 5rem; }
+
   /* impact: counts, effects, measures */
   .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--text); }
   @media (min-width: 48rem) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -849,6 +863,7 @@
   <div class="wrap">
     <a class="brand" href="#top" aria-label="uxdbea 서승연, 페이지 맨 위로"><svg class="brand-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M8 0H24A8 8 0 0 1 32 8V24A8 8 0 0 1 24 32H8A8 8 0 0 1 0 24V8A8 8 0 0 1 8 0ZM10 6H11A1.5 1.5 0 0 1 12.5 7.5V12H18.5A5 5 0 0 1 23.5 17V26H10A1.5 1.5 0 0 1 8.5 24.5V7.5A1.5 1.5 0 0 1 10 6ZM14 16H18A1.5 1.5 0 0 1 19.5 17.5V20.5A1.5 1.5 0 0 1 18 22H14A1.5 1.5 0 0 1 12.5 20.5V17.5A1.5 1.5 0 0 1 14 16Z"/></svg><span class="brand-name">uxdbea</span></a>
     <nav class="nav" aria-label="섹션 이동">
+      <a href="#guide">수강 안내</a>
       <a href="#topics">강의 주제</a>
       <a href="#courses">교육 과정</a>
       <a href="#teaching">운영 이력</a>
@@ -899,7 +914,44 @@
     </div>
   </section>
 
-  <section id="topics" aria-labelledby="topics-h">
+  <section id="guide" aria-labelledby="guide-h">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2 id="guide-h">수강 안내</h2>
+        <p>우리 기관 참여자가 해당되는지 먼저 확인해 보세요. 항목을 누르면 맞는 강의 주제로 이동합니다.</p>
+      </div>
+      <div class="guide">
+        <div>
+          <h3 class="guide-h">추천 대상</h3>
+          <ul class="rec-list">
+            <li><a href="#tg1"><span>AI를 써 보고 싶은데 어디서부터 시작해야 할지 모르는 분</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#tg1"><span>반복되는 문서·보고 업무 시간을 줄이고 싶은 분</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#tg2"><span>창업 아이템을 코딩 없이 빠르게 검증해 보고 싶은 분</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#tg2"><span>정부지원사업·공모전 제출 자료를 탄탄하게 만들고 싶은 분</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#tg3"><span>비전공자지만 내 서비스를 직접 만들어 포트폴리오로 보여 주고 싶은 분</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#tg4"><span>우리 제품과 업무에 AI 기능을 어떻게 넣을지 기획해야 하는 분</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#tg5"><span>챗봇·AI 에이전트를 직접 구현해 보고 싶은 분</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#tg6"><span>학생들이 AI를 안전하고 재미있게 경험하게 하고 싶은 학교·기관</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#tg7"><span>디지털 기기가 낯선 어르신 교육을 준비하는 복지기관</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="guide-h">차별화</h3>
+          <ul class="diff-list">
+            <li>금융·이커머스 현장에서 8년 넘게 서비스를 기획한 실무자가 직접 가르칩니다</li>
+            <li>고용노동부 NCS 확인강사 (인공지능 · 정보기술개발 · 정보기술전략·계획)</li>
+            <li>고등학생부터 시니어까지 6개 유형 학습자, 10개 기관과 교육을 운영했습니다</li>
+            <li>1회 특강부터 엘리스그룹 TPM 부트캠프 주강사까지 맡았습니다</li>
+            <li>실무 템플릿과 실제 사례로 수업하고, 끝나면 결과물이 나옵니다</li>
+            <li>교안 예시와 교육 사례를 공개해 수업 수준을 미리 확인할 수 있습니다</li>
+          </ul>
+          <a class="inline-link guide-more" href="#why">선택해야 하는 이유 자세히 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics" class="band" aria-labelledby="topics-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="topics-h">대상별 강의 주제</h2>
@@ -1009,7 +1061,7 @@
     </div>
   </section>
 
-  <section id="why" class="band" aria-labelledby="why-h">
+  <section id="why" aria-labelledby="why-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="why-h">저를 선택해야 하는 이유</h2>
@@ -1029,7 +1081,7 @@
     </div>
   </section>
 
-  <section id="impact" aria-labelledby="impact-h">
+  <section id="impact" class="band" aria-labelledby="impact-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="impact-h">기대효과와 성과 지표</h2>
@@ -1067,7 +1119,7 @@
     </div>
   </section>
 
-  <section id="courses" class="band" aria-labelledby="courses-h">
+  <section id="courses" aria-labelledby="courses-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="courses-h">진행 가능한 교육 과정</h2>
@@ -1153,7 +1205,7 @@
     </div>
   </section>
 
-  <section id="lessons" aria-labelledby="lessons-h">
+  <section id="lessons" class="band" aria-labelledby="lessons-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="lessons-h">교안 예시와 교육 사례</h2>
@@ -1191,7 +1243,7 @@
     </div>
   </section>
 
-  <section id="teaching" class="band" aria-labelledby="teaching-h">
+  <section id="teaching" aria-labelledby="teaching-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="teaching-h">교육 운영 이력</h2>
@@ -1215,7 +1267,7 @@
     </div>
   </section>
 
-  <section id="fields" aria-labelledby="fields-h">
+  <section id="fields" class="band" aria-labelledby="fields-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="fields-h">강의 가능 분야</h2>
@@ -1245,7 +1297,7 @@
     </div>
   </section>
 
-  <section id="projects" class="band" aria-labelledby="projects-h">
+  <section id="projects" aria-labelledby="projects-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="projects-h">실무 프로젝트</h2>
@@ -1268,7 +1320,7 @@
     </div>
   </section>
 
-  <section id="career" aria-labelledby="career-h">
+  <section id="career" class="band" aria-labelledby="career-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="career-h">경력 사항</h2>
@@ -1290,7 +1342,7 @@
     </div>
   </section>
 
-  <section id="credentials" class="band" aria-labelledby="cred-h">
+  <section id="credentials" aria-labelledby="cred-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="cred-h">학력 · 자격</h2>
@@ -1312,7 +1364,7 @@
     </div>
   </section>
 
-  <section id="faq" class="faq-sec" aria-labelledby="faq-h">
+  <section id="faq" class="faq-sec band" aria-labelledby="faq-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="faq-h">자주 묻는 질문</h2>
