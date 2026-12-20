@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>서승연 · AI 서비스 개발 강사 / 멘토</title>
-<meta name="description" content="바이브코딩(Cursor·Claude Code) 기반 AI 서비스 개발, 생성형 AI·프롬프트 엔지니어링, AI 서비스 기획·MVP 사업화를 가르치는 강사 서승연의 소개 페이지입니다.">
+<meta name="description" content="바이브코딩 AI 서비스 개발, 생성형 AI 업무자동화, 서비스 기획·PM, LLM 챗봇, AI 창업 과정을 특강부터 장기 부트캠프까지 운영하는 NCS 확인강사 서승연의 교육 프로필입니다.">
 <link rel="canonical" href="https://uxdbea.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -50,7 +50,38 @@
     --accent: #2547D0;      /* cobalt, 7.4:1 on white */
     --accent-soft: #EBEFFC;
     --on-accent: #FFFFFF;
-    --ink-band: #15171C;    /* contact band */
+    --ink-band: #15171C;  
+  /* at-a-glance */
+  .glance { display: grid; border-top: 1px solid var(--text); }
+  .glance div { display: grid; gap: var(--s-1) var(--s-6); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+  @media (min-width: 48rem) { .glance div { grid-template-columns: 7rem minmax(0, 1fr); align-items: baseline; } }
+  .glance dt { font-size: 0.875rem; font-weight: 700; color: var(--accent); }
+  .glance dd { font-size: 1rem; }
+
+  /* course catalog */
+  .courses { display: grid; gap: var(--s-12); }
+  .course { border-top: 1px solid var(--text); padding-top: var(--s-5); }
+  .course h3 { font-size: clamp(1.25rem, 3vw, 1.5rem); font-weight: 800; line-height: 1.35; }
+  .course-sum { margin-top: var(--s-2); color: var(--text-muted); max-width: 40rem; }
+  .course-meta { margin-top: var(--s-4); display: grid; }
+  .course-meta div { display: grid; gap: 0 var(--s-6); padding-block: var(--s-2); border-bottom: 1px solid var(--line); }
+  @media (min-width: 48rem) { .course-meta div { grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; } }
+  .course-meta dt { font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); }
+  .course-meta dd { font-size: 0.9375rem; }
+  .course-meta div:last-child dt { color: var(--accent); }
+
+  .who .fmt {
+    font-size: 0.8125rem; font-weight: 600; line-height: 1; padding: 0.375rem 0.5rem; border-radius: 0.375rem;
+    border: 1px solid var(--line); color: var(--text); white-space: nowrap;
+  }
+  .timeline > li { padding-block: var(--s-4); }
+
+  .contact .ask { margin-top: var(--s-4); display: grid; gap: var(--s-1); color: var(--on-ink); font-size: 0.9375rem; }
+  @media (min-width: 48rem) { .contact .ask { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-1) var(--s-6); } }
+  .contact .ask li { position: relative; padding-left: var(--s-5); }
+  .contact .ask li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.6rem; height: 0.35rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); opacity: 0.8; }
+
+  /* contact band */
     --on-ink: #F3F4F6;
     --on-ink-muted: #B4B9C4;
 
@@ -260,12 +291,7 @@
     font-size: 0.8125rem; font-weight: 600; line-height: 1; padding: 0.375rem 0.5rem; border-radius: 0.375rem;
     background: var(--accent-soft); color: var(--accent); white-space: nowrap;
   }
-  .topics { margin-top: var(--s-3); font-size: 0.9375rem; color: var(--text-muted); }
-  .topics li { position: relative; padding-left: var(--s-4); }
-  .topics li::before { content: ""; position: absolute; left: 0.25rem; top: 0.72em; width: 0.3rem; height: 0.3rem; border-radius: 50%; background: currentColor; opacity: 0.5; }
-  @media (min-width: 48rem) { .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-6); } }
 
-  .sub-title { margin-top: var(--s-12); margin-bottom: var(--s-3); font-family: var(--font-body); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0; }
 
   /* compact rows */
   .rows { border-top: 1px solid var(--text); }
@@ -299,6 +325,37 @@
     padding: var(--s-2) var(--s-4); border-radius: 999px; line-height: 1.4;
     background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.9375rem; white-space: nowrap;
   }
+
+
+  /* at-a-glance */
+  .glance { display: grid; border-top: 1px solid var(--text); }
+  .glance div { display: grid; gap: var(--s-1) var(--s-6); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+  @media (min-width: 48rem) { .glance div { grid-template-columns: 7rem minmax(0, 1fr); align-items: baseline; } }
+  .glance dt { font-size: 0.875rem; font-weight: 700; color: var(--accent); }
+  .glance dd { font-size: 1rem; }
+
+  /* course catalog */
+  .courses { display: grid; gap: var(--s-12); }
+  .course { border-top: 1px solid var(--text); padding-top: var(--s-5); }
+  .course h3 { font-size: clamp(1.25rem, 3vw, 1.5rem); font-weight: 800; line-height: 1.35; }
+  .course-sum { margin-top: var(--s-2); color: var(--text-muted); max-width: 40rem; }
+  .course-meta { margin-top: var(--s-4); display: grid; }
+  .course-meta div { display: grid; gap: 0 var(--s-6); padding-block: var(--s-2); border-bottom: 1px solid var(--line); }
+  @media (min-width: 48rem) { .course-meta div { grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; } }
+  .course-meta dt { font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); }
+  .course-meta dd { font-size: 0.9375rem; }
+  .course-meta div:last-child dt { color: var(--accent); }
+
+  .who .fmt {
+    font-size: 0.8125rem; font-weight: 600; line-height: 1; padding: 0.375rem 0.5rem; border-radius: 0.375rem;
+    border: 1px solid var(--line); color: var(--text); white-space: nowrap;
+  }
+  .timeline > li { padding-block: var(--s-4); }
+
+  .contact .ask { margin-top: var(--s-4); display: grid; gap: var(--s-1); color: var(--on-ink); font-size: 0.9375rem; }
+  @media (min-width: 48rem) { .contact .ask { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-1) var(--s-6); } }
+  .contact .ask li { position: relative; padding-left: var(--s-5); }
+  .contact .ask li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.6rem; height: 0.35rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); opacity: 0.8; }
 
   /* contact band */
   .contact { background: var(--ink-band); color: var(--on-ink); }
@@ -343,11 +400,11 @@
   <div class="wrap">
     <a class="brand" href="#top" aria-label="uxdbea 서승연, 페이지 맨 위로"><svg class="brand-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M8 0H24A8 8 0 0 1 32 8V24A8 8 0 0 1 24 32H8A8 8 0 0 1 0 24V8A8 8 0 0 1 8 0ZM10 6H11A1.5 1.5 0 0 1 12.5 7.5V12H18.5A5 5 0 0 1 23.5 17V26H10A1.5 1.5 0 0 1 8.5 24.5V7.5A1.5 1.5 0 0 1 10 6ZM14 16H18A1.5 1.5 0 0 1 19.5 17.5V20.5A1.5 1.5 0 0 1 18 22H14A1.5 1.5 0 0 1 12.5 20.5V17.5A1.5 1.5 0 0 1 14 16Z"/></svg><span class="brand-name">uxdbea</span></a>
     <nav class="nav" aria-label="섹션 이동">
+      <a href="#courses">교육 과정</a>
+      <a href="#teaching">운영 이력</a>
       <a href="#fields">강의 분야</a>
-      <a href="#teaching">강의 경력</a>
-      <a href="#projects">프로젝트</a>
-      <a href="#career">경력</a>
-      <a href="#contact">연락</a>
+      <a href="#projects">경력</a>
+      <a href="#contact">문의</a>
     </nav>
   </div>
 </header>
@@ -355,36 +412,139 @@
 <main id="main">
   <div class="hero" id="top">
     <div class="wrap">
-      <p class="hero-role">AI 서비스 개발 강사 · 멘토</p>
+      <p class="hero-role">AI 서비스 개발 강사 · 멘토 · 고용노동부 NCS 확인강사</p>
       <h1>기획자의 언어로 AI 서비스를 만드는 법을 가르칩니다</h1>
       <p class="hero-name"><strong>서승연</strong><span lang="zh-Hant">徐昇延</span><span lang="en">Seo Seung Yeon</span></p>
-      <p class="lead">금융·이커머스·모빌리티 현장에서 쌓은 서비스 기획 실무를 바탕으로, 바이브코딩(Cursor·Claude Code)과 생성형 AI로 아이디어를 실제 서비스로 옮기는 과정을 강의합니다.</p>
+      <p class="lead">바이브코딩 AI 서비스 개발, 생성형 AI 업무자동화, 서비스 기획·PM 실무 과정을 특강부터 장기 부트캠프까지 주강사·멘토로 운영합니다. 금융·이커머스·모빌리티 현장에서 8년 넘게 서비스를 기획한 경험을 실습에 그대로 옮깁니다.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="mailto:syseo0107@gmail.com">
+        <a class="btn btn-primary" href="#contact">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           강의 문의하기
         </a>
-        <a class="btn btn-ghost" href="#teaching">강의 경력 보기</a>
+        <a class="btn btn-ghost" href="#courses">진행 가능한 과정 보기</a>
       </div>
       <dl class="stats">
         <div><dt>서비스 기획 실무</dt><dd class="num">8<small>년+</small></dd></div>
         <div><dt>강의·스터디</dt><dd class="num">11<small>건</small></dd></div>
-        <div><dt>기획 프로젝트</dt><dd class="num">12<small>건</small></dd></div>
+        <div><dt>학습자 유형</dt><dd class="num">6<small>개</small></dd></div>
       </dl>
     </div>
   </div>
 
-  <section id="focus" class="band" aria-labelledby="focus-h">
+  <section id="glance" class="band" aria-labelledby="glance-h">
     <div class="wrap sec">
       <div class="sec-head">
-        <h2 id="focus-h">대표 분야</h2>
-        <p>기획 실무에서 출발해 직접 만들고 배포하는 데까지 이어집니다.</p>
+        <h2 id="glance-h">섭외 전 한눈에 보기</h2>
+        <p>교육 담당자가 가장 먼저 확인하는 항목을 모았습니다.</p>
       </div>
-      <ul class="focus">
-        <li><h3>바이브코딩 기반 AI 서비스 개발</h3><p>Cursor, Claude Code, Gemini CLI, Bolt.new로 비개발자도 직접 서비스를 만들어 배포하는 과정을 다룹니다.</p></li>
-        <li><h3>생성형 AI와 프롬프트 엔지니어링</h3><p>프롬프트 설계부터 LangChain·RAG 기반 챗봇, AI API·에이전트 연동까지 실습 중심으로 진행합니다.</p></li>
-        <li><h3>AI 서비스 기획과 MVP 사업화</h3><p>아이템 발굴, PRD 작성, BMC, IR 피치덱까지 기획에서 사업화로 이어지는 흐름을 코칭합니다.</p></li>
-      </ul>
+      <dl class="glance">
+        <div><dt>강의 분야</dt><dd>바이브코딩 AI 서비스 개발, 생성형 AI·프롬프트 엔지니어링, 업무자동화, 서비스 기획·PM, AI 창업·MVP</dd></div>
+        <div><dt>운영 형태</dt><dd>1회 특강, 1~2개월 단기 과정·스터디, 4개월 이상 장기 부트캠프 운영 이력</dd></div>
+        <div><dt>학습자</dt><dd>고등학생, 취업준비생, 예비창업자, 직장인, 사내 기획자, 시니어</dd></div>
+        <div><dt>역할</dt><dd>주강사, 프로젝트 멘토, 취업·창업 코칭</dd></div>
+        <div><dt>자격</dt><dd>고용노동부 NCS 확인강사 (인공지능, 정보기술개발, 정보기술전략·계획)</dd></div>
+        <div><dt>일정·지역</dt><dd>평일·주말 모두 가능, 풀타임 단기 과정 가능, 경기도 하남 거주</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="courses" aria-labelledby="courses-h">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2 id="courses-h">진행 가능한 교육 과정</h2>
+        <p>실제 운영 이력을 바탕으로 구성한 과정입니다. 기간·시수·결과물은 기관 목표에 맞춰 조정합니다.</p>
+      </div>
+      <div class="courses">
+        <article class="course">
+          <h3>바이브코딩으로 만드는 AI 서비스 MVP</h3>
+          <p class="course-sum">Cursor·Claude Code로 아이디어를 기획하고 직접 만들어 배포합니다. 코딩 경험이 없어도 따라올 수 있게 기획부터 시작합니다.</p>
+          <dl class="course-meta">
+            <div><dt>추천 대상</dt><dd>취업준비생, 비전공자, 예비창업자</dd></div>
+            <div><dt>운영 형태</dt><dd>단기 집중 과정 ~ 장기 과정</dd></div>
+            <div><dt>주요 내용</dt><dd>서비스 기획·화면 설계, Figma AI 프로토타이핑, Claude Code·Cursor 개발 실습, GitHub·배포</dd></div>
+            <div><dt>결과물</dt><dd>배포된 개인 또는 팀 웹 서비스</dd></div>
+            <div><dt>운영 이력</dt><dd>구름 · 생성형 AI 활용 프로덕트 디자인 및 FE개발 실무 (2025.06 – 2025.10)</dd></div>
+          </dl>
+        </article>
+        <article class="course">
+          <h3>생성형 AI 업무자동화 실무</h3>
+          <p class="course-sum">ChatGPT 등 생성형 AI로 문서 작성, 데이터 정리, Excel·PPT 작업을 자동화하고 각자의 업무 프로세스를 개선합니다.</p>
+          <dl class="course-meta">
+            <div><dt>추천 대상</dt><dd>직장인, 예비창업자, 공공기관·지역 공동체</dd></div>
+            <div><dt>운영 형태</dt><dd>특강 ~ 1~2개월 단기 과정</dd></div>
+            <div><dt>주요 내용</dt><dd>프롬프트 엔지니어링, 문서·데이터 분석 자동화, Excel·PPT 자동화, 업무 개선 프로젝트</dd></div>
+            <div><dt>결과물</dt><dd>본인 업무에 바로 쓰는 자동화 프롬프트·템플릿</dd></div>
+            <div><dt>운영 이력</dt><dd>하남시 마을공동체 · ChatGPT 활용 업무자동화 실무 (2025.04 – 2025.06)</dd></div>
+          </dl>
+        </article>
+        <article class="course">
+          <h3>테크니컬 PM · 서비스 기획 실무</h3>
+          <p class="course-sum">요구사항 분석, PRD 작성, SQL 데이터 분석까지 PM·기획 직무에 필요한 실무를 프로젝트로 익힙니다.</p>
+          <dl class="course-meta">
+            <div><dt>추천 대상</dt><dd>PM·서비스 기획 직무 취업준비생, 주니어 기획자</dd></div>
+            <div><dt>운영 형태</dt><dd>장기 부트캠프 (주강사)</dd></div>
+            <div><dt>주요 내용</dt><dd>요구사항 분석·PRD, SQL 데이터 분석, 데이터 기반 의사결정, 생성형 AI 워크플로우</dd></div>
+            <div><dt>결과물</dt><dd>PRD·기획 산출물 포트폴리오, 취업 코칭</dd></div>
+            <div><dt>운영 이력</dt><dd>엘리스그룹 · TPM 부트캠프 주강사 (2024.10 – 2025.04)</dd></div>
+          </dl>
+        </article>
+        <article class="course">
+          <h3>LLM 챗봇 · RAG 개발</h3>
+          <p class="course-sum">ChatGPT API와 LangChain으로 대화 시나리오를 설계하고, 문서 검색 기반(RAG) 챗봇을 직접 구현합니다.</p>
+          <dl class="course-meta">
+            <div><dt>추천 대상</dt><dd>직장인, 개발 입문자, AI 서비스 기획자</dd></div>
+            <div><dt>운영 형태</dt><dd>1~2개월 스터디·단기 과정</dd></div>
+            <div><dt>주요 내용</dt><dd>프롬프트·대화 시나리오 설계, ChatGPT API, LangChain, 벡터DB·문서 검색, AI 서비스 UX</dd></div>
+            <div><dt>결과물</dt><dd>동작하는 챗봇 프로토타입과 발표</dd></div>
+            <div><dt>운영 이력</dt><dd>프롬프트길드 · 타로챗봇 개발 스터디, LangChain 챗봇 개발 스터디 (2023)</dd></div>
+          </dl>
+        </article>
+        <article class="course">
+          <h3>AI 창업 아이템 · MVP 사업화 코칭</h3>
+          <p class="course-sum">AI 창업 아이템을 발굴하고 BMC, MVP 기획, IR 피치덱까지 사업화 흐름을 멘토링합니다.</p>
+          <dl class="course-meta">
+            <div><dt>추천 대상</dt><dd>예비창업자, 창업 동아리, 사내 신사업 팀</dd></div>
+            <div><dt>운영 형태</dt><dd>특강, 멘토링·코칭 (단기 과정 연계 가능)</dd></div>
+            <div><dt>주요 내용</dt><dd>아이템 발굴, 비즈니스 모델 캔버스, MVP 기획·사업화 전략, IR 피치덱</dd></div>
+            <div><dt>결과물</dt><dd>BMC, MVP 기획서, 피치덱 초안</dd></div>
+          </dl>
+        </article>
+        <article class="course">
+          <h3>청소년 AI 콘텐츠 · 디자인씽킹 특강</h3>
+          <p class="course-sum">생성형 AI로 영상을 기획·제작하고, 디자인씽킹으로 문제를 정의해 AI 프로젝트 아이디어를 만듭니다.</p>
+          <dl class="course-meta">
+            <div><dt>추천 대상</dt><dd>중·고등학생, 진로 체험 프로그램</dd></div>
+            <div><dt>운영 형태</dt><dd>1회 특강 ~ 단기 프로그램</dd></div>
+            <div><dt>주요 내용</dt><dd>프롬프트 기초, AI 영상 기획·제작, 디자인씽킹 문제정의, AI 프로젝트 기획</dd></div>
+            <div><dt>결과물</dt><dd>AI 활용 영상 콘텐츠, 프로젝트 아이디어 발표</dd></div>
+            <div><dt>운영 이력</dt><dd>수원 삼일고등학교 · AI 활용 영상제작 및 디자인씽킹 특강 (2025.10)</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="teaching" class="band" aria-labelledby="teaching-h">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2 id="teaching-h">교육 운영 이력</h2>
+        <p>과정 형태와 학습자를 함께 표시했습니다.</p>
+      </div>
+      <div>
+        <ol class="timeline">
+          <li><p class="when num">2025.10</p><div><h3>AI 활용 영상제작 및 디자인씽킹 특강</h3><p class="who">수원 삼일고등학교 <span class="fmt">특강</span><span class="aud">고등학생</span></p></div></li>
+          <li><p class="when num">2025.06 – 2025.10</p><div><h3>생성형 AI 활용 프로덕트 디자인 및 FE개발 실무</h3><p class="who">구름 <span class="fmt">장기 과정</span><span class="aud">취업준비생</span></p></div></li>
+          <li><p class="when num">2025.04 – 2025.06</p><div><h3>ChatGPT 활용 업무자동화 실무</h3><p class="who">하남시 마을공동체 <span class="fmt">단기 과정</span><span class="aud">예비창업자</span></p></div></li>
+          <li><p class="when num">2024.10 – 2025.04</p><div><h3>테크니컬 프로덕트 매니지먼트 실무: TPM 부트캠프 주강사</h3><p class="who">엘리스그룹 <span class="fmt">장기 부트캠프</span><span class="aud">취업준비생</span></p></div></li>
+          <li><p class="when num">2024.02 – 2024.04</p><div><h3>콜드체인 기반 물류시스템 설계 실무 스터디</h3><p class="who">주식회사 아이오 <span class="fmt">스터디</span><span class="aud">직장인</span></p></div></li>
+          <li><p class="when num">2023.03 – 2023.04</p><div><h3>생성형 AI 기반 타로챗봇 개발 스터디</h3><p class="who">프롬프트길드 <span class="fmt">스터디</span><span class="aud">직장인</span></p></div></li>
+          <li><p class="when num">2023.03 – 2023.04</p><div><h3>LangChain 기반 챗봇 개발 스터디</h3><p class="who">프롬프트길드 <span class="fmt">스터디</span><span class="aud">직장인</span></p></div></li>
+          <li><p class="when num">2022.06 – 2022.12</p><div><h3>시니어들을 위한 키오스크 사용법 교육</h3><p class="who">하남시 노인복지관 <span class="fmt">디지털 교육</span><span class="aud">시니어</span></p></div></li>
+          <li><p class="when num">2022.05</p><div><h3>UI/UX 기획자들을 위한 openAPI 활용 기초</h3><p class="who">빗썸 <span class="fmt">사내 교육</span><span class="aud">사내 기획자</span></p></div></li>
+          <li><p class="when num">2019.11</p><div><h3>UI/UX 기획자들을 위한 openAPI 활용 기초</h3><p class="who">카페24 <span class="fmt">사내 교육</span><span class="aud">사내 기획자</span></p></div></li>
+          <li><p class="when num">2016.08</p><div><h3>신규입사자를 위한 사내 시스템 자동화</h3><p class="who">알서포트 <span class="fmt">사내 교육</span><span class="aud">신규입사자</span></p></div></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -418,88 +578,11 @@
     </div>
   </section>
 
-  <section id="teaching" class="band" aria-labelledby="teaching-h">
+  <section id="projects" class="band" aria-labelledby="projects-h">
     <div class="wrap sec">
       <div class="sec-head">
-        <h2 id="teaching-h">강의 경력</h2>
-        <p>고등학생부터 취업준비생, 예비창업자, 직장인, 시니어까지 다양한 학습자와 함께했습니다.</p>
-      </div>
-      <div>
-        <ol class="timeline">
-          <li>
-            <p class="when num">2025.10</p>
-            <div>
-              <h3>AI 활용 영상제작 및 디자인씽킹 특강</h3>
-              <p class="who">수원 삼일고등학교 <span class="aud">고등학생</span></p>
-              <ul class="topics"><li>생성형 AI 기반 콘텐츠 제작</li><li>AI 영상 기획·제작 실습</li><li>프롬프트 엔지니어링 기초</li><li>디자인씽킹 문제정의·아이디어 발굴</li><li>AI 프로젝트 기획 실습</li></ul>
-            </div>
-          </li>
-          <li>
-            <p class="when num">2025.06 – 2025.10</p>
-            <div>
-              <h3>생성형 AI 활용 프로덕트 디자인 및 FE개발 실무</h3>
-              <p class="who">구름 <span class="aud">취업준비생</span></p>
-              <ul class="topics"><li>ChatGPT 활용 서비스 기획</li><li>Claude Code 활용 개발 실습</li><li>Figma AI 프로토타이핑</li><li>프론트엔드 개발 실습</li></ul>
-            </div>
-          </li>
-          <li>
-            <p class="when num">2025.04 – 2025.06</p>
-            <div>
-              <h3>ChatGPT 활용 업무자동화 실무</h3>
-              <p class="who">하남시 마을공동체 <span class="aud">예비창업자</span></p>
-              <ul class="topics"><li>업무 생산성 향상</li><li>프롬프트 엔지니어링 실습</li><li>문서 작성·데이터 분석 자동화</li><li>Excel·PPT 자동화</li><li>업무 프로세스 개선 프로젝트</li></ul>
-            </div>
-          </li>
-          <li>
-            <p class="when num">2024.10 – 2025.04</p>
-            <div>
-              <h3>테크니컬 프로덕트 매니지먼트 실무: TPM 부트캠프 주강사</h3>
-              <p class="who">엘리스그룹 <span class="aud">취업준비생</span></p>
-              <ul class="topics"><li>SQL 데이터 분석</li><li>데이터 기반 의사결정</li><li>요구사항 분석·PRD 작성</li><li>생성형 AI 워크플로우 실습</li><li>프로젝트 멘토링·취업 코칭</li></ul>
-            </div>
-          </li>
-          <li>
-            <p class="when num">2024.02 – 2024.04</p>
-            <div>
-              <h3>콜드체인 기반 물류시스템 설계 실무 스터디</h3>
-              <p class="who">주식회사 아이오 <span class="aud">직장인</span></p>
-              <ul class="topics"><li>물류 도메인 분석·요구사항 정의</li><li>콜드체인 프로세스 설계</li><li>데이터 기반 운영 개선</li><li>서비스 기획·화면 설계</li><li>프로젝트 실습·멘토링</li></ul>
-            </div>
-          </li>
-          <li>
-            <p class="when num">2023.03 – 2023.04</p>
-            <div>
-              <h3>생성형 AI 기반 타로챗봇 개발 스터디</h3>
-              <p class="who">프롬프트길드 <span class="aud">직장인</span></p>
-              <ul class="topics"><li>생성형 AI 서비스 기획</li><li>프롬프트·대화 시나리오 설계</li><li>ChatGPT API 챗봇 개발</li><li>AI 서비스 UX 설계</li><li>개발·발표 멘토링</li></ul>
-            </div>
-          </li>
-          <li>
-            <p class="when num">2023.03 – 2023.04</p>
-            <div>
-              <h3>LangChain 기반 챗봇 개발 스터디</h3>
-              <p class="who">프롬프트길드 <span class="aud">직장인</span></p>
-              <ul class="topics"><li>이력서 분석 실습</li><li>RAG 기반 챗봇 설계</li><li>LangChain 애플리케이션 개발</li><li>벡터DB·문서 검색 구현</li><li>AI 서비스 개발 멘토링</li></ul>
-            </div>
-          </li>
-        </ol>
-
-        <h3 class="sub-title">사내·지역 교육</h3>
-        <ol class="rows">
-          <li><p class="when num">2022.06 – 2022.12</p><h4>시니어들을 위한 키오스크 사용법 교육</h4><p class="org">하남시 노인복지관</p></li>
-          <li><p class="when num">2022.05</p><h4>UI/UX 기획자들을 위한 openAPI 활용 기초</h4><p class="org">빗썸</p></li>
-          <li><p class="when num">2019.11</p><h4>UI/UX 기획자들을 위한 openAPI 활용 기초</h4><p class="org">카페24</p></li>
-          <li><p class="when num">2016.08</p><h4>신규입사자를 위한 사내 시스템 자동화</h4><p class="org">알서포트</p></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" aria-labelledby="projects-h">
-    <div class="wrap sec">
-      <div class="sec-head">
-        <h2 id="projects-h">프로젝트 경력</h2>
-        <p>금융, 이커머스, 모빌리티, 물류 도메인에서 기획을 맡았습니다.</p>
+        <h2 id="projects-h">실무 프로젝트</h2>
+        <p>강의 사례로 쓰는 실제 기획 경험입니다. 금융, 이커머스, 모빌리티, 물류 도메인을 다뤘습니다.</p>
       </div>
       <ol class="rows">
         <li><p class="when num">2024.02 – 2024.06</p><h3>차세대 채권중개시스템 구축</h3><p class="org">KIDB</p></li>
@@ -518,7 +601,7 @@
     </div>
   </section>
 
-  <section id="career" class="band" aria-labelledby="career-h">
+  <section id="career" aria-labelledby="career-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="career-h">경력 사항</h2>
@@ -540,7 +623,7 @@
     </div>
   </section>
 
-  <section id="credentials" aria-labelledby="cred-h">
+  <section id="credentials" class="band" aria-labelledby="cred-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="cred-h">학력 · 자격</h2>
@@ -565,10 +648,16 @@
   <section id="contact" class="contact" aria-labelledby="contact-h">
     <div class="wrap inner">
       <div>
-        <h2 id="contact-h">강의·멘토링이 필요하신가요?</h2>
-        <p>주강사·멘토 포지션으로 평일과 주말 모두, 풀타임 단기 과정 진행이 가능합니다. 경기도 하남에 거주하고 있습니다.</p>
+        <h2 id="contact-h">교육 과정을 함께 설계해 보세요</h2>
+        <p>아래 내용을 함께 보내 주시면 커리큘럼 초안과 진행 방식을 빠르게 회신드립니다.</p>
+        <ul class="ask">
+          <li>교육 대상과 인원</li>
+          <li>기간·총 시수와 요일</li>
+          <li>장소 (온라인 / 오프라인)</li>
+          <li>교육 목표와 기대 결과물</li>
+        </ul>
       </div>
-      <a class="btn mail" href="mailto:syseo0107@gmail.com">
+      <a class="btn mail" href="mailto:syseo0107@gmail.com?subject=%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98&amp;body=%EA%B5%90%EC%9C%A1%20%EB%8C%80%EC%83%81%EA%B3%BC%20%EC%9D%B8%EC%9B%90%3A%20%0A%EA%B8%B0%EA%B0%84%C2%B7%EC%B4%9D%20%EC%8B%9C%EC%88%98%EC%99%80%20%EC%9A%94%EC%9D%BC%3A%20%0A%EC%9E%A5%EC%86%8C%20%28%EC%98%A8%EB%9D%BC%EC%9D%B8/%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%29%3A%20%0A%EA%B5%90%EC%9C%A1%20%EB%AA%A9%ED%91%9C%EC%99%80%20%EA%B8%B0%EB%8C%80%20%EA%B2%B0%EA%B3%BC%EB%AC%BC%3A%20%0A">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         syseo0107@gmail.com
       </a>
@@ -587,8 +676,8 @@
     var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
     var map = {};
     links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-    var ids = ['focus', 'fields', 'teaching', 'projects', 'career', 'credentials', 'contact'];
-    var owner = { focus: null, credentials: 'career' };
+    var ids = ['glance', 'courses', 'teaching', 'fields', 'projects', 'career', 'credentials', 'contact'];
+    var owner = { glance: null, career: 'projects', credentials: 'projects' };
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
