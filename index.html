@@ -775,12 +775,70 @@
     *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   }
 
+
+
+  /* why: numbered reasons */
+  .why-lead { font-family: var(--font-display); font-size: clamp(1.25rem, 2.6vw, 1.5rem); font-weight: 700; line-height: 1.5; max-width: 40rem; word-break: keep-all; }
+  .why { margin-top: var(--s-8); border-top: 1px solid var(--text); counter-reset: why; }
+  .why li { counter-increment: why; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--s-1) var(--s-3); padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+  .why li::before { content: counter(why, decimal-leading-zero); grid-row: span 2; font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--accent); line-height: 1.6; }
+  .why h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
+  .why p { font-size: 0.9375rem; color: var(--text-muted); max-width: 40rem; word-break: keep-all; }
+  @media (min-width: 48rem) { .why li { grid-template-columns: 2.5rem 15rem minmax(0, 1fr); gap: var(--s-6); align-items: baseline; } .why li::before { grid-row: auto; } }
+
+
+  /* impact: counts, effects, measures */
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--text); }
+  @media (min-width: 48rem) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .kpis div { padding: var(--s-4) var(--s-3) var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .kpis dt { font-size: 0.875rem; color: var(--text-muted); }
+  .kpis dd { margin-top: var(--s-1); font-family: var(--font-display); font-size: clamp(1.75rem, 4.5vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; }
+  .kpis dd small { font-family: var(--font-body); font-size: 0.45em; font-weight: 600; margin-left: 0.15em; color: var(--text-muted); letter-spacing: 0; }
+  .kpi-note { margin-top: var(--s-3); font-size: 0.8125rem; color: var(--text-muted); }
+  .sub-h2 { margin-top: var(--s-12); padding-bottom: var(--s-3); border-bottom: 1px solid var(--text); font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; }
+  .effects li { display: grid; gap: var(--s-1) var(--s-6); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+  @media (min-width: 48rem) { .effects li { grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; } }
+  .effects h3 { font-size: 1.0625rem; font-weight: 700; }
+  .effects p { font-size: 0.9375rem; color: var(--text-muted); word-break: keep-all; }
+  .table-scroll { overflow-x: auto; }
+  .measure { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+  .measure th, .measure td { text-align: left; padding: var(--s-3) var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--line); vertical-align: baseline; word-break: keep-all; }
+  .measure thead th { font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); }
+  .measure tbody th { font-weight: 700; white-space: nowrap; width: 11rem; }
+  .measure td { color: var(--text-muted); }
+
+  /* topics: target-first lecture menu */
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .formats { display: grid; border-top: 1px solid var(--text); }
+  .formats > div { display: grid; gap: var(--s-2) var(--s-6); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+  @media (min-width: 48rem) { .formats > div { grid-template-columns: 7rem minmax(0, 1fr); align-items: baseline; } }
+  .formats dt { font-size: 0.875rem; font-weight: 700; color: var(--accent); }
+  .dur { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .dur li { padding: 0.375rem 0.875rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 0.875rem; color: var(--text-muted); white-space: nowrap; }
+  .dur b { font-family: var(--font-display); font-size: 1.125rem; font-weight: 800; color: var(--text); margin-right: 0.1em; }
+  .fmts { display: grid; gap: var(--s-2) var(--s-6); }
+  @media (min-width: 40rem) { .fmts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .fmts li { font-size: 0.9375rem; color: var(--text-muted); }
+  .fmts strong { display: block; color: var(--text); font-weight: 700; }
+  .topic-groups { display: grid; gap: var(--s-10) var(--s-8); margin-top: var(--s-12); }
+  @media (min-width: 48rem) { .topic-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tg h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; line-height: 1.35; }
+  .tg-for { margin-top: var(--s-1); padding-bottom: var(--s-3); border-bottom: 1px solid var(--text); font-size: 0.875rem; color: var(--text-muted); }
+  .tg-list li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); padding-block: var(--s-3); border-bottom: 1px solid var(--line); font-size: 1rem; line-height: 1.5; word-break: keep-all; }
+  .tp-link { flex: none; font-size: 0.75rem; font-weight: 700; line-height: 1; padding: 0.5rem 0.625rem; border-radius: 0.375rem; background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+  @media (hover: hover) { .tp-link:hover { text-decoration: underline; text-underline-offset: 2px; } }
+  .tg-proof { margin-top: var(--s-3); font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6; }
+  .tg-proof span { font-weight: 700; color: var(--text); margin-right: 0.25em; }
+  .topics-cta { margin-top: var(--s-12); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+  .topics-cta span { font-size: 0.875rem; color: var(--text-muted); max-width: 26rem; }
+
   @media print {
     .site-header, .actions, .skip { display: none; }
     section.band, .contact { background: none; color: #000; }
     .contact p { color: #333; }
     .sec-head { position: static; }
-    li { break-inside: avoid; }
+    li, .tg { break-inside: avoid; }
+    .topics-cta { display: none; }
   }
 </style>
 </head>
@@ -791,6 +849,7 @@
   <div class="wrap">
     <a class="brand" href="#top" aria-label="uxdbea 서승연, 페이지 맨 위로"><svg class="brand-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M8 0H24A8 8 0 0 1 32 8V24A8 8 0 0 1 24 32H8A8 8 0 0 1 0 24V8A8 8 0 0 1 8 0ZM10 6H11A1.5 1.5 0 0 1 12.5 7.5V12H18.5A5 5 0 0 1 23.5 17V26H10A1.5 1.5 0 0 1 8.5 24.5V7.5A1.5 1.5 0 0 1 10 6ZM14 16H18A1.5 1.5 0 0 1 19.5 17.5V20.5A1.5 1.5 0 0 1 18 22H14A1.5 1.5 0 0 1 12.5 20.5V17.5A1.5 1.5 0 0 1 14 16Z"/></svg><span class="brand-name">uxdbea</span></a>
     <nav class="nav" aria-label="섹션 이동">
+      <a href="#topics">강의 주제</a>
       <a href="#courses">교육 과정</a>
       <a href="#teaching">운영 이력</a>
       <a href="#lessons">교안</a>
@@ -812,7 +871,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           강의 문의하기
         </a>
-        <a class="btn btn-ghost" href="#courses">진행 가능한 과정 보기</a>
+        <a class="btn btn-ghost" href="#topics">대상별 강의 주제 보기</a>
       </div>
       <dl class="stats">
         <div><dt>서비스 기획 실무</dt><dd class="num">8<small>년+</small></dd></div>
@@ -830,7 +889,7 @@
       </div>
       <dl class="glance">
         <div><dt>강의 분야</dt><dd>바이브코딩 AI 서비스 개발, 생성형 AI·프롬프트 엔지니어링, 업무자동화, 서비스 기획·PM, AI 창업·MVP</dd></div>
-        <div><dt>운영 형태</dt><dd>1회 특강, 1~2개월 단기 과정·스터디, 4개월 이상 장기 부트캠프 운영 이력</dd></div>
+        <div><dt>운영 형태</dt><dd>60·120·180분 특강, 1~2개월 단기 과정·스터디, 4개월 이상 장기 부트캠프 운영 이력</dd></div>
         <div><dt>학습자</dt><dd>고등학생, 취업준비생, 예비창업자, 직장인, 사내 기획자, 시니어</dd></div>
         <div><dt>역할</dt><dd>주강사, 프로젝트 멘토, 취업·창업 코칭</dd></div>
         <div><dt>자격</dt><dd>고용노동부 NCS 확인강사 (인공지능, 정보기술개발, 정보기술전략·계획)</dd></div>
@@ -840,7 +899,175 @@
     </div>
   </section>
 
-  <section id="courses" aria-labelledby="courses-h">
+  <section id="topics" aria-labelledby="topics-h">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2 id="topics-h">대상별 강의 주제</h2>
+        <p>누구를 위한 강의인지 먼저 고르세요. 모든 주제는 60분 · 120분 · 180분 세 가지 버전으로 준비하고, 기관 목적과 참여자 수준에 맞춰 조정합니다.</p>
+      </div>
+      <div>
+        <dl class="formats">
+          <div>
+            <dt>시간</dt>
+            <dd><ul class="dur"><li><b class="num">60</b>분</li><li><b class="num">120</b>분</li><li><b class="num">180</b>분</li></ul></dd>
+          </div>
+          <div>
+            <dt>진행 형태</dt>
+            <dd><ul class="fmts">
+              <li><strong>강의형</strong> 개념과 구조 중심 전달</li>
+              <li><strong>실습형</strong> 1인 1노트북으로 직접 만들어 보기</li>
+              <li><strong>혼합형</strong> 강의 50% + 실습 50%</li>
+              <li><strong>질의응답 중심형</strong> 참여자 현업 문제 맞춤 상담</li>
+            </ul></dd>
+          </div>
+        </dl>
+        <div class="topic-groups">
+        <article class="tg" aria-labelledby="tg1">
+          <h3 id="tg1">직장인 · 공공기관 실무자</h3>
+          <p class="tg-for">문서·보고 업무에 시간이 많이 드는 분</p>
+          <ol class="tg-list">
+            <li><span>ChatGPT로 보고서·기획서 초안 빠르게 쓰기</span></li>
+            <li><span>원하는 답을 얻는 프롬프트 작성법</span></li>
+            <li><span>Excel·PPT 반복 작업 AI로 자동화하기</span></li>
+            <li><span>회의록·공문 요약과 정리 자동화</span></li>
+            <li><span>우리 팀 업무 흐름에 AI 도구 붙이기</span></li>
+          </ol>
+          <p class="tg-proof"><span>운영 이력</span> 하남시 마을공동체 ChatGPT 업무자동화 (2025) · 알서포트 사내 시스템 자동화 (2016)</p>
+        </article>
+        <article class="tg" aria-labelledby="tg2">
+          <h3 id="tg2">예비창업자 · 소상공인</h3>
+          <p class="tg-for">아이템을 사업으로 옮기려는 분</p>
+          <ol class="tg-list">
+            <li><span>AI로 창업 아이템 찾고 검증하기</span></li>
+            <li><span>비즈니스 모델 캔버스로 사업 구조 정리하기</span></li>
+            <li><span>코딩 없이 MVP 만들어 고객 반응 확인하기</span></li>
+            <li><span>지원사업·투자 심사를 위한 IR 피치덱 구성법</span></li>
+            <li><span>가게 발주·재고 업무에 AI 붙이기</span> <a class="tp-link" href="/cases/supermarket-ai-helper/">사례<span class="sr-only"> 보기: 가게 발주·재고 업무에 AI 붙이기</span></a></li>
+          </ol>
+          <p class="tg-proof"><span>운영 이력</span> 하남시 마을공동체 예비창업자 과정 (2025) · 공공 AI 공모전 출품 사례</p>
+        </article>
+        <article class="tg" aria-labelledby="tg3">
+          <h3 id="tg3">취업준비생 · 비전공자</h3>
+          <p class="tg-for">포트폴리오로 실력을 보여 줘야 하는 분</p>
+          <ol class="tg-list">
+            <li><span>비전공자를 위한 바이브코딩: 내 서비스 만들어 배포하기</span> <a class="tp-link" href="/lessons/vibe-coding/">교안<span class="sr-only"> 보기: 비전공자를 위한 바이브코딩: 내 서비스 만들어 배포하기</span></a></li>
+            <li><span>Figma AI로 서비스 화면 빠르게 설계하기</span></li>
+            <li><span>PM·서비스 기획 직무 포트폴리오 만드는 법</span></li>
+            <li><span>SQL로 데이터 뽑아 기획 근거 만들기</span></li>
+          </ol>
+          <p class="tg-proof"><span>운영 이력</span> 엘리스그룹 TPM 부트캠프 주강사 (2024–2025) · 구름 생성형 AI 프로덕트 디자인·FE개발 (2025)</p>
+        </article>
+        <article class="tg" aria-labelledby="tg4">
+          <h3 id="tg4">기획자 · PM · 사내 팀</h3>
+          <p class="tg-for">AI를 제품과 업무에 들이려는 분</p>
+          <ol class="tg-list">
+            <li><span>AI와 함께 쓰는 PRD·요구사항 정의서</span></li>
+            <li><span>데이터 기반 의사결정과 KPI 설계</span></li>
+            <li><span>챗봇·AI 에이전트 기능 기획 실무</span></li>
+            <li><span>기획자를 위한 API 이해와 활용</span></li>
+          </ol>
+          <p class="tg-proof"><span>운영 이력</span> 빗썸 (2022) · 카페24 (2019) 기획자 대상 openAPI 사내 교육</p>
+        </article>
+        <article class="tg" aria-labelledby="tg5">
+          <h3 id="tg5">개발 입문자 · AI 서비스 기획자</h3>
+          <p class="tg-for">AI 기능을 직접 구현해 보려는 분</p>
+          <ol class="tg-list">
+            <li><span>ChatGPT API로 나만의 챗봇 만들기</span></li>
+            <li><span>사내 문서로 답하는 RAG 챗봇 만들기</span></li>
+            <li><span>Claude Code로 만드는 멀티 에이전트</span> <a class="tp-link" href="/lessons/multi-agent/">교안<span class="sr-only"> 보기: Claude Code로 만드는 멀티 에이전트</span></a></li>
+            <li><span>Claude Code·Cursor로 개발 속도 높이기</span></li>
+          </ol>
+          <p class="tg-proof"><span>운영 이력</span> 프롬프트길드 타로챗봇 · LangChain 챗봇 개발 스터디 (2023)</p>
+        </article>
+        <article class="tg" aria-labelledby="tg6">
+          <h3 id="tg6">중 · 고등학생 · 진로 프로그램</h3>
+          <p class="tg-for">AI를 처음 제대로 써 보는 학생</p>
+          <ol class="tg-list">
+            <li><span>생성형 AI로 영상 기획하고 만들기</span></li>
+            <li><span>디자인씽킹으로 우리 학교 문제 해결하기</span></li>
+            <li><span>프롬프트 기초: AI에게 잘 묻는 법</span></li>
+            <li><span>AI 시대 직업 탐색: 서비스 기획자는 무슨 일을 할까</span></li>
+          </ol>
+          <p class="tg-proof"><span>운영 이력</span> 수원 삼일고등학교 AI 영상제작 · 디자인씽킹 특강 (2025)</p>
+        </article>
+        <article class="tg" aria-labelledby="tg7">
+          <h3 id="tg7">시니어 · 디지털 입문자</h3>
+          <p class="tg-for">디지털 기기가 아직 낯선 분</p>
+          <ol class="tg-list">
+            <li><span>키오스크·모바일 주문 따라 하기</span></li>
+            <li><span>스마트폰으로 AI 챗봇에게 물어보기</span></li>
+            <li><span>생활 속 AI 서비스 안전하게 쓰기: 사기·개인정보 주의</span></li>
+          </ol>
+          <p class="tg-proof"><span>운영 이력</span> 하남시 노인복지관 키오스크 사용법 교육 (2022)</p>
+        </article>
+        </div>
+        <p class="topics-cta"><a class="btn btn-primary" href="mailto:syseo0107@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D%20%EB%8C%80%EC%83%81%EB%B3%84%20%EA%B0%95%EC%9D%98%20%EC%A3%BC%EC%A0%9C&amp;body=%ED%9D%AC%EB%A7%9D%20%EC%A3%BC%EC%A0%9C%3A%20%0A%EB%8C%80%EC%83%81%C2%B7%EC%9D%B8%EC%9B%90%3A%20%0A%EC%8B%9C%EA%B0%84%20%2860%EB%B6%84%20/%20120%EB%B6%84%20/%20180%EB%B6%84%29%3A%20%0A%EC%A7%84%ED%96%89%20%ED%98%95%ED%83%9C%20%28%EA%B0%95%EC%9D%98%ED%98%95%20/%20%EC%8B%A4%EC%8A%B5%ED%98%95%20/%20%ED%98%BC%ED%95%A9%ED%98%95%20/%20%EC%A7%88%EC%9D%98%EC%9D%91%EB%8B%B5%20%EC%A4%91%EC%8B%AC%ED%98%95%29%3A%20%0A%EC%9D%BC%EC%A0%95%C2%B7%EC%9E%A5%EC%86%8C%20%28%EC%98%A8%EB%9D%BC%EC%9D%B8/%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%29%3A%20%0A">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          주제 골라 문의하기</a>
+          <span>주제·대상·시간·형태를 적는 메일이 열립니다. 목록에 없는 주제도 맞춰 구성합니다.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="band" aria-labelledby="why-h">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2 id="why-h">저를 선택해야 하는 이유</h2>
+        <p>교육 담당자가 강사를 고를 때 걱정하는 지점을 기준으로 정리했습니다.</p>
+      </div>
+      <div>
+        <p class="why-lead">기관의 목적을 먼저 이해하고, 참여자 수준에 맞춰 가르치고, 수업이 끝나면 결과물이 나오게 합니다.</p>
+        <ol class="why">
+          <li><h3>목적에 맞춰 커리큘럼을 먼저 설계합니다</h3><p>문의를 받으면 대상·시간·목표에 맞춘 커리큘럼 초안부터 회신합니다. 같은 주제도 60분 강의형부터 180분 실습형까지 기관 상황에 맞춰 바꿉니다.</p></li>
+          <li><h3>현장 경험을 실습 사례로 가르칩니다</h3><p>카페24, KB국민카드, 빗썸 등 금융·이커머스 현장에서 8년 넘게 서비스를 기획했습니다. 실습 예제도 실제 업무 흐름에서 가져옵니다.</p></li>
+          <li><h3>학습자 수준에 맞춰 말을 바꿉니다</h3><p>고등학생, 취업준비생, 예비창업자, 직장인, 사내 기획자, 시니어까지 6개 유형의 학습자를 가르쳤습니다. 처음 접하는 분에게는 용어부터 풀어 설명합니다.</p></li>
+          <li><h3>특강부터 장기 과정까지 운영해 봤습니다</h3><p>1회 특강, 1~2개월 단기 과정, 엘리스그룹 TPM 부트캠프 주강사까지 맡았습니다. 고용노동부 NCS 확인강사라 국비·공공 과정 서류에도 대응할 수 있습니다.</p></li>
+          <li><h3>결과물이 나오는 수업을 합니다</h3><p>수업이 끝나면 배포된 서비스, 업무용 프롬프트 템플릿, 피치덱 초안처럼 참여자가 바로 쓸 수 있는 결과물이 나옵니다. 교안 예시와 교육 사례를 이 페이지에서 미리 확인할 수 있습니다.</p></li>
+          <li><h3>운영 실무에 협조합니다</h3><p>일정 조율, 교안·강의계획서 사전 제출, 출결·결과 보고 같은 행정 절차에 맞춰 함께 진행합니다.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="impact" aria-labelledby="impact-h">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2 id="impact-h">기대효과와 성과 지표</h2>
+        <p>교육이 끝난 뒤 무엇이 달라지는지, 그리고 그것을 어떻게 확인하는지 정리했습니다.</p>
+      </div>
+      <div>
+        <dl class="kpis">
+          <div><dt>운영한 교육</dt><dd class="num">11<small>건</small></dd></div>
+          <div><dt>함께한 기관</dt><dd class="num">10<small>곳</small></dd></div>
+          <div><dt>학습자 유형</dt><dd class="num">6<small>개</small></dd></div>
+          <div><dt>최장 운영 과정</dt><dd class="num">6<small>개월+</small></dd></div>
+        </dl>
+        <p class="kpi-note">2016년부터 2025년까지의 강의·스터디 운영 이력 기준입니다.</p>
+        <h3 class="sub-h2">기대효과</h3>
+        <ol class="effects">
+          <li><h3>업무 시간 단축</h3><p>문서 작성·요약·정리처럼 반복되는 업무를 AI 프롬프트와 템플릿으로 바꿔, 교육 다음 날부터 업무에 씁니다.</p></li>
+          <li><h3>직접 만든 결과물</h3><p>참여자가 배포된 서비스, 챗봇, 기획서, 피치덱 같은 결과물을 들고 나가, 포트폴리오나 사업 자료로 바로 이어집니다.</p></li>
+          <li><h3>실전 적용 계획</h3><p>마지막 시간에 각자 업무나 사업에 무엇을 언제 적용할지 계획을 세워, 교육 이후의 변화를 기관이 확인할 수 있습니다.</p></li>
+        </ol>
+        <h3 class="sub-h2">매 과정 측정해 보고하는 지표</h3>
+        <div class="table-scroll">
+          <table class="measure">
+            <thead><tr><th scope="col">지표</th><th scope="col">측정 방법</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">교육 만족도</th><td>과정 종료 설문 (5점 척도)</td></tr>
+            <tr><th scope="row">교육 내용 이해도</th><td>핵심 개념 사전·사후 진단 비교</td></tr>
+            <tr><th scope="row">결과물 완성률</th><td>실습 결과물을 끝까지 완성한 참여자 비율</td></tr>
+            <tr><th scope="row">실전 적용 계획 수립률</th><td>본인 업무·사업 적용 계획을 작성한 비율</td></tr>
+            <tr><th scope="row">재참여 의향</th><td>후속 과정 참여 의향 설문</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="kpi-note">측정 결과는 과정 종료 후 결과 보고서로 기관에 공유합니다. 기관 자체 설문 양식이 있으면 그 양식을 따릅니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses" class="band" aria-labelledby="courses-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="courses-h">진행 가능한 교육 과정</h2>
@@ -926,7 +1153,7 @@
     </div>
   </section>
 
-  <section id="lessons" class="band" aria-labelledby="lessons-h">
+  <section id="lessons" aria-labelledby="lessons-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="lessons-h">교안 예시와 교육 사례</h2>
@@ -964,7 +1191,7 @@
     </div>
   </section>
 
-  <section id="teaching" aria-labelledby="teaching-h">
+  <section id="teaching" class="band" aria-labelledby="teaching-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="teaching-h">교육 운영 이력</h2>
@@ -988,7 +1215,7 @@
     </div>
   </section>
 
-  <section id="fields" class="band" aria-labelledby="fields-h">
+  <section id="fields" aria-labelledby="fields-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="fields-h">강의 가능 분야</h2>
@@ -1018,7 +1245,7 @@
     </div>
   </section>
 
-  <section id="projects" aria-labelledby="projects-h">
+  <section id="projects" class="band" aria-labelledby="projects-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="projects-h">실무 프로젝트</h2>
@@ -1041,7 +1268,7 @@
     </div>
   </section>
 
-  <section id="career" class="band" aria-labelledby="career-h">
+  <section id="career" aria-labelledby="career-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="career-h">경력 사항</h2>
@@ -1063,7 +1290,7 @@
     </div>
   </section>
 
-  <section id="credentials" aria-labelledby="cred-h">
+  <section id="credentials" class="band" aria-labelledby="cred-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="cred-h">학력 · 자격</h2>
@@ -1085,7 +1312,7 @@
     </div>
   </section>
 
-  <section id="faq" class="faq-sec band" aria-labelledby="faq-h">
+  <section id="faq" class="faq-sec" aria-labelledby="faq-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="faq-h">자주 묻는 질문</h2>
@@ -1102,7 +1329,7 @@
         </details>
         <details>
           <summary><h3>교육 기간과 시수는 어떻게 되나요?</h3></summary>
-          <p>1회 특강(2~4시간)부터 12~40시간 단기 과정, 80시간 이상 장기 과정, 160시간 이상 부트캠프까지 운영할 수 있습니다. 권장 시수는 기준이며 기관 일정과 목표에 맞춰 조정합니다.</p>
+          <p>60분·120분·180분 특강부터 12~40시간 단기 과정, 80시간 이상 장기 과정, 160시간 이상 부트캠프까지 운영할 수 있습니다. 권장 시수는 기준이며 기관 일정과 목표에 맞춰 조정합니다.</p>
         </details>
         <details>
           <summary><h3>온라인으로도 진행할 수 있나요?</h3></summary>
@@ -1130,7 +1357,7 @@
         <h2 id="contact-h">교육 과정을 함께 설계해 보세요</h2>
         <p>아래 내용을 함께 보내 주시면 커리큘럼 초안과 진행 방식을 빠르게 회신드립니다.</p>
         <ul class="ask">
-          <li>교육 대상과 인원</li>
+          <li>희망 주제, 교육 대상과 인원</li>
           <li>기간·총 시수와 요일</li>
           <li>장소 (온라인 / 오프라인)</li>
           <li>교육 목표와 기대 결과물</li>
