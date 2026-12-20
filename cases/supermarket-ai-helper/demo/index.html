@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>동네 슈퍼 AI 발주 도우미 — 개선판 대시보드</title>
+  <link rel="canonical" href="https://uxdbea.com/cases/supermarket-ai-helper/demo/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="매출·영수증 데이터로 내일 판매량을 예측하고, 주문 목록과 공급처 가격 비교, 이유 설명까지 보여 주는 동네 슈퍼마켓용 발주 도우미 프로토타입 (샘플 데이터)">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <div>
+        <p class="eyebrow">세종 생활상권 시범 · 프로토타입 개선판</p>
+        <h1>동네 슈퍼 AI 발주 도우미</h1>
+        <p class="sub">오늘 <b>뭘</b>, <b>얼마나</b>, <b>어디서</b> 사면 좋을지 알려 드려요.</p>
+      </div>
+      <p class="notice" role="note">
+        <strong>샘플 데이터 시연 화면</strong>
+        가상의 가게 1곳, 14일치(2026.11.30~12.13) 데이터입니다. 예측과 설명은 규칙 기반 계산이며 외부 AI API를 쓰지 않습니다.
+      </p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- 조건 고르기 -->
+    <section class="controls" aria-label="예측 조건">
+      <div class="field">
+        <label for="weekday">예측할 날</label>
+        <select id="weekday"></select>
+      </div>
+      <div class="field">
+        <label for="weather">날씨</label>
+        <select id="weather"></select>
+      </div>
+      <div class="field">
+        <label for="event">행사</label>
+        <select id="event"></select>
+      </div>
+      <p class="controls__hint">조건을 바꾸면 예측·주문·가격·설명이 함께 바뀝니다. 재고는 12/13 마감 기준입니다.</p>
+    </section>
+
+    <!-- 한 줄 요약 + 핵심 숫자 -->
+    <section class="summary" aria-label="오늘의 요약">
+      <p id="headline" class="headline" aria-live="polite"></p>
+      <ul class="kpis" id="kpis"></ul>
+    </section>
+
+    <div class="board">
+      <div class="col col--main">
+      <!-- 1) 발주 리스트: 사장님이 실제로 손대는 곳이라 가장 먼저 -->
+      <section class="card card--order" aria-labelledby="h-order">
+        <header class="card__head">
+          <h2 id="h-order"><span class="tag" aria-hidden="true">1</span>오늘 주문할 것</h2>
+          <p>재고와 내일 예상 판매량을 비교했어요 · 체크를 빼거나 수량을 고칠 수 있어요</p>
+        </header>
+        <div class="table-wrap">
+          <table class="t t--order">
+            <thead>
+              <tr><th scope="col"><span class="sr">주문 포함</span></th><th scope="col">품목</th><th scope="col" class="num">재고</th><th scope="col" class="num">내일 예상</th><th scope="col" class="num">주문 수량</th><th scope="col">상태</th></tr>
+            </thead>
+            <tbody id="order-body"></tbody>
+          </table>
+        </div>
+        <div class="card__foot">
+          <p class="order-sum" id="order-sum"></p>
+          <label class="confirm"><input type="checkbox" id="confirm" aria-describedby="confirm-hint"> 사장님 확인 완료</label>
+        </div>
+        <p class="confirm-hint" id="confirm-hint">수량을 확인하고 체크하면 공급처별 주문 문자가 아래에 정리돼요.</p>
+
+        <div class="send" id="send" hidden>
+          <div class="send__head">
+            <h3>공급처별 주문 정리</h3>
+            <button type="button" class="btn btn--ghost btn--sm" id="copy">전체 복사</button>
+          </div>
+          <div class="send__list" id="send-list"></div>
+        </div>
+      </section>
+
+      <!-- 2) 가격 비교 -->
+      <section class="card card--price" aria-labelledby="h-price">
+        <header class="card__head">
+          <h2 id="h-price"><span class="tag" aria-hidden="true">2</span>공급처 가격 비교</h2>
+          <p>어디서 사면 가장 싼지 먼저 보고, 아래 표에서 품목별 값을 확인하세요</p>
+        </header>
+        <div class="viz">
+          <h3 class="viz__t" id="buy-title"></h3>
+          <div class="hbars" id="buy-bars"></div>
+          <h3 class="viz__t viz__t--2" id="split-title">나눠 살 때 공급처별 금액</h3>
+          <div class="seg" id="split-bar"></div>
+          <ul class="legend" id="split-legend"></ul>
+        </div>
+        <p class="table-cap">품목별 개당 매입가 · <span class="best-chip">최저</span> 표시가 가장 싼 곳</p>
+        <div class="table-wrap" tabindex="0" aria-label="공급처 가격 비교 표, 옆으로 밀어 볼 수 있어요">
+          <table class="t t--price">
+            <thead id="price-head"></thead>
+            <tbody id="price-body"></tbody>
+            <tfoot id="price-foot"></tfoot>
+          </table>
+        </div>
+        <p class="footnote" id="price-note"></p>
+      </section>
+      </div>
+
+      <div class="col col--side">
+      <!-- 3) 설명 문장 -->
+      <section class="card card--why" aria-labelledby="h-why">
+        <header class="card__head">
+          <h2 id="h-why"><span class="tag" aria-hidden="true">3</span>왜 이만큼 주문하나요?</h2>
+          <p>품절 위험 품목부터 이유를 짧게 정리했어요</p>
+        </header>
+        <ul class="why" id="why"></ul>
+        <button type="button" class="btn btn--ghost" id="why-more" aria-expanded="false" aria-controls="why"></button>
+      </section>
+
+      <!-- 4) 수요 예측 -->
+      <section class="card card--fc" aria-labelledby="h-fc">
+        <header class="card__head">
+          <h2 id="h-fc"><span class="tag" aria-hidden="true">4</span>수요 예측</h2>
+          <p>품목별 내일 예상 판매량</p>
+        </header>
+        <ul class="legend legend--inline" aria-hidden="true">
+          <li><i class="k k--fc"></i>내일 예상</li><li><i class="k k--avg"></i>지난 14일 하루 평균</li>
+        </ul>
+        <p class="common" id="fc-common"></p>
+        <div class="table-wrap">
+          <table class="t t--fc">
+            <thead>
+              <tr><th scope="col">품목</th><th scope="col">지난 14일</th><th scope="col">내일 예상</th><th scope="col">품목별 차이</th></tr>
+            </thead>
+            <tbody id="fc-body"></tbody>
+          </table>
+        </div>
+      </section>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <p>이 화면의 모든 숫자는 <b>샘플 데이터 기준</b>이며 실제 가게의 성과가 아닙니다. 날씨·행사 효과는 가정값이고, 공급처 가격은 가상 데이터입니다.</p>
+      <p>원본 데이터: <a href="data/receipts.csv">영수증</a> · <a href="data/daily_sales.csv">일별 판매량</a> · <a href="data/inventory.csv">재고</a> · <a href="data/supplier_prices.csv">공급처 가격</a> · <a href="data/conditions.csv">날씨·행사</a></p>
+      <p>이 프로토타입을 만든 과정과 수업 구성은 <a href="https://uxdbea.com/cases/supermarket-ai-helper/">교육 사례 페이지</a>에 정리했어요.
+        제출 이후 화면 배치와 차트를 고친 개선판이며, 공모전에 제출한 원래 화면은 <a href="/supermarket-ai-helper/">여기</a>에 그대로 있어요.</p>
+    </footer>
+  </main>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/data.js"></script>
+  <script src="js/logic.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
