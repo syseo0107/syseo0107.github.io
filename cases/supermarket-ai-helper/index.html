@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-8ExtraBold.woff2" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/lesson.css?v=5">
+<link rel="stylesheet" href="/assets/lesson.css?v=6">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -116,16 +116,16 @@
       <p class="kicker"><span class="pill">교육 사례</span>공공 AI 공모전 출품 프로토타입 · 직접 제작</p>
       <h1>동네 슈퍼 AI 발주 도우미</h1>
       <p class="sub">아이디어 한 줄에서 동작하는 프로토타입과 제출 자료까지, AI 도구로 완성한 과정</p>
-      <p class="lead">동네 슈퍼마켓이 오늘 뭘, 얼마나, 어디서 사면 좋을지 알려 주는 발주·재고·가격 도우미입니다. 기획은 Muse, 개발과 제출 자료는 Claude Code와 함께 만들었고, 이 과정을 그대로 실습 사례로 가르칠 수 있습니다.</p>
+      <p class="lead">동네 슈퍼마켓이 오늘 뭘, 얼마나, 어디서 사면 좋을지 알려 주는 발주·재고·가격 도우미입니다. 강사가 AI 기획 도구 Muse와 개발 도구 Claude Code로 직접 만든 이 과정을, 수강생이 자기 현장 문제로 똑같이 밟아 보는 실습 과정으로 운영합니다.</p>
       <dl class="facts">
-        <div><dt>주제</dt><dd>생활상권 소상공인 발주·재고·가격</dd></div>
-        <div><dt>만든 것</dt><dd>웹 프로토타입, 샘플 데이터, 그림 3장, 시연 영상</dd></div>
-        <div><dt>AI 도구</dt><dd>Muse (기획) · Claude Code (개발·자료)</dd></div>
-        <div><dt>교육 활용</dt><dd>바이브코딩 MVP · AI 창업 과정 실습 사례</dd></div>
+        <div><dt>추천 대상</dt><dd>예비창업자 · 공모전 준비 팀 · 소상공인 지원 기관</dd></div>
+        <div><dt>운영 형태</dt><dd>특강 3시간 · 4회 과정 12~16시간</dd></div>
+        <div><dt>수강생 결과물</dt><dd>동작하는 웹 프로토타입과 제출 자료</dd></div>
+        <div><dt>사전 지식</dt><dd>코딩 경험 없어도 참여 가능</dd></div>
       </dl>
       <div class="hero-btns">
-        <a class="btn btn-primary" href="demo/">개선판 대시보드 써 보기</a>
-        <a class="btn btn-ghost" href="/supermarket-ai-helper/">공모전 제출본 보기</a>
+        <a class="btn btn-primary" href="#course">과정 구성 보기</a>
+        <a class="btn btn-ghost" href="demo/">완성 사례 직접 써 보기</a>
         <a class="btn btn-ghost" href="#demo">시연 영상 보기</a>
       </div>
     </div>
@@ -142,7 +142,7 @@
             <li><a href="#split">AI와 사람의 분업</a></li>
             <li><a href="#outputs">결과물</a></li>
             <li><a href="#roadmap">시범 운영 계획</a></li>
-            <li><a href="#course">이 사례로 하는 교육</a></li>
+            <li><a href="#course">과정 구성과 운영 준비</a></li>
             <li><a href="#principles">수업에서 강조하는 원칙</a></li>
           </ol>
         </nav>
@@ -192,7 +192,7 @@
             <p class="video-cap">시연 영상 1분 15초 · 샘플 데이터로 수요 예측, 주문 목록, 가격 비교, 이유 설명, 주문 문자 복사까지 보여 줍니다.</p>
           </div>
           <p class="block hero-btns"><a class="btn btn-primary" href="demo/">개선판 대시보드 써 보기</a> <a class="btn btn-ghost" href="/supermarket-ai-helper/">공모전 제출본 보기</a></p>
-          <p class="video-cap">개선판은 제출 이후 시니어 프로덕트 디자이너 관점으로 검수해 고친 화면이에요. 주문 → 가격 → 이유 → 예측 순으로 다시 배치했고, 공급처별 주문 정리와 차트 4종(구매 방법별 추가 비용, 공급처별 금액 나눔, 재고·주문 덮기, 예측 대비 평균)을 더했어요. 계산 방식과 숫자는 제출본과 같아요.</p>
+          <p class="video-cap">개선판은 제출 이후 디자인 검수와 QA를 거쳐 고친 화면입니다. 주문 → 가격 → 이유 → 예측 순으로 다시 배치하고, 공급처별 주문 정리와 차트 4종을 더했습니다. 품절 위험은 화면에 보이는 숫자 기준으로 판정하도록 바로잡았고, 기본 화면의 숫자(15개 품목, 약 280,700원)는 제출본과 같습니다. 수업에서는 이 "제출 후 검수하고 고치는 과정"도 함께 다룹니다.</p>
         </section>
 
         <section class="part" id="rules" aria-labelledby="rules-h">
@@ -247,7 +247,7 @@
           <p class="part-label">결과물</p>
           <h2 id="outputs-h">제출에 필요한 자료를 한 저장소에 모았습니다</h2>
           <dl class="kv block">
-            <div><dt>웹 프로토타입</dt><dd>설치 없이 <code>index.html</code>만 열면 실행되는 대시보드 · <a class="inline-link" href="/supermarket-ai-helper/">uxdbea.com/supermarket-ai-helper</a></dd></div>
+            <div><dt>웹 프로토타입</dt><dd>설치 없이 <code>index.html</code>만 열면 실행되는 대시보드 · <a class="inline-link" href="/supermarket-ai-helper/">공모전 제출본</a> · <a class="inline-link" href="demo/">개선판</a></dd></div>
             <div><dt>샘플 데이터</dt><dd>영수증 1,022장 / 2,431줄, 24품목 × 14일 판매량, 재고, 공급처 3곳 가격, 날씨·행사 (CSV 7종, 난수 고정 생성기 포함)</dd></div>
             <div><dt>참고 그림</dt><dd>서비스 흐름도, 대시보드 캡처, 시범 운영 로드맵 (가로 3200px PNG)</dd></div>
             <div><dt>시연 영상</dt><dd>1분 15초 MP4. 화면 자동 조작으로 녹화</dd></div>
@@ -268,21 +268,41 @@
         </section>
 
         <section class="part" id="course" aria-labelledby="course-h">
-          <p class="part-label">이 사례로 하는 교육</p>
+          <p class="part-label">과정 구성과 운영 준비</p>
           <h2 id="course-h">문제 정의부터 제출 자료까지, 같은 순서로 직접 만들어 봅니다</h2>
           <p class="desc">수강생은 각자 고른 현장 문제로 같은 네 단계를 밟습니다. 아래는 이 사례를 바탕으로 한 제안 구성이며, 대상과 일정에 맞춰 조정합니다.</p>
-          <dl class="facts block">
-            <div><dt>추천 대상</dt><dd>예비창업자, 공모전 준비 팀, 소상공인 지원 기관</dd></div>
-            <div><dt>권장 시수</dt><dd>특강 3시간 · 4회 과정 12~16시간</dd></div>
-            <div><dt>진행</dt><dd>사례 시연 + 개인·팀 실습</dd></div>
-            <div><dt>결과물</dt><dd>동작하는 프로토타입과 제출 자료 세트</dd></div>
-          </dl>
+
+          <h3 class="sub-h">수강 후 할 수 있는 것</h3>
+          <ul class="checks block">
+            <li>현장 문제를 한 문장으로 정의하고, 필요한 데이터를 목록으로 만들 수 있습니다.</li>
+            <li>실제 데이터가 없어도 AI로 샘플 데이터를 만들고, 규칙 기반 계산으로 동작하는 화면을 완성할 수 있습니다.</li>
+            <li>AI가 한 일과 사람이 판단한 일을 구분해 공모전·사업계획서용 제출 자료로 정리할 수 있습니다.</li>
+          </ul>
+
+          <h3 class="sub-h">4회 과정 (회차당 3~4시간, 총 12~16시간)</h3>
           <ol class="cards c4 block">
-            <li class="card"><span class="no">1회</span><h3>문제와 데이터 정하기</h3><ul><li>현장 문제를 한 문장으로</li><li>필요한 데이터 목록 만들기</li><li>AI에게 샘플 데이터 생성 요청</li></ul><p class="out">샘플 CSV</p></li>
-            <li class="card"><span class="no">2회</span><h3>계산 규칙 설계</h3><ul><li>가정값 표 만들기</li><li>규칙 기반과 AI 모델 구분</li><li>한계를 화면에 밝히는 문구</li></ul><p class="out">규칙표와 계산 로직</p></li>
-            <li class="card on"><span class="no">3회</span><h3>화면 만들기</h3><ul><li>Claude Code로 대시보드 구현</li><li>요청 → 확인 → 고치기 반복</li><li>데스크톱·모바일 검수</li></ul><p class="out">웹 프로토타입</p></li>
-            <li class="card"><span class="no">4회</span><h3>제출 자료 만들기</h3><ul><li>흐름도·로드맵 그림</li><li>시연 영상과 README</li><li>AI 도구 활용 내역 정리</li></ul><p class="out">제출 자료 세트</p></li>
+            <li class="card"><span class="no">1회 · 3~4시간</span><h3>문제와 데이터 정하기</h3><ul><li>현장 문제를 한 문장으로</li><li>필요한 데이터 목록 만들기</li><li>AI에게 샘플 데이터 생성 요청</li></ul><p class="out">샘플 데이터 파일</p></li>
+            <li class="card"><span class="no">2회 · 3~4시간</span><h3>계산 규칙 설계</h3><ul><li>가정값 표 만들기</li><li>규칙 기반과 AI 모델 구분</li><li>한계를 화면에 밝히는 문구</li></ul><p class="out">규칙표와 계산 로직</p></li>
+            <li class="card on"><span class="no">3회 · 3~4시간</span><h3>화면 만들기</h3><ul><li>Claude Code로 대시보드 구현</li><li>요청 → 확인 → 고치기 반복</li><li>데스크톱·모바일 검수</li></ul><p class="out">동작하는 웹 프로토타입</p></li>
+            <li class="card"><span class="no">4회 · 3~4시간</span><h3>제출 자료 만들기</h3><ul><li>흐름도·로드맵 그림</li><li>시연 영상과 설명 문서</li><li>AI 도구 활용 내역 정리</li></ul><p class="out">제출 자료 세트 · 발표</p></li>
           </ol>
+
+          <h3 class="sub-h">3시간 특강 구성</h3>
+          <dl class="kv block">
+            <div><dt>40분</dt><dd><b>사례 시연과 문제 정의</b> · 완성된 대시보드를 함께 써 보고, 각자 현장 문제를 한 문장으로 적습니다.</dd></div>
+            <div><dt>100분</dt><dd><b>따라 만들기 실습</b> · 샘플 데이터 생성부터 화면 한 장까지 강사와 같은 순서로 만듭니다. (중간 휴식 10분 포함)</dd></div>
+            <div><dt>40분</dt><dd><b>결과 공유와 다음 단계</b> · 만든 화면을 공유하고, 실제 데이터·제출 자료로 넓히는 방법을 정리합니다.</dd></div>
+          </dl>
+
+          <h3 class="sub-h">운영 준비</h3>
+          <dl class="kv block">
+            <div><dt>진행 방식</dt><dd>오프라인 또는 온라인 실시간 화상 (협의). 강사 시연 + 개인·팀 실습</dd></div>
+            <div><dt>장비</dt><dd>수강생 1인 1노트북, 최신 크롬 브라우저, 인터넷 연결</dd></div>
+            <div><dt>AI 도구 계정</dt><dd>Claude Code는 유료 요금제 계정이 있어야 쓸 수 있습니다. 기관 지원 여부에 따라 수강생 직접 실습, 조별 공용 계정, 강사 시연 중심 중에서 사전에 정합니다.</dd></div>
+            <div><dt>사전 과제</dt><dd>자기 일터나 관심 분야의 불편 한 가지를 한 줄로 적어 오기 (선택)</dd></div>
+            <div><dt>성과 확인</dt><dd>회차별 결과물(데이터 파일 → 규칙표 → 동작 화면 → 제출 자료)을 체크리스트로 확인하고, 마지막 회차에 시연 발표</dd></div>
+          </dl>
+          <p class="block"><a class="btn btn-primary" href="mailto:syseo0107@gmail.com?subject=%5B%EA%B5%90%EC%9C%A1%20%EB%AC%B8%EC%9D%98%5D%20%EB%8F%99%EB%84%A4%20%EC%8A%88%ED%8D%BC%20AI%20%EB%B0%9C%EC%A3%BC%20%EB%8F%84%EC%9A%B0%EB%AF%B8%20%EC%82%AC%EB%A1%80%20%EA%B3%BC%EC%A0%95&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EA%B5%90%EC%9C%A1%20%EC%82%AC%EB%A1%80%28%EB%8F%99%EB%84%A4%20%EC%8A%88%ED%8D%BC%20AI%20%EB%B0%9C%EC%A3%BC%20%EB%8F%84%EC%9A%B0%EB%AF%B8%29%20%EA%B3%BC%EC%A0%95%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A-%20%EA%B8%B0%EA%B4%80%EB%AA%85%3A%0A-%20%EA%B5%90%EC%9C%A1%20%EB%8C%80%EC%83%81%EA%B3%BC%20%EC%9D%B8%EC%9B%90%3A%0A-%20%ED%9D%AC%EB%A7%9D%20%ED%98%95%ED%83%9C%3A%20%ED%8A%B9%EA%B0%95%203%EC%8B%9C%EA%B0%84%20/%204%ED%9A%8C%20%EA%B3%BC%EC%A0%95%20/%20%EA%B8%B0%ED%83%80%0A-%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%0A-%20%EC%A7%84%ED%96%89%20%EB%B0%A9%EC%8B%9D%3A%20%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%28%EC%A7%80%EC%97%AD%29%20/%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%8B%A4%EC%8B%9C%EA%B0%84%0A-%20%EC%8B%A4%EC%8A%B5%20%EC%A3%BC%EC%A0%9C%EB%A1%9C%20%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%ED%98%84%EC%9E%A5%20%EB%AC%B8%EC%A0%9C%28%EC%9E%88%EB%8B%A4%EB%A9%B4%29%3A%0A">이 구성으로 문의하기</a></p>
         </section>
 
         <section class="part" id="principles" aria-labelledby="principles-h">
@@ -306,7 +326,7 @@
         <p>공모전 준비, 창업 아이템 검증, 소상공인 디지털 전환 교육에 맞춰 실습 주제와 시수를 조정합니다.</p>
       </div>
       <div class="btns">
-        <a class="btn btn-light" href="mailto:syseo0107@gmail.com?subject=%EA%B5%90%EC%9C%A1%20%EC%82%AC%EB%A1%80%20%EA%B3%BC%EC%A0%95%20%EB%AC%B8%EC%9D%98">이 과정 문의하기</a>
+        <a class="btn btn-light" href="mailto:syseo0107@gmail.com?subject=%5B%EA%B5%90%EC%9C%A1%20%EB%AC%B8%EC%9D%98%5D%20%EB%8F%99%EB%84%A4%20%EC%8A%88%ED%8D%BC%20AI%20%EB%B0%9C%EC%A3%BC%20%EB%8F%84%EC%9A%B0%EB%AF%B8%20%EC%82%AC%EB%A1%80%20%EA%B3%BC%EC%A0%95&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EA%B5%90%EC%9C%A1%20%EC%82%AC%EB%A1%80%28%EB%8F%99%EB%84%A4%20%EC%8A%88%ED%8D%BC%20AI%20%EB%B0%9C%EC%A3%BC%20%EB%8F%84%EC%9A%B0%EB%AF%B8%29%20%EA%B3%BC%EC%A0%95%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A-%20%EA%B8%B0%EA%B4%80%EB%AA%85%3A%0A-%20%EA%B5%90%EC%9C%A1%20%EB%8C%80%EC%83%81%EA%B3%BC%20%EC%9D%B8%EC%9B%90%3A%0A-%20%ED%9D%AC%EB%A7%9D%20%ED%98%95%ED%83%9C%3A%20%ED%8A%B9%EA%B0%95%203%EC%8B%9C%EA%B0%84%20/%204%ED%9A%8C%20%EA%B3%BC%EC%A0%95%20/%20%EA%B8%B0%ED%83%80%0A-%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%0A-%20%EC%A7%84%ED%96%89%20%EB%B0%A9%EC%8B%9D%3A%20%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%28%EC%A7%80%EC%97%AD%29%20/%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%8B%A4%EC%8B%9C%EA%B0%84%0A-%20%EC%8B%A4%EC%8A%B5%20%EC%A3%BC%EC%A0%9C%EB%A1%9C%20%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%ED%98%84%EC%9E%A5%20%EB%AC%B8%EC%A0%9C%28%EC%9E%88%EB%8B%A4%EB%A9%B4%29%3A%0A">이 과정 문의하기</a>
         <a class="btn btn-line" href="/lessons/vibe-coding/">교안 예시: 바이브코딩</a>
       </div>
     </div>
