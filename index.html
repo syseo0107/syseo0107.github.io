@@ -912,7 +912,218 @@
     li, .tg { break-inside: avoid; }
     .topics-cta { display: none; }
   }
+
+  /* ---------- v2: org-first explore (기관별 탐색형) ---------- */
+  [hidden] { display: none !important; }
+  html { scroll-padding-bottom: 5.5rem; }
+  .hero { padding-block: var(--s-10) var(--s-12); }
+  @media (min-width: 48rem) { .hero { padding-block: var(--s-16) var(--s-16); } }
+  .hero h1 { max-width: 15em; }
+
+  /* org picker: the first action on the page */
+  .org-pick { margin-top: var(--s-6); max-width: 52rem; padding: var(--s-3); border-radius: calc(var(--radius) + 0.25rem); background: var(--accent-soft); }
+  @media (min-width: 30rem) { .org-pick { padding: var(--s-4) var(--s-5) var(--s-5); } }
+  @media (min-width: 48rem) { .org-pick { margin-top: var(--s-8); } }
+  html:not(.js) .org-pick { display: none; }
+  .org-q { padding-inline: var(--s-1); font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
+  .org-btns { margin-top: var(--s-3); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+  .org-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem;
+    min-height: 3.5rem; padding: var(--s-2) 0.25rem; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--bg); color: var(--text); font: inherit; font-size: 0.9375rem; font-weight: 600; line-height: 1.25;
+    cursor: pointer; word-break: keep-all; touch-action: manipulation;
+    transition: background-color var(--t-micro) ease-out, border-color var(--t-micro) ease-out, color var(--t-micro) ease-out, transform var(--t-micro) ease-out;
+  }
+  @media (min-width: 30rem) { .org-btn { flex-direction: row; gap: var(--s-2); min-height: 3.25rem; font-size: 1.0625rem; } }
+  .ind { width: 1.125rem; height: 1.125rem; flex: none; overflow: visible; }
+  .ind-ring { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: 0.5; }
+  .ind-check { display: none; fill: none; stroke: var(--accent); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+  .org-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 800; }
+  .org-btn[aria-pressed="true"] .ind-ring { fill: var(--on-accent); stroke: var(--on-accent); opacity: 1; }
+  .org-btn[aria-pressed="true"] .ind-check { display: inline; }
+  .org-btn:active { transform: scale(0.97); }
+  @media (hover: hover) {
+    .org-btn:hover { border-color: var(--accent); }
+    .org-btn[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+  }
+
+  /* hero badges + secondary inquiry */
+  .badges { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .badges li { display: inline-block; padding: 0.3125rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.875rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+  .badges b { margin-left: 0.25rem; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+  .hero .actions { margin-top: var(--s-6); }
+  .hero .actions .btn-ghost { border-color: var(--text-muted); }
+
+  /* section 2: org panel (rendered by script) */
+  .match { margin-top: var(--s-4); max-width: 52rem; padding: var(--s-5) var(--s-4); border: 1px solid var(--line); border-radius: calc(var(--radius) + 0.25rem); background: var(--bg); box-shadow: 0 18px 40px -30px rgb(21 23 28 / .45); scroll-margin-top: 4.5rem; }
+  @media (min-width: 48rem) { .match { padding: var(--s-6) var(--s-8) var(--s-8); } }
+  .hero .wrap > .match { animation-duration: 360ms; animation-delay: 0ms; }
+  .match-kicker { display: flex; align-items: center; gap: var(--s-2); font-size: 0.875rem; font-weight: 600; color: var(--text-muted); }
+  .match-h { margin-top: var(--s-2); font-size: clamp(1.375rem, 3.6vw, 1.875rem); font-weight: 800; line-height: 1.3; }
+  .combos { margin-top: var(--s-5); display: grid; gap: var(--s-3); }
+  @media (min-width: 48rem) { .combos { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); } }
+  .combo { display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--band); }
+  .combo-meta { font-size: 0.8125rem; font-weight: 600; color: var(--text-muted); }
+  .combo-meta b { color: var(--accent); font-weight: 800; }
+  .combo-title { font-family: var(--font-display); font-size: 1.125rem; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; }
+  .combo-unit { font-size: 0.875rem; color: var(--text-muted); }
+  .combo .lesson-go { margin-top: auto; padding-top: var(--s-3); }
+  .match-more { margin-top: var(--s-4); font-size: 0.9375rem; }
+  .match-more a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+  /* one lesson-link component everywhere: button + org/course tags */
+  .lesson-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+  .btn-sm { min-height: 2.75rem; padding: var(--s-2) var(--s-4); font-size: 0.9375rem; border-radius: var(--radius-sm); }
+  .btn-primary.btn-sm { padding-left: var(--s-4); }
+  .btn .arr, .lc-go .arr { width: 1rem; height: 1rem; }
+  .lc-go .arr { display: inline-block; vertical-align: -0.125em; margin-left: 0.25rem; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .tag { display: inline-flex; align-items: center; padding: 0.25rem 0.5rem; border: 1px solid var(--line); border-radius: 0.375rem; background: var(--bg); color: var(--text-muted); font-size: 0.75rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+  .tag-org { border-color: transparent; background: var(--accent-soft); color: var(--accent); }
+  .combo .tag:not(.tag-org) { background: var(--bg); }
+
+  /* section 3: course cards, then time plan */
+  .course { display: flex; flex-direction: column; }
+  .course-meta div:last-child { border-bottom: 1px solid var(--line); }
+  .lg-label { margin-top: var(--s-4); font-size: 0.875rem; color: var(--text-muted); }
+  .lg-label b { color: var(--text); font-weight: 700; }
+  .course .lesson-go { margin-top: var(--s-2); }
+  .course-extra { margin-top: var(--s-2); display: flex; flex-wrap: wrap; gap: 0 var(--s-4); font-size: 0.875rem; }
+  .course-extra a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .timeplan { margin-top: var(--s-4); }
+  html:not(.js) .timeplan { display: none; }
+  .tp-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-5); padding: var(--s-5); border: 1px dashed color-mix(in srgb, var(--text-muted) 45%, transparent); border-radius: var(--radius); background: var(--bg); }
+  .tp-empty p { font-weight: 600; }
+  .tp-for { display: flex; align-items: center; gap: var(--s-2); margin-bottom: var(--s-3); font-size: 0.875rem; color: var(--text-muted); }
+  .tp-rows { display: grid; gap: var(--s-3); align-items: start; }
+  @media (min-width: 48rem) { .tp-rows { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); } }
+  .tp-row { padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+  .tp-dur { padding-bottom: var(--s-3); border-bottom: 1px solid var(--text); font-weight: 700; color: var(--text-muted); }
+  .tp-dur b { margin-right: 0.125rem; font-family: var(--font-display); font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--text); }
+  .tp-items { display: grid; }
+  .tp-item { display: grid; gap: 0.125rem; padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+  .tp-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .tp-item-title { font-weight: 700; line-height: 1.45; }
+  .tp-item-sub { font-size: 0.875rem; color: var(--text-muted); }
+  .tp-item .lesson-go { margin-top: var(--s-2); }
+  .topics-more { margin-top: var(--s-10); }
+  .topics-more > .formats { margin-top: var(--s-4); }
+  .topics-more .topic-groups { margin-top: var(--s-10); }
+
+  /* filters: library + history */
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-5); }
+  html:not(.js) .filters { display: none; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0 var(--s-4);
+    border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text);
+    font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; touch-action: manipulation;
+    transition: background-color var(--t-micro) ease-out, border-color var(--t-micro) ease-out, color var(--t-micro) ease-out;
+  }
+  .chip .n { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .chip .ck { display: none; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 800; }
+  .chip[aria-pressed="true"] .n { color: inherit; }
+  .chip[aria-pressed="true"] .ck { display: block; }
+  @media (hover: hover) { .chip:hover { border-color: var(--text-muted); } }
+  .lesson-card .tags { margin-top: var(--s-1); }
+  .lc-go { display: inline-flex; align-items: center; }
+
+  /* history: separators that survive filtering */
+  .timeline { border-top: 1px solid var(--text); }
+  .timeline > li, .timeline > li:first-child { border-top: 0; border-bottom: 1px solid var(--line); }
+
+  /* about: three-line summary, details folded */
+  .about-sum { border-top: 1px solid var(--text); }
+  .about-sum li { padding-block: var(--s-3); border-bottom: 1px solid var(--line); font-size: 1.0625rem; font-weight: 600; line-height: 1.55; }
+  .about-more { margin-top: var(--s-4); display: grid; grid-template-columns: minmax(0, 1fr); }
+  .about-more > .more { margin-top: 0; border-bottom: 1px solid var(--line); padding-bottom: var(--s-1); }
+  .about-more > .more[open] { padding-bottom: var(--s-6); }
+  .about-more .sub-lead { margin-top: var(--s-1); margin-bottom: var(--s-4); }
+  .about-more .creds { padding-top: var(--s-2); }
+
+  /* contact: org line filled in */
+  .contact .ask li[data-filled] { color: #FFFFFF; font-weight: 700; }
+
+  /* sticky quick bar */
+  .quickbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    padding: var(--s-2) max(var(--s-4), env(safe-area-inset-right)) calc(var(--s-2) + env(safe-area-inset-bottom)) max(var(--s-4), env(safe-area-inset-left));
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+    border-top: 1px solid var(--line); box-shadow: 0 -12px 32px -24px rgb(21 23 28 / .4);
+    transform: translateY(110%); visibility: hidden;
+    transition: transform 240ms var(--ease-out), visibility 0s linear 240ms;
+  }
+  .quickbar.is-on { transform: none; visibility: visible; transition: transform 240ms var(--ease-out), visibility 0s; }
+  html:not(.js) .quickbar { display: none; }
+  .qb-inner { max-width: 44rem; margin-inline: auto; display: flex; align-items: center; gap: var(--s-2); }
+  .qb-inner > * { min-width: 0; }
+  .qb-inner .btn { min-height: 2.75rem; padding: var(--s-2) var(--s-4); font-size: 0.9375rem; border-radius: var(--radius-sm); white-space: nowrap; }
+  .qb-pick, .qb-rep { flex: 1 1 auto; overflow: hidden; }
+  .qb-ask { flex: none; display: inline-flex; }
+  .qb-select { position: relative; flex: 0 0 auto; display: block; }
+  .qb-select select {
+    -webkit-appearance: none; appearance: none; min-height: 2.75rem; max-width: 9rem; padding: 0 1.875rem 0 var(--s-3);
+    border: 1px solid var(--text-muted); border-radius: var(--radius-sm); background: var(--bg); color: var(--text);
+    font: inherit; font-size: 0.9375rem; font-weight: 700; cursor: pointer;
+  }
+  .qb-select::after { content: ""; position: absolute; right: 0.75rem; top: 50%; width: 0.45rem; height: 0.45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  /* narrow screens: short labels and a mail icon; below 22rem the org is changed at the top only */
+  @media (max-width: 35.99rem) {
+    .qb-long { display: none; }
+    .qb-inner .btn { padding-inline: var(--s-3); }
+    .qb-inner .qb-ask { width: 2.75rem; padding-inline: 0; }
+    .qb-ask-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  @media (max-width: 21.99rem) {
+    .quickbar { padding-inline: max(var(--s-2), env(safe-area-inset-left)) max(var(--s-2), env(safe-area-inset-right)); }
+    .qb-select { display: none !important; }
+  }
+  /* course titles sit under the "주제로 고르기" sub-heading */
+  .course h4 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; text-wrap: balance; }
+  .sub-h2 + .courses { margin-top: var(--s-5); }
+
+  /* section links that do not fit scroll sideways: fade whichever side has more */
+  html.js .nav { -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 2rem), transparent); mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 2rem), transparent); }
+  html.js .nav.at-start { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent); }
+  html.js .nav.at-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5rem); mask-image: linear-gradient(to right, transparent, #000 1.5rem); }
+  html.js .nav.at-start.at-end { -webkit-mask-image: none; mask-image: none; }
+  @media (max-width: 29.99rem) {
+    .nav { padding-right: var(--s-6); }
+    html:not(.js) .nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent); }
+  }
+  footer { padding-bottom: calc(var(--s-8) + 4rem + env(safe-area-inset-bottom)); }
+
+  /* one-column layouts must not grow past the screen (200% zoom on a phone) */
+  @media (max-width: 63.99rem) { .sec { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 47.99rem) { .courses, .lesson-list, .combos, .tp-rows, .topic-groups { grid-template-columns: minmax(0, 1fr); } }
+  .match-h .ph { display: inline-block; }
+  @media (max-width: 22rem) {
+    .wrap { padding-inline: max(var(--s-3), env(safe-area-inset-left)); }
+    .org-pick { padding: var(--s-2); }
+    .org-btn { font-size: 0.875rem; }
+    .match { padding: var(--s-4) var(--s-3); }
+    .combo, .course, .lesson-card, .tp-row { padding: var(--s-3); }
+    main .btn, .more > summary { white-space: normal; text-align: center; }
+    .career { grid-template-columns: minmax(0, 1fr); }
+    .career .top { flex-wrap: wrap; }
+    .badges li { white-space: normal; }
+  }
+  /* hangul-wrap: when the text is large for its card (text zoom, a very narrow phone),
+     stack the course facts and ease the title size so Korean words stay whole */
+  .course, .combo, .tp-item, .lesson-card { container-type: inline-size; }
+  .combos, .tp-rows { container-type: inline-size; }
+  .hero .wrap { container-type: inline-size; }
+  @container (max-width: 14em) { .combo, .tp-row { padding: var(--s-3); } .match { padding-inline: var(--s-3); } }
+  @container (max-width: 16em) {
+    .course-meta div, .course-meta div:last-child { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+  @container (max-width: 11em) {
+    .course h4, .combo-title, .tp-item-title, .lc-title { font-size: 1.0625rem; }
+  }
+  @media print { .quickbar, .org-pick, .filters, .timeplan, .match { display: none !important; } }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -922,8 +1133,7 @@
     <a class="brand" href="#top" aria-label="uxdbea 서승연, 페이지 맨 위로"><svg class="brand-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M8 0H24A8 8 0 0 1 32 8V24A8 8 0 0 1 24 32H8A8 8 0 0 1 0 24V8A8 8 0 0 1 8 0ZM10 6H11A1.5 1.5 0 0 1 12.5 7.5V12H18.5A5 5 0 0 1 23.5 17V26H10A1.5 1.5 0 0 1 8.5 24.5V7.5A1.5 1.5 0 0 1 10 6ZM14 16H18A1.5 1.5 0 0 1 19.5 17.5V20.5A1.5 1.5 0 0 1 18 22H14A1.5 1.5 0 0 1 12.5 20.5V17.5A1.5 1.5 0 0 1 14 16Z"/></svg><span class="brand-name">uxdbea</span></a>
     <nav class="nav" aria-label="섹션 이동">
       <a href="#courses">교육 과정</a>
-      <a href="#topics">특강 편성</a>
-      <a href="#lessons">수업·교안</a>
+      <a href="#lessons">수업·자료실</a>
       <a href="#teaching">운영 이력</a>
       <a href="#about">강사 소개</a>
       <a href="#faq">확인 사항</a>
@@ -936,113 +1146,144 @@
   <div class="hero" id="top">
     <div class="wrap">
       <p class="hero-role"><strong>AI 강사 서승연</strong> · PM · 고용노동부 NCS 확인강사</p>
-      <h1>기획으로 문제를 정의하고, AI로 서비스를 구현하는 법을 가르칩니다</h1>
-      <p class="lead">기획 실무 10년의 경험을 바탕으로 문제 정의에서 출발해 바이브코딩·업무자동화·LLM 챗봇까지 다룹니다. 기업·공공기관·학교에서 60·120·180분 특강부터 장기 과정까지 운영합니다.</p>
-      <dl class="stats">
-        <div><dt>기획 실무</dt><dd class="num">10<small>년</small></dd></div>
-        <div><dt>강의·스터디 운영</dt><dd class="num">11<small>건</small></dd></div>
-        <div><dt>함께한 기관</dt><dd class="num">10<small>곳</small></dd></div>
-      </dl>
+      <h1>우리 기관에 맞는 AI 수업, 교안부터 보고 정하세요</h1>
+      <div class="org-pick" id="org-pick" role="group" aria-labelledby="org-q">
+        <p class="org-q" id="org-q">어떤 기관에서 오셨나요?</p>
+        <div class="org-btns">
+          <button type="button" class="org-btn" data-org="company" aria-pressed="false" aria-controls="match"><svg class="ind" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle class="ind-ring" cx="10" cy="10" r="8.25"/><path class="ind-check" d="m6.2 10.3 2.5 2.5 5.1-5.3"/></svg>기업</button>
+          <button type="button" class="org-btn" data-org="public" aria-pressed="false" aria-controls="match"><svg class="ind" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle class="ind-ring" cx="10" cy="10" r="8.25"/><path class="ind-check" d="m6.2 10.3 2.5 2.5 5.1-5.3"/></svg>공공기관</button>
+          <button type="button" class="org-btn" data-org="school" aria-pressed="false" aria-controls="match"><svg class="ind" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle class="ind-ring" cx="10" cy="10" r="8.25"/><path class="ind-check" d="m6.2 10.3 2.5 2.5 5.1-5.3"/></svg>학교·청소년</button>
+        </div>
+      </div>
+      <div class="match" id="match" role="region" aria-labelledby="match-h" hidden></div>
+      <ul class="badges" aria-label="경력 요약">
+        <li>기획 실무<b class="num">10</b>년</li>
+        <li>강의·스터디<b class="num">11</b>건</li>
+        <li>함께한 기관<b class="num">10</b>곳</li>
+      </ul>
       <div class="actions">
-        <a class="btn btn-primary" href="#contact">
+        <a class="btn btn-ghost" href="#contact">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           강의 문의하기
         </a>
-        <a class="btn btn-ghost" href="#courses">교육 과정 보기</a>
       </div>
     </div>
   </div>
+  <p class="sr-only" id="org-status" role="status" aria-live="polite"></p>
 
   <section id="courses" class="band" aria-labelledby="courses-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="courses-h">교육 과정</h2>
-        <p>교육 대상과 교육 후 남길 결과물을 기준으로 맞는 과정을 고르실 수 있습니다.</p>
+        <p>과정 6개를 주제나 시간으로 골라 보세요. 카드마다 실제 교안을 바로 여실 수 있습니다.</p>
       </div>
       <div>
+        <h3 class="sub-h2" id="by-topic">주제로 고르기</h3>
         <div class="courses">
         <article class="course">
-          <h3>바이브코딩으로 만드는 AI 서비스 MVP</h3>
+          <h4>바이브코딩으로 만드는 AI 서비스 MVP</h4>
           <p class="course-sum">Cursor·Claude Code로 아이디어를 기획하고 직접 만들어 배포합니다. 코딩 경험이 없어도 따라올 수 있게 기획부터 시작합니다.</p>
           <dl class="course-meta">
-            <div><dt>추천 대상</dt><dd>취업준비생, 비전공자, 예비창업자</dd></div>
-            <div><dt>실습 내용</dt><dd>서비스 기획·화면 설계, Figma AI 프로토타이핑, Claude Code·Cursor 개발 실습, GitHub·배포</dd></div>
+            <div><dt>대상</dt><dd>취업준비생, 비전공자, 예비창업자</dd></div>
+            <div><dt>시간</dt><dd>단기 24~40시간, 장기 80시간 이상</dd></div>
             <div><dt>결과물</dt><dd>배포된 개인 또는 팀 웹 서비스</dd></div>
-            <div><dt>진행 시간</dt><dd>단기 24~40시간, 장기 80시간 이상</dd></div>
-            <div><dt>교안 예시</dt><dd><a class="inline-link" href="/lessons/vibe-coding/">바이브코딩 활용 · 비개발자 3시간 과정</a></dd></div>
-            <div><dt>교육 사례</dt><dd><a class="inline-link" href="/cases/supermarket-ai-helper/">동네 슈퍼 AI 발주 도우미 프로토타입</a> · <a class="inline-link" href="/cases/supermarket-ai-helper/demo/">개선판 대시보드</a></dd></div>
           </dl>
+          <p class="lg-label"><b>교안</b> 「따라 만들기」 · 비개발자 3시간 과정 2교시</p>
+          <div class="lesson-go">
+            <a class="btn btn-primary btn-sm" href="/lessons/vibe-coding/">교안 바로보기<span class="sr-only">: 바이브코딩 활용</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="tags"><span class="tag tag-org">기업</span><span class="tag">바이브코딩</span></span>
+          </div>
+          <p class="course-extra"><a class="inline-link" href="/cases/supermarket-ai-helper/">사례: 동네 슈퍼 AI 발주 도우미</a><a class="inline-link" href="/cases/supermarket-ai-helper/demo/">개선판 대시보드</a></p>
         </article>
         <article class="course">
-          <h3>생성형 AI 업무자동화 실무</h3>
+          <h4>생성형 AI 업무자동화 실무</h4>
           <p class="course-sum">ChatGPT 등 생성형 AI로 문서 작성, 데이터 정리, Excel·PPT 작업을 자동화하고 각자의 업무 프로세스를 개선합니다.</p>
           <dl class="course-meta">
-            <div><dt>추천 대상</dt><dd>직장인, 예비창업자, 공공기관·지역 공동체</dd></div>
-            <div><dt>실습 내용</dt><dd>프롬프트 엔지니어링, 문서·데이터 분석 자동화, Excel·PPT 자동화, 업무 개선 프로젝트</dd></div>
+            <div><dt>대상</dt><dd>직장인, 예비창업자, 공공기관·지역 공동체</dd></div>
+            <div><dt>시간</dt><dd>특강 60·120·180분, 단기 12~24시간</dd></div>
             <div><dt>결과물</dt><dd>본인 업무에 바로 쓰는 자동화 프롬프트·템플릿</dd></div>
-            <div><dt>진행 시간</dt><dd>특강 60·120·180분, 단기 12~24시간</dd></div>
-            <div><dt>교안 예시</dt><dd><a class="inline-link" href="/lessons/ai-automation/">회의록을 보고서로 · 3시간 특강 2교시</a></dd></div>
           </dl>
+          <p class="lg-label"><b>교안</b> 「회의록을 보고서로」 · 3시간 특강 2교시</p>
+          <div class="lesson-go">
+            <a class="btn btn-primary btn-sm" href="/lessons/ai-automation/">교안 바로보기<span class="sr-only">: 생성형 AI 업무자동화</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="tags"><span class="tag tag-org">기업</span><span class="tag tag-org">공공기관</span><span class="tag">업무자동화</span></span>
+          </div>
         </article>
         <article class="course">
-          <h3>PM · 서비스 기획 실무</h3>
+          <h4>PM · 서비스 기획 실무</h4>
           <p class="course-sum">요구사항 분석, PRD 작성, SQL 데이터 분석까지 PM·기획 직무에 필요한 실무를 프로젝트로 익힙니다.</p>
           <dl class="course-meta">
-            <div><dt>추천 대상</dt><dd>PM·서비스 기획 직무 취업준비생, 주니어 기획자</dd></div>
-            <div><dt>실습 내용</dt><dd>요구사항 분석·PRD, SQL 데이터 분석, 데이터 기반 의사결정, 생성형 AI 워크플로우</dd></div>
+            <div><dt>대상</dt><dd>PM·서비스 기획 직무 취업준비생, 주니어 기획자</dd></div>
+            <div><dt>시간</dt><dd>부트캠프 160시간 이상 (모듈 단위 분리 가능)</dd></div>
             <div><dt>결과물</dt><dd>PRD·기획 산출물 포트폴리오, 취업 코칭</dd></div>
-            <div><dt>진행 시간</dt><dd>부트캠프 160시간 이상 (모듈 단위 분리 가능)</dd></div>
-            <div><dt>교안 예시</dt><dd><a class="inline-link" href="/lessons/pm-prd/">데이터로 근거를 대는 PRD 쓰기 · 4시간 모듈</a></dd></div>
           </dl>
+          <p class="lg-label"><b>교안</b> 「SQL로 근거 찾고 PRD 완성」 · 4시간 모듈 3교시</p>
+          <div class="lesson-go">
+            <a class="btn btn-primary btn-sm" href="/lessons/pm-prd/">교안 바로보기<span class="sr-only">: 데이터로 근거를 대는 PRD 쓰기</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="tags"><span class="tag tag-org">기업</span><span class="tag">PM·기획</span></span>
+          </div>
         </article>
         <article class="course">
-          <h3>LLM 챗봇 · RAG 개발</h3>
+          <h4>LLM 챗봇 · RAG 개발</h4>
           <p class="course-sum">ChatGPT API와 LangChain으로 대화 시나리오를 설계하고, 문서 검색 기반(RAG) 챗봇을 직접 구현합니다.</p>
           <dl class="course-meta">
-            <div><dt>추천 대상</dt><dd>직장인, 개발 입문자, AI 서비스 기획자</dd></div>
-            <div><dt>실습 내용</dt><dd>프롬프트·대화 시나리오 설계, ChatGPT API, LangChain, 벡터DB·문서 검색, AI 서비스 UX</dd></div>
+            <div><dt>대상</dt><dd>직장인, 개발 입문자, AI 서비스 기획자</dd></div>
+            <div><dt>시간</dt><dd>16~24시간</dd></div>
             <div><dt>결과물</dt><dd>동작하는 챗봇 프로토타입과 발표</dd></div>
-            <div><dt>진행 시간</dt><dd>16~24시간</dd></div>
-            <div><dt>교안 예시</dt><dd><a class="inline-link" href="/lessons/rag-chatbot/">사내 문서로 답하는 RAG 챗봇 · 스터디 2회차</a> · <a class="inline-link" href="/lessons/multi-agent/">Claude Code로 만드는 LangGraph 멀티 에이전트 · 120분</a></dd></div>
           </dl>
+          <p class="lg-label"><b>교안</b> 「문서를 넣고 검색되게 만들기」 · 4회 스터디 2회차</p>
+          <div class="lesson-go">
+            <a class="btn btn-primary btn-sm" href="/lessons/rag-chatbot/">교안 바로보기<span class="sr-only">: 사내 문서로 답하는 RAG 챗봇</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="tags"><span class="tag tag-org">기업</span><span class="tag">챗봇·RAG</span></span>
+          </div>
+          <p class="course-extra"><a class="inline-link" href="/lessons/multi-agent/">교안: LangGraph 멀티 에이전트 · 120분 시연</a></p>
         </article>
         <article class="course">
-          <h3>AI 창업 아이템 · MVP 사업화 코칭</h3>
+          <h4>AI 창업 아이템 · MVP 사업화 코칭</h4>
           <p class="course-sum">AI 창업 아이템을 발굴하고 BMC, MVP 기획, IR 피치덱까지 사업화 흐름을 멘토링합니다.</p>
           <dl class="course-meta">
-            <div><dt>추천 대상</dt><dd>예비창업자, 창업 동아리, 사내 신사업 팀</dd></div>
-            <div><dt>실습 내용</dt><dd>아이템 발굴, 비즈니스 모델 캔버스, MVP 기획·사업화 전략, IR 피치덱</dd></div>
+            <div><dt>대상</dt><dd>예비창업자, 창업 동아리, 사내 신사업 팀</dd></div>
+            <div><dt>시간</dt><dd>특강 60·120·180분, 멘토링 회차당 2시간</dd></div>
             <div><dt>결과물</dt><dd>BMC, MVP 기획서, 피치덱 초안</dd></div>
-            <div><dt>진행 시간</dt><dd>특강 60·120·180분, 멘토링 회차당 2시간</dd></div>
-            <div><dt>교안 예시</dt><dd><a class="inline-link" href="/lessons/ai-startup/">AI 창업 아이템 검증하기 · 3시간 특강 2교시</a></dd></div>
-            <div><dt>교육 사례</dt><dd><a class="inline-link" href="/cases/supermarket-ai-helper/">공공 AI 공모전 출품작 · 동네 슈퍼 AI 발주 도우미</a> · <a class="inline-link" href="/cases/supermarket-ai-helper/demo/">개선판 대시보드</a></dd></div>
           </dl>
+          <p class="lg-label"><b>교안</b> 「가설을 세우고 MVP로 검증 계획 짜기」 · 3시간 특강 2교시</p>
+          <div class="lesson-go">
+            <a class="btn btn-primary btn-sm" href="/lessons/ai-startup/">교안 바로보기<span class="sr-only">: AI 창업 아이템 검증하기</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="tags"><span class="tag tag-org">기업</span><span class="tag tag-org">공공기관</span><span class="tag tag-org">학교·청소년</span><span class="tag">AI 창업</span></span>
+          </div>
+          <p class="course-extra"><a class="inline-link" href="/cases/supermarket-ai-helper/">사례: 공공 AI 공모전 출품작</a><a class="inline-link" href="/cases/supermarket-ai-helper/demo/">개선판 대시보드</a></p>
         </article>
         <article class="course">
-          <h3>청소년 AI 콘텐츠 · 디자인씽킹 특강</h3>
+          <h4>청소년 AI 콘텐츠 · 디자인씽킹 특강</h4>
           <p class="course-sum">생성형 AI로 영상을 기획·제작하고, 디자인씽킹으로 문제를 정의해 AI 프로젝트 아이디어를 만듭니다.</p>
           <dl class="course-meta">
-            <div><dt>추천 대상</dt><dd>중·고등학생, 진로 체험 프로그램</dd></div>
-            <div><dt>실습 내용</dt><dd>프롬프트 기초, AI 영상 기획·제작, 디자인씽킹 문제정의, AI 프로젝트 기획</dd></div>
+            <div><dt>대상</dt><dd>중·고등학생, 진로 체험 프로그램</dd></div>
+            <div><dt>시간</dt><dd>특강 60·120·180분, 프로그램 8~16시간</dd></div>
             <div><dt>결과물</dt><dd>AI 활용 영상 콘텐츠, 프로젝트 아이디어 발표</dd></div>
-            <div><dt>진행 시간</dt><dd>특강 60·120·180분, 프로그램 8~16시간</dd></div>
-            <div><dt>교안 예시</dt><dd><a class="inline-link" href="/lessons/youth-ai-video/">우리 학교 문제를 AI 영상으로 · 120분</a></dd></div>
           </dl>
+          <p class="lg-label"><b>교안</b> 「우리 학교 문제를 AI 영상으로」 · 120분 특강 전체</p>
+          <div class="lesson-go">
+            <a class="btn btn-primary btn-sm" href="/lessons/youth-ai-video/">교안 바로보기<span class="sr-only">: 우리 학교 문제를 AI 영상으로</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="tags"><span class="tag tag-org">학교·청소년</span><span class="tag">청소년 AI</span></span>
+          </div>
         </article>
         </div>
         <p class="sec-cta">찾는 주제가 목록에 없다면 교육 목적과 대상을 적어 문의해 주세요. 진행 가능 여부를 확인해 답변드립니다. <a class="inline-link" href="mailto:syseo0107@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D%20%EB%8C%80%EC%83%81%EB%B3%84%20%EA%B0%95%EC%9D%98%20%EC%A3%BC%EC%A0%9C&amp;body=%ED%9D%AC%EB%A7%9D%20%EC%A3%BC%EC%A0%9C%3A%20%0A%EB%8C%80%EC%83%81%C2%B7%EC%9D%B8%EC%9B%90%3A%20%0A%EC%8B%9C%EA%B0%84%20%2860%EB%B6%84%20/%20120%EB%B6%84%20/%20180%EB%B6%84%29%3A%20%0A%EC%A7%84%ED%96%89%20%ED%98%95%ED%83%9C%20%28%EA%B0%95%EC%9D%98%ED%98%95%20/%20%EC%8B%A4%EC%8A%B5%ED%98%95%20/%20%ED%98%BC%ED%95%A9%ED%98%95%20/%20%EC%A7%88%EC%9D%98%EC%9D%91%EB%8B%B5%20%EC%A4%91%EC%8B%AC%ED%98%95%29%3A%20%0A%EC%9D%BC%EC%A0%95%C2%B7%EC%9E%A5%EC%86%8C%20%28%EC%98%A8%EB%9D%BC%EC%9D%B8/%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%29%3A%20%0A">주제 문의하기</a></p>
-      </div>
-    </div>
-  </section>
 
-  <section id="topics" aria-labelledby="topics-h">
-    <div class="wrap sec">
-      <div class="sec-head">
-        <h2 id="topics-h">대상·시간별 특강 편성</h2>
-        <p>교육 대상과 배정된 시간을 차례로 확인하시면 맞는 특강 주제와 다루는 범위를 보실 수 있습니다.</p>
-      </div>
-      <div>
-        <dl class="formats">
+        <div class="timeplan" id="timeplan">
+          <h3 class="sub-h2" id="by-time">시간으로 고르기</h3>
+          <p class="sub-lead">특강은 60·120·180분으로 운영합니다. 고르신 기관에 맞춰 교안을 바로 볼 수 있는 시간 구성만 추려 보여 드립니다.</p>
+          <div class="tp-empty" id="tp-empty">
+            <p>기관을 고르시면 시간별 추천 교안이 표시됩니다.</p>
+            <button type="button" class="btn btn-ghost btn-sm" data-act="pick">기관 고르기<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+          </div>
+          <p class="tp-for" id="tp-for" hidden></p>
+          <ol class="tp-rows" id="tp-rows" hidden></ol>
+        </div>
+
+        <details class="more topics-more" id="topics">
+          <summary><span class="when-closed">대상별 특강 주제와 진행 형태 보기</span><span class="when-open">대상별 특강 주제 접기</span></summary>
+          <dl class="formats">
           <div>
             <dt>시간</dt>
             <dd><ul class="dur"><li><b class="num">60</b>분</li><li><b class="num">120</b>분</li><li><b class="num">180</b>분</li></ul></dd>
@@ -1144,18 +1385,19 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           주제 골라 문의하기</a>
           <span>주제·대상·시간·형태를 적는 메일이 열립니다.</span></p>
+        </details>
       </div>
     </div>
   </section>
 
-  <section id="lessons" class="band" aria-labelledby="lessons-h">
+  <section id="lessons" aria-labelledby="lessons-h">
     <div class="wrap sec">
       <div class="sec-head">
-        <h2 id="lessons-h">수업 방식과 교안</h2>
-        <p>QR을 찍으면 그 교시의 실습 페이지가 휴대폰에서 열립니다. 교안 예시와 교육 사례 1건을 미리 확인하실 수 있습니다.</p>
+        <h2 id="lessons-h">수업 방식과 자료실</h2>
+        <p>QR로 함께 보는 수업 방식과 교안 7개, 교육 사례 1건을 모았습니다.</p>
       </div>
       <div>
-        <h3 class="sub-h2" id="method">QR로 함께 보는 수업</h3>
+        <h3 class="sub-h2" id="method">수업은 이렇게 진행됩니다</h3>
         <p class="sub-lead">슬라이드는 PC로 띄우고, 실습 자료는 휴대폰으로 봅니다. 프롬프트와 참고 사이트를 받아 적을 필요가 없습니다.</p>
         <ol class="method">
           <li class="m-slide">
@@ -1184,119 +1426,179 @@
           <li><strong>수업이 끝나도 다시 봄</strong>같은 주소로 들어와 업무에 그대로 다시 씁니다.</li>
         </ul>
         <p class="method-note">위 화면은 <a class="inline-link" href="/lessons/ai-automation/#refs">생성형 AI 업무자동화 교안</a>의 실제 페이지입니다. 다른 교안도 같은 방식으로 운영합니다.</p>
-        <h3 class="sub-h2">교안 예시와 교육 사례</h3>
-        <p class="sub-lead">과정마다 한 교시를 골라 분 단위 진행, 실습 예제, 확인 방법까지 교안으로 구성했습니다.</p>
-        <ul class="lesson-list">
-        <li>
+        <h3 class="sub-h2" id="library">자료실</h3>
+        <p class="sub-lead">전체 교안과 교육 사례를 한곳에서 보실 수 있습니다. 과정마다 한 교시를 골라 분 단위 진행, 실습 예제, 확인 방법까지 교안으로 구성했습니다.</p>
+        <div class="filters" role="group" aria-label="자료실 기관 필터" data-filter="library">
+          <button type="button" class="chip" data-org="all" aria-pressed="true"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>전체 <span class="n">8</span></button>
+          <button type="button" class="chip" data-org="company" aria-pressed="false"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>기업 <span class="n">6</span></button>
+          <button type="button" class="chip" data-org="public" aria-pressed="false"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>공공기관 <span class="n">3</span></button>
+          <button type="button" class="chip" data-org="school" aria-pressed="false"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>학교·청소년 <span class="n">2</span></button>
+        </div>
+        <ul class="lesson-list" id="library-list">
+        <li data-orgs="company public">
           <a class="lesson-card" href="/lessons/ai-automation/">
             <span class="lc-meta">직장인·공공기관 실무자 · 3시간 특강 · 혼합형</span>
             <span class="lc-title">생성형 AI 업무자동화</span>
             <span class="lc-desc">2교시 「회의록을 보고서로」 50분 교안. 프롬프트 5요소로 회의록을 1장 보고서로 바꾸고, 숫자·이름·개인정보를 검증한 뒤 재사용 템플릿으로 만듭니다.</span>
-            <span class="lc-go">교안 보기</span>
+            <span class="tags"><span class="tag tag-org">기업</span><span class="tag tag-org">공공기관</span><span class="tag">업무자동화</span></span>
+            <span class="lc-go">교안 바로보기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         </li>
-        <li>
+        <li data-orgs="company">
           <a class="lesson-card" href="/lessons/vibe-coding/">
             <span class="lc-meta">비개발자 대상 · 3시간 과정 · 실습형</span>
             <span class="lc-title">바이브코딩 활용</span>
             <span class="lc-desc">2교시 「따라 만들기」 50분 교안. 요청 → 확인 → 고치기를 반복해 실험 측정값 정리 도구를 완성합니다.</span>
-            <span class="lc-go">교안 보기</span>
+            <span class="tags"><span class="tag tag-org">기업</span><span class="tag">바이브코딩</span></span>
+            <span class="lc-go">교안 바로보기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         </li>
-        <li>
+        <li data-orgs="company public school">
+          <a class="lesson-card" href="/lessons/ai-startup/">
+            <span class="lc-meta">예비창업자·창업 동아리 · 3시간 특강 · 워크숍</span>
+            <span class="lc-title">AI 창업 아이템 검증하기</span>
+            <span class="lc-desc">2교시 「가설을 세우고 MVP로 검증 계획 짜기」 60분 교안. 동네 슈퍼 AI 발주 도우미 사례로 가설 카드와 2주 검증 계획을 만듭니다.</span>
+            <span class="tags"><span class="tag tag-org">기업</span><span class="tag tag-org">공공기관</span><span class="tag tag-org">학교·청소년</span><span class="tag">AI 창업</span></span>
+            <span class="lc-go">교안 바로보기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li data-orgs="school">
           <a class="lesson-card" href="/lessons/youth-ai-video/">
             <span class="lc-meta">중·고등학생 · 120분 특강 · 활동형</span>
             <span class="lc-title">우리 학교 문제를 AI 영상으로</span>
             <span class="lc-desc">120분 전체 교안. 디자인씽킹으로 학교 문제를 정의하고, 4컷 스토리보드와 AI 장면으로 30초 캠페인 영상을 기획합니다. 안전 수칙 포함.</span>
-            <span class="lc-go">교안 보기</span>
+            <span class="tags"><span class="tag tag-org">학교·청소년</span><span class="tag">청소년 AI</span></span>
+            <span class="lc-go">교안 바로보기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         </li>
-        <li id="cases">
+        <li data-orgs="company">
+          <a class="lesson-card" href="/lessons/pm-prd/">
+            <span class="lc-meta">PM·기획 취업준비생 · 부트캠프 4시간 모듈 · 실습형</span>
+            <span class="lc-title">데이터로 근거를 대는 PRD 쓰기</span>
+            <span class="lc-desc">3교시 「SQL로 근거 찾고 PRD 완성」 60분 교안. 반찬 배달 앱 사례 데이터를 SQL로 조회해 근거를 찾고 PRD 한 장을 완성합니다.</span>
+            <span class="tags"><span class="tag tag-org">기업</span><span class="tag">PM·기획</span></span>
+            <span class="lc-go">교안 바로보기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li data-orgs="company">
+          <a class="lesson-card" href="/lessons/rag-chatbot/">
+            <span class="lc-meta">개발 입문자·AI 서비스 기획자 · 4회 스터디 · 실습형</span>
+            <span class="lc-title">사내 문서로 답하는 RAG 챗봇</span>
+            <span class="lc-desc">2회차 「문서를 넣고 검색되게 만들기」 60분 교안. 규정 문서를 조각내 벡터DB에 넣고, 출처를 밝히며 답하는 챗봇을 만듭니다.</span>
+            <span class="tags"><span class="tag tag-org">기업</span><span class="tag">챗봇·RAG</span></span>
+            <span class="lc-go">교안 바로보기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li data-orgs="company">
+          <a class="lesson-card" href="/lessons/multi-agent/">
+            <span class="lc-meta">개발자·엔지니어 대상 · 120분 · 강사 시연형</span>
+            <span class="lc-title">Claude Code로 만드는 LangGraph 멀티 에이전트</span>
+            <span class="lc-desc">사내 문의 챗봇(도구 호출 슈퍼바이저)과 자동 조사 보고서 파이프라인(플래닝 슈퍼바이저)을 시연합니다.</span>
+            <span class="tags"><span class="tag tag-org">기업</span><span class="tag">챗봇·RAG</span></span>
+            <span class="lc-go">교안 바로보기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li id="cases" data-orgs="public">
           <div class="lesson-card lesson-card--multi">
             <span class="lc-meta">교육 사례 · 공공 AI 공모전 출품 프로토타입</span>
             <span class="lc-title">동네 슈퍼 AI 발주 도우미</span>
             <span class="lc-desc">Muse와 Claude Code로 기획부터 웹 프로토타입·샘플 데이터·시연 영상까지 완성한 과정을 4회 실습 과정으로 풀어냅니다. 제출 후 차트를 더한 개선판 대시보드도 직접 써 볼 수 있어요.</span>
+            <span class="tags"><span class="tag tag-org">공공기관</span><span class="tag">바이브코딩</span><span class="tag">AI 창업</span></span>
             <span class="lc-links">
-              <a class="lc-go" href="/cases/supermarket-ai-helper/">사례 보기</a>
+              <a class="lc-go" href="/cases/supermarket-ai-helper/">사례 바로보기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               <a class="lc-go" href="/cases/supermarket-ai-helper/demo/">개선판 대시보드 써 보기</a>
             </span>
           </div>
         </li>
         </ul>
-        <details class="more">
-          <summary><span class="when-closed">교안 예시 4개 더 보기</span><span class="when-open">접기</span></summary>
-          <ul class="lesson-list">
-        <li>
-          <a class="lesson-card" href="/lessons/pm-prd/">
-            <span class="lc-meta">PM·기획 취업준비생 · 부트캠프 4시간 모듈 · 실습형</span>
-            <span class="lc-title">데이터로 근거를 대는 PRD 쓰기</span>
-            <span class="lc-desc">3교시 「SQL로 근거 찾고 PRD 완성」 60분 교안. 반찬 배달 앱 사례 데이터를 SQL로 조회해 근거를 찾고 PRD 한 장을 완성합니다.</span>
-            <span class="lc-go">교안 보기</span>
-          </a>
-        </li>
-        <li>
-          <a class="lesson-card" href="/lessons/rag-chatbot/">
-            <span class="lc-meta">개발 입문자·AI 서비스 기획자 · 4회 스터디 · 실습형</span>
-            <span class="lc-title">사내 문서로 답하는 RAG 챗봇</span>
-            <span class="lc-desc">2회차 「문서를 넣고 검색되게 만들기」 60분 교안. 규정 문서를 조각내 벡터DB에 넣고, 출처를 밝히며 답하는 챗봇을 만듭니다.</span>
-            <span class="lc-go">교안 보기</span>
-          </a>
-        </li>
-        <li>
-          <a class="lesson-card" href="/lessons/multi-agent/">
-            <span class="lc-meta">개발자·엔지니어 대상 · 120분 · 강사 시연형</span>
-            <span class="lc-title">Claude Code로 만드는 LangGraph 멀티 에이전트</span>
-            <span class="lc-desc">사내 문의 챗봇(도구 호출 슈퍼바이저)과 자동 조사 보고서 파이프라인(플래닝 슈퍼바이저)을 시연합니다.</span>
-            <span class="lc-go">교안 보기</span>
-          </a>
-        </li>
-        <li>
-          <a class="lesson-card" href="/lessons/ai-startup/">
-            <span class="lc-meta">예비창업자·창업 동아리 · 3시간 특강 · 워크숍</span>
-            <span class="lc-title">AI 창업 아이템 검증하기</span>
-            <span class="lc-desc">2교시 「가설을 세우고 MVP로 검증 계획 짜기」 60분 교안. 동네 슈퍼 AI 발주 도우미 사례로 가설 카드와 2주 검증 계획을 만듭니다.</span>
-            <span class="lc-go">교안 보기</span>
-          </a>
-        </li>
-          </ul>
-        </details>
+        <p class="sr-only" id="library-status" role="status" aria-live="polite"></p>
       </div>
     </div>
   </section>
 
-  <section id="teaching" aria-labelledby="teaching-h">
+  <section id="teaching" class="band" aria-labelledby="teaching-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="teaching-h">운영 이력</h2>
-        <p>어떤 기관에서 어떤 주제로 강의와 스터디를 운영했는지 최근 순으로 정리했습니다. 과정 형태와 학습자를 함께 표시했습니다.</p>
+        <p>비슷한 기관의 운영 이력을 확인해 보세요. 기관 유형을 고르시면 해당 이력만 보입니다.</p>
       </div>
       <div>
-        <ol class="timeline">
-          <li><p class="when num">2025.10</p><div><h3>AI 활용 영상제작 및 디자인씽킹 특강</h3><p class="who">수원 삼일고등학교 <span class="fmt">특강</span><span class="aud">고등학생</span></p></div></li>
-          <li><p class="when num">2025.06 – 2025.10</p><div><h3>생성형 AI 활용 프로덕트 디자인 및 FE개발 실무</h3><p class="who">구름 <span class="fmt">장기 과정</span><span class="aud">취업준비생</span></p></div></li>
-          <li><p class="when num">2025.04 – 2025.06</p><div><h3>ChatGPT 활용 업무자동화 실무</h3><p class="who">하남시 마을공동체 <span class="fmt">단기 과정</span><span class="aud">예비창업자</span></p></div></li>
-          <li><p class="when num">2024.10 – 2025.04</p><div><h3>테크니컬 프로덕트 매니지먼트 실무: TPM 부트캠프 주강사</h3><p class="who">엘리스그룹 <span class="fmt">장기 부트캠프</span><span class="aud">취업준비생</span></p></div></li>
-          <li><p class="when num">2024.02 – 2024.04</p><div><h3>콜드체인 기반 물류시스템 설계 실무 스터디</h3><p class="who">주식회사 아이오 <span class="fmt">스터디</span><span class="aud">직장인</span></p></div></li>
-          <li><p class="when num">2023.03 – 2023.04</p><div><h3>생성형 AI 기반 타로챗봇 개발 스터디</h3><p class="who">프롬프트길드 <span class="fmt">스터디</span><span class="aud">직장인</span></p></div></li>
-          <li><p class="when num">2023.03 – 2023.04</p><div><h3>LangChain 기반 챗봇 개발 스터디</h3><p class="who">프롬프트길드 <span class="fmt">스터디</span><span class="aud">직장인</span></p></div></li>
-          <li><p class="when num">2022.06 – 2022.12</p><div><h3>시니어들을 위한 키오스크 사용법 교육</h3><p class="who">하남시 노인복지관 <span class="fmt">디지털 교육</span><span class="aud">시니어</span></p></div></li>
-          <li><p class="when num">2022.05</p><div><h3>UI/UX 기획자들을 위한 openAPI 활용 기초</h3><p class="who">빗썸 <span class="fmt">사내 교육</span><span class="aud">사내 기획자</span></p></div></li>
-          <li><p class="when num">2019.11</p><div><h3>UI/UX 기획자들을 위한 openAPI 활용 기초</h3><p class="who">카페24 <span class="fmt">사내 교육</span><span class="aud">사내 기획자</span></p></div></li>
-          <li><p class="when num">2016.08</p><div><h3>신규입사자를 위한 사내 시스템 자동화</h3><p class="who">알서포트 <span class="fmt">사내 교육</span><span class="aud">신규입사자</span></p></div></li>
+        <div class="filters" role="group" aria-label="운영 이력 기관 유형 필터" data-filter="history">
+          <button type="button" class="chip" data-org="all" aria-pressed="true"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>전체 <span class="n">11</span></button>
+          <button type="button" class="chip" data-org="company" aria-pressed="false"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>기업 <span class="n">8</span></button>
+          <button type="button" class="chip" data-org="public" aria-pressed="false"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>공공기관 <span class="n">2</span></button>
+          <button type="button" class="chip" data-org="school" aria-pressed="false"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>학교·청소년 <span class="n">1</span></button>
+        </div>
+        <ol class="timeline" id="history-list">
+          <li data-orgs="school"><p class="when num">2025.10</p><div><h3>AI 활용 영상제작 및 디자인씽킹 특강</h3><p class="who">수원 삼일고등학교 <span class="fmt">특강</span><span class="aud">고등학생</span></p></div></li>
+          <li data-orgs="company"><p class="when num">2025.06 – 2025.10</p><div><h3>생성형 AI 활용 프로덕트 디자인 및 FE개발 실무</h3><p class="who">구름 <span class="fmt">장기 과정</span><span class="aud">취업준비생</span></p></div></li>
+          <li data-orgs="public"><p class="when num">2025.04 – 2025.06</p><div><h3>ChatGPT 활용 업무자동화 실무</h3><p class="who">하남시 마을공동체 <span class="fmt">단기 과정</span><span class="aud">예비창업자</span></p></div></li>
+          <li data-orgs="company"><p class="when num">2024.10 – 2025.04</p><div><h3>테크니컬 프로덕트 매니지먼트 실무: TPM 부트캠프 주강사</h3><p class="who">엘리스그룹 <span class="fmt">장기 부트캠프</span><span class="aud">취업준비생</span></p></div></li>
+          <li data-orgs="company"><p class="when num">2024.02 – 2024.04</p><div><h3>콜드체인 기반 물류시스템 설계 실무 스터디</h3><p class="who">주식회사 아이오 <span class="fmt">스터디</span><span class="aud">직장인</span></p></div></li>
+          <li data-orgs="company"><p class="when num">2023.03 – 2023.04</p><div><h3>생성형 AI 기반 타로챗봇 개발 스터디</h3><p class="who">프롬프트길드 <span class="fmt">스터디</span><span class="aud">직장인</span></p></div></li>
+          <li data-orgs="company"><p class="when num">2023.03 – 2023.04</p><div><h3>LangChain 기반 챗봇 개발 스터디</h3><p class="who">프롬프트길드 <span class="fmt">스터디</span><span class="aud">직장인</span></p></div></li>
+          <li data-orgs="public"><p class="when num">2022.06 – 2022.12</p><div><h3>시니어들을 위한 키오스크 사용법 교육</h3><p class="who">하남시 노인복지관 <span class="fmt">디지털 교육</span><span class="aud">시니어</span></p></div></li>
+          <li data-orgs="company"><p class="when num">2022.05</p><div><h3>UI/UX 기획자들을 위한 openAPI 활용 기초</h3><p class="who">빗썸 <span class="fmt">사내 교육</span><span class="aud">사내 기획자</span></p></div></li>
+          <li data-orgs="company"><p class="when num">2019.11</p><div><h3>UI/UX 기획자들을 위한 openAPI 활용 기초</h3><p class="who">카페24 <span class="fmt">사내 교육</span><span class="aud">사내 기획자</span></p></div></li>
+          <li data-orgs="company"><p class="when num">2016.08</p><div><h3>신규입사자를 위한 사내 시스템 자동화</h3><p class="who">알서포트 <span class="fmt">사내 교육</span><span class="aud">신규입사자</span></p></div></li>
         </ol>
+        <p class="sr-only" id="history-status" role="status" aria-live="polite"></p>
       </div>
     </div>
   </section>
 
-  <section id="about" class="band" aria-labelledby="about-h">
+  <section id="about" aria-labelledby="about-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="about-h">강사 소개</h2>
-        <p>서승연 강사는 기획 실무 10년의 경험을 바탕으로 강의합니다. 최근 프로젝트와 경력을 먼저 보여 드리고, 전체 이력은 펼쳐 보실 수 있습니다.</p>
+        <p>세 줄로 먼저 소개합니다. 실무 프로젝트와 경력, 학력·자격은 펼쳐 보실 수 있습니다.</p>
       </div>
       <div>
         <p class="hero-name about-name"><strong>서승연</strong><span lang="zh-Hant">徐昇延</span><span lang="en">Seo Seung Yeon</span></p>
-        <div class="creds" id="credentials">
+        <ul class="about-sum">
+          <li>기획 실무 10년, PM</li>
+          <li>강의·스터디 11건 · 함께한 기관 10곳</li>
+          <li>고용노동부 NCS 확인강사 · 인공지능, 정보기술개발, 정보기술전략·계획</li>
+        </ul>
+        <div class="about-more">
+          <details class="more">
+            <summary><span class="when-closed">실무 프로젝트 12건 펼치기</span><span class="when-open">실무 프로젝트 접기</span></summary>
+            <p class="sub-lead" id="projects">강의 사례로 쓰는 실제 기획 경험입니다. 금융, 이커머스, 모빌리티, 물류 도메인을 다뤘습니다.</p>
+            <ol class="rows">
+            <li><p class="when num">2024.02 – 2024.06</p><h3>차세대 채권중개시스템 구축</h3><p class="org">KIDB</p></li>
+            <li><p class="when num">2023.11 – 2024.01</p><h3>삼성전자 한국 총괄 판매 이커머스 프로젝트</h3><p class="org">삼성전자</p></li>
+            <li><p class="when num">2023.09 – 2023.10</p><h3>품질관리 시스템 디지털화 및 업무 자동화</h3><p class="org">아워홈</p></li>
+            <li><p class="when num">2023.01 – 2023.03</p><h3>SK렌터카 빌링 시스템 리뉴얼</h3><p class="org">SK렌터카</p></li>
+            <li><p class="when num">2023.01 – 2023.03</p><h3>옵션관리 시각화 개선 프로젝트 운영 (무인양품 이커머스)</h3><p class="org">롯데쇼핑</p></li>
+            <li><p class="when num">2022.10 – 2022.12</p><h3>롯데렌터카 중고차 거래 플랫폼 구축</h3><p class="org">롯데렌터카</p></li>
+            <li><p class="when num">2022.07 – 2022.09</p><h3>마이데이터 활용 이커머스 플랫폼 구축</h3><p class="org">코나아이</p></li>
+            <li><p class="when num">2022.04 – 2022.06</p><h3>빗썸 고객지원 센터 시스템 구축</h3><p class="org">빗썸</p></li>
+            <li><p class="when num">2021.08 – 2021.12</p><h3>마이데이터 기반 KB 리브메이트 앱 재구축</h3><p class="org">KB카드</p></li>
+            <li><p class="when num">2021.03 – 2021.04</p><h3>글로벌 번역 플랫폼 재구축</h3><p class="org">글로컬라이즈</p></li>
+            <li><p class="when num">2020.06 – 2020.08</p><h3>AEM 기반 제네시스 글로벌 사이트 구축</h3><p class="org">현대오토에버</p></li>
+            <li><p class="when num">2018.07 – 2019.11</p><h3>RESTful API 기반 이커머스 생태계 설계 및 운영</h3><p class="org">카페24</p></li>
+            </ol>
+          </details>
+          <details class="more">
+            <summary><span class="when-closed">경력 11건 펼치기</span><span class="when-open">경력 접기</span></summary>
+            <p class="sub-lead" id="career">UI/UX·API 기획을 중심으로 AI 서비스 기획까지 다뤘습니다.</p>
+            <ol class="career">
+            <li><div class="top"><h3>빗썸시스템즈</h3><p class="when num">2022.05 – 2022.06</p></div><p>서비스기획팀 매니저, UI/UX·API 기획</p></li>
+            <li><div class="top"><h3>빗썸</h3><p class="when num">2022.03 – 2022.05</p></div><p>빗썸시스템즈TF 매니저, UI/UX·API 기획</p></li>
+            <li><div class="top"><h3>KB국민카드</h3><p class="when num">2021.08 – 2021.12</p></div><p>마이데이터사업부 프리랜서, 외부 API 상품기획</p></li>
+            <li><div class="top"><h3>포스코ICT</h3><p class="when num">2020.08 – 2020.11</p></div><p>IXOTIVE TF 프리랜서, AI 서비스 기획</p></li>
+            <li><div class="top"><h3>현대오토에버</h3><p class="when num">2020.06 – 2020.08</p></div><p>제네시스TF 프리랜서, UI/UX 기획</p></li>
+            <li><div class="top"><h3>카페24</h3><p class="when num">2018.07 – 2019.11</p></div><p>전략기획팀 팀원, UI/UX·API 기획</p></li>
+            <li><div class="top"><h3>미디어포스얼라이언스</h3><p class="when num">2017.09 – 2018.07</p></div><p>기획팀 선임, 웹 기획</p></li>
+            <li><div class="top"><h3>기원테크</h3><p class="when num">2017.08</p></div><p>서비스기획팀 대리, UI/UX 기획</p></li>
+            <li><div class="top"><h3>세일창조</h3><p class="when num">2017.06 – 2017.07</p></div><p>서비스기획팀 주임, UI/UX 기획</p></li>
+            <li><div class="top"><h3>제노이드</h3><p class="when num">2016.10 – 2017.05</p></div><p>기획팀 사원, 웹 기획</p></li>
+            <li><div class="top"><h3>알서포트</h3><p class="when num">2014.01 – 2016.08</p></div><p>연구기획팀 연구원, 워크플로우 자동화</p></li>
+            </ol>
+          </details>
+          <details class="more">
+            <summary><span class="when-closed">학력·자격 펼치기</span><span class="when-open">학력·자격 접기</span></summary>
+            <div class="creds" id="credentials">
         <div>
           <h3>학력</h3>
           <div class="item"><strong>서울여자상업고등학교</strong><span>인터넷비즈니스학과 졸업 · <span class="num">2011.03 – 2014.02</span></span></div>
@@ -1310,52 +1612,13 @@
           </ul>
         </div>
         </div>
-        <h3 class="sub-h2" id="projects">실무 프로젝트</h3>
-        <p class="sub-lead">강의 사례로 쓰는 실제 기획 경험입니다. 금융, 이커머스, 모빌리티, 물류 도메인을 다뤘습니다.</p>
-        <ol class="rows">
-        <li><p class="when num">2024.02 – 2024.06</p><h4>차세대 채권중개시스템 구축</h4><p class="org">KIDB</p></li>
-        <li><p class="when num">2023.11 – 2024.01</p><h4>삼성전자 한국 총괄 판매 이커머스 프로젝트</h4><p class="org">삼성전자</p></li>
-        <li><p class="when num">2023.09 – 2023.10</p><h4>품질관리 시스템 디지털화 및 업무 자동화</h4><p class="org">아워홈</p></li>
-        </ol>
-        <details class="more">
-          <summary><span class="when-closed">이전 프로젝트 9건 더 보기</span><span class="when-open">접기</span></summary>
-          <ol class="rows">
-        <li><p class="when num">2023.01 – 2023.03</p><h4>SK렌터카 빌링 시스템 리뉴얼</h4><p class="org">SK렌터카</p></li>
-        <li><p class="when num">2023.01 – 2023.03</p><h4>옵션관리 시각화 개선 프로젝트 운영 (무인양품 이커머스)</h4><p class="org">롯데쇼핑</p></li>
-        <li><p class="when num">2022.10 – 2022.12</p><h4>롯데렌터카 중고차 거래 플랫폼 구축</h4><p class="org">롯데렌터카</p></li>
-        <li><p class="when num">2022.07 – 2022.09</p><h4>마이데이터 활용 이커머스 플랫폼 구축</h4><p class="org">코나아이</p></li>
-        <li><p class="when num">2022.04 – 2022.06</p><h4>빗썸 고객지원 센터 시스템 구축</h4><p class="org">빗썸</p></li>
-        <li><p class="when num">2021.08 – 2021.12</p><h4>마이데이터 기반 KB 리브메이트 앱 재구축</h4><p class="org">KB카드</p></li>
-        <li><p class="when num">2021.03 – 2021.04</p><h4>글로벌 번역 플랫폼 재구축</h4><p class="org">글로컬라이즈</p></li>
-        <li><p class="when num">2020.06 – 2020.08</p><h4>AEM 기반 제네시스 글로벌 사이트 구축</h4><p class="org">현대오토에버</p></li>
-        <li><p class="when num">2018.07 – 2019.11</p><h4>RESTful API 기반 이커머스 생태계 설계 및 운영</h4><p class="org">카페24</p></li>
-          </ol>
-        </details>
-        <h3 class="sub-h2" id="career">경력</h3>
-        <p class="sub-lead">UI/UX·API 기획을 중심으로 AI 서비스 기획까지 다뤘습니다.</p>
-        <ol class="career">
-        <li><div class="top"><h4>빗썸시스템즈</h4><p class="when num">2022.05 – 2022.06</p></div><p>서비스기획팀 매니저, UI/UX·API 기획</p></li>
-        <li><div class="top"><h4>빗썸</h4><p class="when num">2022.03 – 2022.05</p></div><p>빗썸시스템즈TF 매니저, UI/UX·API 기획</p></li>
-        <li><div class="top"><h4>KB국민카드</h4><p class="when num">2021.08 – 2021.12</p></div><p>마이데이터사업부 프리랜서, 외부 API 상품기획</p></li>
-        <li><div class="top"><h4>포스코ICT</h4><p class="when num">2020.08 – 2020.11</p></div><p>IXOTIVE TF 프리랜서, AI 서비스 기획</p></li>
-        </ol>
-        <details class="more">
-          <summary><span class="when-closed">이전 경력 7건 더 보기</span><span class="when-open">접기</span></summary>
-          <ol class="career">
-        <li><div class="top"><h4>현대오토에버</h4><p class="when num">2020.06 – 2020.08</p></div><p>제네시스TF 프리랜서, UI/UX 기획</p></li>
-        <li><div class="top"><h4>카페24</h4><p class="when num">2018.07 – 2019.11</p></div><p>전략기획팀 팀원, UI/UX·API 기획</p></li>
-        <li><div class="top"><h4>미디어포스얼라이언스</h4><p class="when num">2017.09 – 2018.07</p></div><p>기획팀 선임, 웹 기획</p></li>
-        <li><div class="top"><h4>기원테크</h4><p class="when num">2017.08</p></div><p>서비스기획팀 대리, UI/UX 기획</p></li>
-        <li><div class="top"><h4>세일창조</h4><p class="when num">2017.06 – 2017.07</p></div><p>서비스기획팀 주임, UI/UX 기획</p></li>
-        <li><div class="top"><h4>제노이드</h4><p class="when num">2016.10 – 2017.05</p></div><p>기획팀 사원, 웹 기획</p></li>
-        <li><div class="top"><h4>알서포트</h4><p class="when num">2014.01 – 2016.08</p></div><p>연구기획팀 연구원, 워크플로우 자동화</p></li>
-          </ol>
-        </details>
+          </details>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="faq" class="faq-sec" aria-labelledby="faq-h">
+  <section id="faq" class="faq-sec band" aria-labelledby="faq-h">
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="faq-h">섭외 전 확인 사항</h2>
@@ -1413,7 +1676,7 @@
         </details>
         <details>
           <summary><h3>강의 문의는 어떻게 하나요?</h3></summary>
-          <p>syseo0107@gmail.com으로 교육 대상과 인원, 기간·총 시수와 요일, 장소(온라인/오프라인), 교육 목표와 기대 결과물을 보내 주시면 커리큘럼 초안과 진행 방식을 회신드립니다.</p>
+          <p>syseo0107@<wbr>gmail.com으로 교육 대상과 인원, 기간·총 시수와 요일, 장소(온라인/오프라인), 교육 목표와 기대 결과물을 보내 주시면 커리큘럼 초안과 진행 방식을 회신드립니다.</p>
         </details>
       </div>
         </details>
@@ -1424,19 +1687,20 @@
   <section id="contact" class="contact" aria-labelledby="contact-h">
     <div class="wrap inner">
       <div>
-        <h2 id="contact-h">강의 문의</h2>
+        <h2 id="contact-h">교안을 보셨다면, 일정을 알려 주세요</h2>
         <p>첫 문의 메일에 아래 항목을 적어 주시면 일정과 주제를 검토하는 데 필요한 정보가 한 번에 전달됩니다.</p>
         <ul class="ask" id="ask-list">
           <li>기관명 / 담당자 연락처</li>
+          <li data-ask="org">기관 유형 (기업 / 공공기관 / 학교·청소년)</li>
           <li>희망 일시 (복수 후보 가능)</li>
           <li>교육 대상과 예상 인원</li>
           <li>교육 시간 (60분 / 120분 / 180분 / 기타)</li>
-          <li>희망 주제 (과정명 또는 자유 기재)</li>
+          <li>희망 주제 또는 보신 교안명</li>
           <li>실습 환경 (수강생 노트북 지참 여부, 인터넷 사용 가능 여부)</li>
         </ul>
       </div>
       <div class="contact-actions">
-        <a class="btn mail" href="mailto:syseo0107@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D&amp;body=%EA%B8%B0%EA%B4%80%EB%AA%85%20/%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%8B%9C%20%28%EB%B3%B5%EC%88%98%20%ED%9B%84%EB%B3%B4%20%EA%B0%80%EB%8A%A5%29%3A%20%0A%EA%B5%90%EC%9C%A1%20%EB%8C%80%EC%83%81%EA%B3%BC%20%EC%98%88%EC%83%81%20%EC%9D%B8%EC%9B%90%3A%20%0A%EA%B5%90%EC%9C%A1%20%EC%8B%9C%EA%B0%84%20%2860%EB%B6%84%20/%20120%EB%B6%84%20/%20180%EB%B6%84%20/%20%EA%B8%B0%ED%83%80%29%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%A3%BC%EC%A0%9C%20%28%EA%B3%BC%EC%A0%95%EB%AA%85%20%EB%98%90%EB%8A%94%20%EC%9E%90%EC%9C%A0%20%EA%B8%B0%EC%9E%AC%29%3A%20%0A%EC%8B%A4%EC%8A%B5%20%ED%99%98%EA%B2%BD%20%28%EC%88%98%EA%B0%95%EC%83%9D%20%EB%85%B8%ED%8A%B8%EB%B6%81%20%EC%A7%80%EC%B0%B8%20%EC%97%AC%EB%B6%80%2C%20%EC%9D%B8%ED%84%B0%EB%84%B7%20%EC%82%AC%EC%9A%A9%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%29%3A%20%0A">
+        <a class="btn mail" id="mail-ask" href="mailto:syseo0107@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D&amp;body=%EA%B8%B0%EA%B4%80%EB%AA%85%20/%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%EA%B8%B0%EA%B4%80%20%EC%9C%A0%ED%98%95%20%28%EA%B8%B0%EC%97%85%20/%20%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%20/%20%ED%95%99%EA%B5%90%C2%B7%EC%B2%AD%EC%86%8C%EB%85%84%29%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%8B%9C%20%28%EB%B3%B5%EC%88%98%20%ED%9B%84%EB%B3%B4%20%EA%B0%80%EB%8A%A5%29%3A%20%0A%EA%B5%90%EC%9C%A1%20%EB%8C%80%EC%83%81%EA%B3%BC%20%EC%98%88%EC%83%81%20%EC%9D%B8%EC%9B%90%3A%20%0A%EA%B5%90%EC%9C%A1%20%EC%8B%9C%EA%B0%84%20%2860%EB%B6%84%20/%20120%EB%B6%84%20/%20180%EB%B6%84%20/%20%EA%B8%B0%ED%83%80%29%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%A3%BC%EC%A0%9C%20%EB%98%90%EB%8A%94%20%EB%B3%B4%EC%8B%A0%20%EA%B5%90%EC%95%88%EB%AA%85%3A%20%0A%EC%8B%A4%EC%8A%B5%20%ED%99%98%EA%B2%BD%20%28%EC%88%98%EA%B0%95%EC%83%9D%20%EB%85%B8%ED%8A%B8%EB%B6%81%20%EC%A7%80%EC%B0%B8%20%EC%97%AC%EB%B6%80%2C%20%EC%9D%B8%ED%84%B0%EB%84%B7%20%EC%82%AC%EC%9A%A9%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%29%3A%20%0A">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           문의 메일 보내기
         </a>
@@ -1452,45 +1716,245 @@
   <div class="wrap"><span>© <span class="num">2026</span> 서승연 Seo Seung Yeon</span><span>uxdbea.com</span></div>
 </footer>
 
+<div class="quickbar" id="quickbar" role="region" aria-label="빠른 메뉴">
+  <div class="qb-inner">
+    <button type="button" class="btn btn-ghost qb-pick" data-act="pick">기관 고르기<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    <label class="qb-select" hidden><span class="sr-only">기관 바꾸기</span>
+      <select id="qb-org">
+        <option value="company">기업</option>
+        <option value="public">공공기관</option>
+        <option value="school">학교·청소년</option>
+      </select>
+    </label>
+    <a class="btn btn-primary qb-rep" id="qb-rep" href="#courses" hidden>대표 교안 <span class="qb-long">바로보기</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-ghost qb-ask" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="qb-ask-t">강의 문의하기</span></a>
+  </div>
+</div>
+
 <script>
-  // Mark the nav link for the section currently in view.
+  // Mark the nav link for the section in view. On a phone the links scroll sideways,
+  // so fade the side that has more and keep the current link in sight.
   (function () {
+    var nav = document.querySelector('.nav');
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function edges() {
+      nav.classList.toggle('at-start', nav.scrollLeft <= 1);
+      nav.classList.toggle('at-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 1);
+    }
+    function keepInView(a) {
+      if (nav.scrollWidth <= nav.clientWidth + 1) return;
+      var nr = nav.getBoundingClientRect(), ar = a.getBoundingClientRect(), pad = 32, d = 0;
+      if (ar.left < nr.left + pad) d = ar.left - nr.left - pad;
+      else if (ar.right > nr.right - pad) d = ar.right - nr.right + pad;
+      if (!d) return;
+      try { nav.scrollBy({ left: d, behavior: reduce.matches ? 'auto' : 'smooth' }); } catch (e) { nav.scrollLeft += d; }
+    }
+    nav.addEventListener('scroll', edges, { passive: true });
+    window.addEventListener('resize', edges);
+    edges();
     if (!('IntersectionObserver' in window)) return;
-    var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
     var map = {};
     links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
+        if (!en.isIntersecting || !map[en.target.id]) return;
         links.forEach(function (a) { a.removeAttribute('aria-current'); });
-        if (map[en.target.id]) map[en.target.id].setAttribute('aria-current', 'true');
+        map[en.target.id].setAttribute('aria-current', 'true');
+        keepInView(map[en.target.id]);
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['courses', 'topics', 'lessons', 'teaching', 'about', 'faq', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    ['courses', 'lessons', 'teaching', 'about', 'faq', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   })();
-  // Open a collapsed block when a link targets something inside it.
+
+  // Org-first explore: one choice updates the panel, the time plan, the filters, the quick bar and the inquiry.
   (function () {
-    function reveal() {
-      var el = location.hash && document.getElementById(location.hash.slice(1));
-      var d = el && el.closest('details');
-      if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    var ORGS = ['company', 'public', 'school'];
+    var LABEL = { company: '기업', public: '공공기관', school: '학교·청소년' };
+    // Every lesson link the script draws comes from this one table.
+    var L = {
+      automation: { url: '/lessons/ai-automation/', title: '생성형 AI 업무자동화', unit: '2교시 「회의록을 보고서로」 교안', fmt: '3시간 특강', min: 180, course: '업무자동화', orgs: ['company', 'public'] },
+      vibe: { url: '/lessons/vibe-coding/', title: '바이브코딩 활용', unit: '2교시 「따라 만들기」 교안', fmt: '3시간 과정', min: 180, course: '바이브코딩', orgs: ['company'] },
+      startup: { url: '/lessons/ai-startup/', title: 'AI 창업 아이템 검증하기', unit: '2교시 「가설을 세우고 MVP로 검증 계획 짜기」 교안', fmt: '3시간 특강', min: 180, course: 'AI 창업', orgs: ['company', 'public', 'school'] },
+      youth: { url: '/lessons/youth-ai-video/', title: '우리 학교 문제를 AI 영상으로', unit: '120분 특강 전체 교안', fmt: '120분 특강', min: 120, course: '청소년 AI', orgs: ['school'] },
+      agent: { url: '/lessons/multi-agent/', title: 'Claude Code로 만드는 LangGraph 멀티 에이전트', unit: '강사 시연형 교안', fmt: '120분 시연', min: 120, course: '챗봇·RAG', orgs: ['company'] },
+      caseStudy: { url: '/cases/supermarket-ai-helper/', title: '동네 슈퍼 AI 발주 도우미', unit: '기획부터 웹 프로토타입까지, 4회 실습 과정 구성', fmt: '교육 사례', course: 'AI 창업', orgs: ['public'], isCase: true }
+    };
+    // First pick of each org is its representative lesson (quick bar).
+    var PANEL = {
+      company: { hook: 'AI 도구는 들였는데, 업무에 쓰는 사람이 적다면', picks: [['automation', '문서·보고 업무가 많은 직원'], ['vibe', '코딩 없이 업무 도구를 만들 직원'], ['agent', '개발자·엔지니어']] },
+      public: { hook: '직원 교육인가요, 창업 지원 사업인가요?', picks: [['automation', '직원 교육'], ['startup', '창업 지원 사업'], ['caseStudy', '공공 AI 공모전 출품작']] },
+      school: { hook: '학생이 AI로 직접 만들어 보는 수업', picks: [['youth', '중·고등학생'], ['startup', '창업 동아리']] }
+    };
+    var TIME_ORDER = ['automation', 'vibe', 'startup', 'youth', 'agent'];
+    var NS = 'http://www.w3.org/2000/svg';
+
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function arrow() {
+      var s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+      s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('focusable', 'false'); s.setAttribute('class', 'arr');
+      p.setAttribute('d', 'M5 12h14M13 6l6 6-6 6'); s.appendChild(p); return s;
     }
-    window.addEventListener('hashchange', reveal); reveal();
-  })();
-  // Copy the inquiry checklist.
-  (function () {
-    var btn = document.getElementById('copy-ask'), status = document.getElementById('copy-status');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var text = Array.prototype.map.call(document.querySelectorAll('#ask-list li'), function (li) { return li.textContent.trim() + ': '; }).join('\n');
-      var done = function () { status.textContent = '문의 항목을 복사했습니다. 메일에 붙여 넣어 주세요.'; };
-      var fail = function () { status.textContent = '복사하지 못했습니다. 위 항목을 직접 적어 주세요.'; };
+    function lessonGo(id, org) {
+      var ls = L[id], box = el('div', 'lesson-go'), a = el('a', 'btn btn-primary btn-sm', ls.isCase ? '사례 바로보기' : '교안 바로보기'), tags = el('span', 'tags');
+      a.href = ls.url;
+      a.appendChild(el('span', 'sr-only', ': ' + ls.title));
+      a.appendChild(arrow());
+      tags.appendChild(el('span', 'tag tag-org', LABEL[org]));
+      tags.appendChild(el('span', 'tag', ls.course));
+      box.appendChild(a); box.appendChild(tags);
+      return box;
+    }
+
+    // Section 2: the panel under the picker.
+    var match = document.getElementById('match');
+    function renderPanel(org) {
+      var p = PANEL[org], kicker = el('p', 'match-kicker'), h = el('h2', 'match-h'), ol = el('ol', 'combos'), more = el('p', 'match-more'), ask = el('a', 'inline-link', LABEL[org] + ' 교육 문의하기');
+      kicker.appendChild(el('span', 'tag tag-org', LABEL[org])); kicker.appendChild(document.createTextNode('맞춤 제안'));
+      h.id = 'match-h';
+      // keep each phrase of the hook on one line where it fits
+      var parts = p.hook.split(', ');
+      parts.forEach(function (part, i) { if (i) h.appendChild(document.createTextNode(' ')); h.appendChild(el('span', 'ph', part + (i < parts.length - 1 ? ',' : ''))); });
+      p.picks.forEach(function (pk) {
+        var ls = L[pk[0]], li = el('li', 'combo'), meta = el('p', 'combo-meta');
+        meta.appendChild(el('b', null, ls.fmt)); meta.appendChild(document.createTextNode(' · ' + pk[1]));
+        li.appendChild(meta); li.appendChild(el('p', 'combo-title', ls.title)); li.appendChild(el('p', 'combo-unit', ls.unit)); li.appendChild(lessonGo(pk[0], org));
+        ol.appendChild(li);
+      });
+      ask.href = '#contact'; more.appendChild(ask);
+      match.textContent = '';
+      match.appendChild(kicker); match.appendChild(h); match.appendChild(ol); match.appendChild(more);
+      match.hidden = false;
+    }
+
+    // Section 3: lessons by length for the chosen org. A length with no lesson is left out.
+    var tpEmpty = document.getElementById('tp-empty'), tpFor = document.getElementById('tp-for'), tpRows = document.getElementById('tp-rows');
+    function renderTime(org) {
+      tpRows.textContent = ''; tpFor.textContent = '';
+      if (!org) { tpEmpty.hidden = false; tpFor.hidden = true; tpRows.hidden = true; return; }
+      [60, 120, 180].forEach(function (m) {
+        var ids = TIME_ORDER.filter(function (id) { return L[id].min === m && L[id].orgs.indexOf(org) > -1; });
+        if (!ids.length) return;
+        var row = el('li', 'tp-row'), dur = el('p', 'tp-dur'), ul = el('ul', 'tp-items');
+        dur.appendChild(el('b', 'num', String(m))); dur.appendChild(document.createTextNode('분'));
+        ids.forEach(function (id) {
+          var ls = L[id], it = el('li', 'tp-item');
+          it.appendChild(el('p', 'tp-item-title', ls.title)); it.appendChild(el('p', 'tp-item-sub', ls.fmt + ' · ' + ls.unit)); it.appendChild(lessonGo(id, org));
+          ul.appendChild(it);
+        });
+        row.appendChild(dur); row.appendChild(ul); tpRows.appendChild(row);
+      });
+      tpFor.appendChild(el('span', 'tag tag-org', LABEL[org])); tpFor.appendChild(document.createTextNode('기준 시간 구성'));
+      tpEmpty.hidden = true; tpFor.hidden = false; tpRows.hidden = false;
+    }
+
+    // Library and history filters. The page's org sets their default; changing them never changes the org.
+    var filters = {};
+    Array.prototype.forEach.call(document.querySelectorAll('.filters[data-filter]'), function (group) {
+      var name = group.getAttribute('data-filter'), list = document.getElementById(name + '-list'), say = document.getElementById(name + '-status');
+      var chips = Array.prototype.slice.call(group.querySelectorAll('.chip')), items = Array.prototype.slice.call(list.children);
+      function set(org, quiet) {
+        var shown = 0;
+        items.forEach(function (it) {
+          var ok = org === 'all' || (' ' + it.getAttribute('data-orgs') + ' ').indexOf(' ' + org + ' ') > -1;
+          it.hidden = !ok; if (ok) shown++;
+        });
+        if (!shown && org !== 'all') return set('all', quiet);
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-org') === org)); });
+        if (!quiet && say) say.textContent = (org === 'all' ? '전체' : LABEL[org]) + ' ' + shown + '건을 보여 드립니다.';
+      }
+      chips.forEach(function (c) { c.addEventListener('click', function () { set(c.getAttribute('data-org')); }); });
+      filters[name] = set;
+    });
+
+    // Quick bar: shown once the hero is gone, hidden again at the inquiry section.
+    var qb = document.getElementById('quickbar'), qbPick = qb.querySelector('.qb-pick'), qbSelWrap = qb.querySelector('.qb-select'), qbSel = document.getElementById('qb-org'), qbRep = document.getElementById('qb-rep');
+    function renderBar(org) {
+      qbPick.hidden = !!org; qbSelWrap.hidden = !org; qbRep.hidden = !org;
+      if (!org) return;
+      var rep = L[PANEL[org].picks[0][0]];
+      qbSel.value = org; qbRep.href = rep.url;
+      qbRep.setAttribute('aria-label', '대표 교안 바로보기: ' + rep.title);
+    }
+    if ('IntersectionObserver' in window) {
+      var hero = document.getElementById('top'), contact = document.getElementById('contact'), heroIn = true, contactIn = false;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.target === hero) heroIn = en.isIntersecting; else contactIn = en.isIntersecting; });
+        qb.classList.toggle('is-on', !heroIn && !contactIn);
+      }, { rootMargin: '-76px 0px 0px 0px' }); // a section link lands 4.5rem below the top, under the sticky header
+      io.observe(hero); io.observe(contact);
+    }
+
+    // Inquiry: the org line is filled in, and the mail carries the same lines.
+    var askOrg = document.querySelector('#ask-list [data-ask="org"]'), mail = document.getElementById('mail-ask');
+    function askText() {
+      return Array.prototype.map.call(document.querySelectorAll('#ask-list li'), function (li) {
+        return li.hasAttribute('data-filled') ? li.textContent.trim() : li.textContent.trim() + ': ';
+      }).join('\n');
+    }
+    function renderAsk(org) {
+      if (org) { askOrg.textContent = '기관 유형: ' + LABEL[org]; askOrg.setAttribute('data-filled', ''); }
+      else { askOrg.textContent = '기관 유형 (기업 / 공공기관 / 학교·청소년)'; askOrg.removeAttribute('data-filled'); }
+      mail.href = 'mailto:syseo0107@gmail.com?subject=' + encodeURIComponent('[강의 문의]' + (org ? ' ' + LABEL[org] + ' 교육' : '')) + '&body=' + encodeURIComponent(askText() + '\n');
+    }
+
+    var btns = Array.prototype.slice.call(document.querySelectorAll('.org-btn')), status = document.getElementById('org-status');
+    function setOrg(org, how) {
+      how = how || {};
+      if (ORGS.indexOf(org) < 0) org = null;
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-org') === org)); });
+      if (org) renderPanel(org); else { match.hidden = true; match.textContent = ''; }
+      renderTime(org); renderBar(org); renderAsk(org);
+      Object.keys(filters).forEach(function (k) { filters[k](org || 'all', true); });
+      if (how.save) {
+        try { history.replaceState(history.state, '', location.pathname + (org ? '?org=' + org : '') + location.hash); } catch (e) {}
+      }
+      if (how.announce && org) status.textContent = LABEL[org] + ' 맞춤 제안을 열었습니다. 추천 ' + PANEL[org].picks.length + '개.';
+      if (how.reveal && org && match.getBoundingClientRect().top > window.innerHeight - 160) match.scrollIntoView({ block: 'start' });
+    }
+
+    btns.forEach(function (b) { b.addEventListener('click', function () { setOrg(b.getAttribute('data-org'), { save: true, announce: true, reveal: true }); }); });
+    qbSel.addEventListener('change', function () { setOrg(qbSel.value, { save: true, announce: true }); });
+    function goPick() {
+      var target = document.querySelector('.org-btn[aria-pressed="true"]') || btns[0];
+      document.getElementById('org-pick').scrollIntoView({ block: 'center' });
+      try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-act="pick"]'), function (b) { b.addEventListener('click', goPick); });
+
+    // Copy the inquiry lines; if the browser blocks it, select them for a manual copy.
+    var copyBtn = document.getElementById('copy-ask'), copyStatus = document.getElementById('copy-status'), askList = document.getElementById('ask-list');
+    copyBtn.addEventListener('click', function () {
+      var text = askText();
+      var done = function () { copyStatus.textContent = '문의 항목을 복사했습니다. 메일에 붙여 넣어 주세요.'; };
+      var manual = function () {
+        var r = document.createRange(), s = window.getSelection();
+        r.selectNodeContents(askList); s.removeAllRanges(); s.addRange(r);
+        copyStatus.textContent = '자동 복사가 막혀 있어 항목을 선택해 두었습니다. 직접 복사해 주세요.';
+      };
       var legacy = function () {
         var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-        document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); btn.focus(); ok ? done() : fail();
+        document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); copyBtn.focus(); ok ? done() : manual();
       };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, legacy); else legacy();
     });
+
+    // Start from ?org= (shared links, reload, back). Anything else opens with no org chosen.
+    var start = null;
+    try { start = new URLSearchParams(location.search).get('org'); } catch (e) {}
+    setOrg(start);
+    if (start && ORGS.indexOf(start) < 0) { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} }
+
+    // Open a collapsed block, or clear a filter, when a link targets something inside it.
+    function reveal() {
+      var t = location.hash && document.getElementById(location.hash.slice(1));
+      if (!t) return;
+      var d = t.closest('details'), hid = t.closest('[hidden]'), moved = false;
+      if (d && !d.open) { d.open = true; moved = true; }
+      if (hid && hid.parentElement) { var f = filters[hid.parentElement.id.replace(/-list$/, '')]; if (f) { f('all', true); moved = true; } }
+      if (moved) t.scrollIntoView();
+    }
+    window.addEventListener('hashchange', reveal); reveal();
   })();
 </script>
 </body>
