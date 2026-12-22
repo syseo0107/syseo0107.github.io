@@ -1259,6 +1259,24 @@
   @media (min-width: 64rem) {
     .f-cols { grid-template-areas: "main side" "end end" !important; grid-template-rows: auto auto !important; }
   }
+
+  /* 부가 항목: 기본으로 접힌 한 줄, 폼은 한 열 */
+  .contact--form .ask-form { max-width: 44rem; }
+  @media (min-width: 64rem) { .f-cols { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "main" "side" "end" !important; } }
+  .f-cols { gap: var(--s-5); }
+  .f-side.f-more { display: block; padding: 0; background: transparent; border: 1px solid rgb(255 255 255 / .18); border-radius: var(--radius-sm); }
+  .f-more > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); min-height: 3rem; padding: var(--s-2) 2.75rem var(--s-2) var(--s-4); position: relative; cursor: pointer; font-weight: 700; color: var(--on-ink); border-radius: var(--radius-sm); }
+  .f-more > summary::-webkit-details-marker { display: none; }
+  .f-more > summary::after { content: ""; position: absolute; right: var(--s-4); top: 50%; width: 0.5rem; height: 0.5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-70%) rotate(45deg); transition: transform var(--t-micro) ease-out; }
+  .f-more[open] > summary::after { transform: translateY(-30%) rotate(-135deg); }
+  @media (hover: hover) { .f-more > summary:hover { background: rgb(255 255 255 / .05); } }
+  .f-more > summary:focus-visible { outline: 2px solid var(--on-ink); outline-offset: 2px; }
+  .f-more .opt { margin-left: 0; }
+  .contact .f-more-meta { flex-basis: 100%; font-size: 0.8125rem; font-weight: 600; color: var(--on-ink-muted); }
+  .contact .f-more-meta:empty { display: none; }
+  .f-more-body { display: grid; gap: var(--s-4); padding: var(--s-2) var(--s-4) var(--s-5); }
+  @media (min-width: 40rem) { .f-more-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (max-width: 47.99rem) { .f-side.f-more { display: none; } }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -1861,15 +1879,17 @@
             <div class="f-field"><label for="f-msg">문의 내용</label><textarea id="f-msg" name="문의 내용" rows="3" placeholder="교육 목적이나 궁금하신 점을 적어 주세요." aria-describedby="f-msg-err"></textarea><p class="f-err" id="f-msg-err"></p></div>
           </div>
 
-          <aside class="f-side" aria-labelledby="f-side-h">
-            <p class="f-side-h" id="f-side-h">더 알려 주시면 준비가 빨라집니다 <span class="opt">모두 선택</span></p>
+          <details class="f-side f-more" id="f-more">
+            <summary><span class="f-more-t">일정·대상 등 더 알려 주기</span><span class="opt">선택</span><span class="f-more-meta" id="f-more-meta"></span></summary>
+            <div class="f-more-body">
             <div class="f-field"><label for="ask-org">기관 유형</label><select id="ask-org" name="기관 유형"><option value="">미선택</option><option value="company">기업</option><option value="public">공공기관</option><option value="school">학교·청소년</option></select></div>
             <div class="f-field"><label for="ask-time">교육 시간</label><select id="ask-time" name="교육 시간" aria-describedby="ask-time-hint"><option value="">미정 (상담 후 결정)</option><option value="60">60분</option><option value="120">120분</option><option value="180">180분</option><option value="long">장기 과정 (협의)</option></select><p class="ask-hint" id="ask-time-hint"></p></div>
             <div class="f-field"><label for="f-date">희망 일시</label><input id="f-date" name="희망 일시" type="text" placeholder="예: 3월 둘째 주 화·목 오후" aria-describedby="f-date-err"><p class="f-err" id="f-date-err"></p></div>
             <div class="f-field"><label for="f-aud">교육 대상과 인원</label><input id="f-aud" name="교육 대상과 인원" type="text" placeholder="예: 신입사원 25명" aria-describedby="f-aud-err"><p class="f-err" id="f-aud-err"></p></div>
             <div class="f-field"><label for="f-env">실습 환경</label><input id="f-env" name="실습 환경" type="text" placeholder="예: 노트북 지참, 와이파이 가능" aria-describedby="f-env-err"><p class="f-err" id="f-env-err"></p></div>
             <div class="f-field"><label for="f-phone">연락처</label><input id="f-phone" name="연락처" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err"><p class="f-err" id="f-phone-err"></p></div>
-          </aside>
+            </div>
+          </details>
           <div class="f-end">
             <div class="f-consent">
               <label class="ask-check"><input type="checkbox" id="f-agree" required aria-required="true" aria-describedby="f-agree-info f-agree-err"><span>개인정보 수집·이용에 동의합니다<b class="req" aria-hidden="true">*</b></span></label>
@@ -2112,6 +2132,8 @@
       });
       timeHint.textContent = ok && ok.length < TIME_OPTS.length ? '고르신 과정은 ' + ok.map(function (t) { return TIME_LABEL[t]; }).join(', ') + '으로 진행합니다.' : '';
       selCourse.value = ask.course; selOrg.value = ask.org; selTime.value = ask.time; chkLesson.checked = ask.lesson;
+      var meta = [ask.org ? '기관 유형: ' + LABEL[ask.org] : '', ask.time ? '교육 시간: ' + TIME_LABEL[ask.time] : ''].filter(Boolean).join(' · ');
+      document.getElementById('f-more-meta').textContent = meta ? '입력됨 · ' + meta : '';
       var subject = (ask.lesson ? '[강의·교안 요청] ' : '[강의 문의] ') + courseName(ask.course);
       fSubject.value = subject;
     }
@@ -2206,7 +2228,7 @@
         var parts = v.split('@'), dom = parts[1].toLowerCase();
         if (TYPO[dom]) return setErr(input, '혹시 ' + parts[0] + '@' + TYPO[dom] + ' 아닌가요?', parts[0] + '@' + TYPO[dom]);
       }
-      if (input.id === 'f-phone' && !input.offsetParent) return setErr(input, ''); // hidden on phones: never block sending
+      if (input.id === 'f-phone' && getComputedStyle(document.getElementById('f-more')).display === 'none') return setErr(input, ''); // hidden on phones: never block sending
       if (input.id === 'f-phone' && v && !/^[0-9+()\-\s]{8,20}$/.test(v)) return setErr(input, '연락처는 숫자와 - 로 적어 주세요. 예: 010-1234-5678');
       return setErr(input, '');
     }
@@ -2239,7 +2261,7 @@
       e.preventDefault();
       if (sendBtn.getAttribute('aria-busy') === 'true') return;
       var bad = checked.filter(function (input) { return !check(input); });
-      if (bad.length) { fStatus.textContent = '표시된 칸을 확인해 주세요.'; bad[0].focus(); return; }
+      if (bad.length) { var more = document.getElementById('f-more'); if (more.contains(bad[0])) more.open = true; fStatus.textContent = '표시된 칸을 확인해 주세요.'; bad[0].focus(); return; }
       if (form.querySelector('[name="_honey"]').value) return;
       sendBtn.setAttribute('aria-busy', 'true'); sendBtn.querySelector('span').textContent = '보내는 중…'; fStatus.textContent = '';
       var email = document.getElementById('f-email').value.trim();
