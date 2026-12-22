@@ -1176,6 +1176,47 @@
   .contact .ask-more-h + .ask { margin-top: var(--s-2); }
   .contact .send-note, .contact .send-fallback { margin-top: 0; font-size: 0.8125rem; line-height: 1.55; }
   @media print { .lesson-req .btn, .ask-btn, .tp-ask { display: none; } }
+
+  /* 문의 폼 */
+  .contact--form .inner { display: block; max-width: 52rem; }
+  .contact--form .contact-head p { margin-top: var(--s-3); }
+  .ask-form { margin-top: var(--s-8); display: grid; gap: var(--s-8); }
+  .f-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .f-group legend { padding: 0; font-family: var(--font-display); font-size: 1.125rem; font-weight: 800; color: var(--on-ink); }
+  .f-group > .ask-sel { margin-top: var(--s-3); }
+  .f-grid { margin-top: var(--s-3); display: grid; gap: var(--s-4); }
+  @media (min-width: 40rem) { .f-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .f-wide { grid-column: 1 / -1; } }
+  .f-field { display: grid; gap: var(--s-1); align-content: start; min-width: 0; }
+  .f-field label { font-size: 0.875rem; font-weight: 700; color: var(--on-ink); }
+  .contact .req { margin-left: 0.2em; color: #FFB4B4; font-weight: 800; }
+  .contact .opt { margin-left: var(--s-2); font-size: 0.75rem; font-weight: 600; color: var(--on-ink-muted); }
+  .contact input[type="text"], .contact input[type="email"], .contact input[type="tel"], .contact textarea {
+    width: 100%; min-height: 3rem; padding: var(--s-3) var(--s-4); border: 1px solid var(--on-ink-muted); border-radius: var(--radius-sm);
+    background: rgb(255 255 255 / .03); color: var(--on-ink); font: inherit; font-size: 1rem; line-height: 1.4;
+    transition: border-color var(--t-micro) ease-out, background-color var(--t-micro) ease-out; }
+  .contact textarea { min-height: 7rem; resize: vertical; }
+  .contact input::placeholder, .contact textarea::placeholder { color: #8C929E; opacity: 1; }
+  @media (hover: hover) { .contact input:hover, .contact textarea:hover { border-color: var(--on-ink); } }
+  .contact input:focus-visible, .contact textarea:focus-visible { outline: 2px solid var(--on-ink); outline-offset: 2px; border-color: var(--on-ink); }
+  .contact [aria-invalid="true"] { border-color: #FF8A92 !important; }
+  .contact .f-hint { margin-top: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--on-ink-muted); }
+  .contact .f-err { margin-top: 0; font-size: 0.8125rem; line-height: 1.5; color: #FFB4B4; font-weight: 600; }
+  .contact .f-err:empty { display: none; }
+  .f-err .f-fix { margin-left: var(--s-2); padding: 0.25rem 0.625rem; min-height: 2rem; border: 1px solid #FFB4B4; border-radius: 0.375rem; background: transparent; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; }
+  .f-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .f-consent { display: grid; gap: var(--s-1); }
+  .f-consent .ask-check { margin-top: 0; }
+  .f-submit { display: grid; gap: var(--s-3); justify-items: start; }
+  .contact .f-send { min-width: 12rem; min-height: 3.25rem; font-size: 1.0625rem; cursor: pointer; }
+  .contact .f-send[aria-busy="true"] { opacity: .7; cursor: progress; }
+  @media (max-width: 39.99rem) { .f-submit { justify-items: stretch; } }
+  .contact .f-status { margin-top: 0; min-height: 1.5em; font-size: 0.9375rem; color: #FFFFFF; font-weight: 600; }
+  .contact .f-status a { color: #FFFFFF; }
+  .f-done { margin-top: var(--s-8); padding: var(--s-6); border: 1px solid rgb(255 255 255 / .22); border-radius: var(--radius); display: grid; gap: var(--s-3); justify-items: start; }
+  .f-done:focus { outline: none; }
+  .contact .f-done-h { margin-top: 0; font-family: var(--font-display); font-size: 1.375rem; font-weight: 800; color: #FFFFFF; }
+  .contact .f-done p { margin-top: 0; }
+  @media print { .ask-form .f-submit, .f-consent { display: none; } }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -1755,39 +1796,70 @@
     </div>
   </section>
 
-  <section id="contact" class="contact" aria-labelledby="contact-h">
+  <section id="contact" class="contact contact--form" aria-labelledby="contact-h">
     <div class="wrap inner">
-      <div>
+      <div class="contact-head">
         <h2 id="contact-h">과정을 고르셨다면, 문의를 보내 주세요</h2>
-        <p>고르신 과정·기관·시간이 메일에 미리 채워집니다. 여기서 바로 바꿀 수도 있습니다.</p>
-        <div class="ask-sel" id="ask-sel" tabindex="-1" role="group" aria-label="문의 내용: 과정, 기관, 시간">
-          <label class="ask-field ask-field-course"><span>과정</span><select id="ask-course"><option value="">미정 (상담 후 결정)</option><option value="vibe">바이브코딩 AI 서비스 MVP</option><option value="automation">생성형 AI 업무자동화</option><option value="pm">PM·서비스 기획 실무</option><option value="rag">LLM 챗봇·RAG 개발</option><option value="startup">AI 창업·MVP 코칭</option><option value="youth">청소년 AI 콘텐츠 특강</option></select></label>
-          <label class="ask-field"><span>기관</span><select id="ask-org"><option value="">미선택</option><option value="company">기업</option><option value="public">공공기관</option><option value="school">학교·청소년</option></select></label>
-          <label class="ask-field"><span>시간</span><select id="ask-time" aria-describedby="ask-time-hint"><option value="">미정 (상담 후 결정)</option><option value="60">60분</option><option value="120">120분</option><option value="180">180분</option><option value="long">장기 과정 (협의)</option></select></label>
-          <p class="ask-hint" id="ask-time-hint"></p>
-        </div>
-        <p class="ask-note" id="ask-note" role="status" aria-live="polite"></p>
-        <label class="ask-check"><input type="checkbox" id="ask-lesson" checked><span>상세 교안 함께 요청</span></label>
-        <p class="ask-lesson-note">상세 교안을 요청하시면, 문의를 확인한 뒤 교육 대상과 시간에 맞춰 담당자분께 직접 보내드립니다.</p>
-        <p class="ask-more-h">메일에 함께 적어 주세요</p>
-        <ul class="ask" id="ask-list">
-          <li>기관명 / 담당자 연락처</li>
-          <li>희망 일시 (복수 후보 가능)</li>
-          <li>교육 대상과 예상 인원</li>
-          <li>실습 환경 (노트북 지참, 인터넷 사용 가능 여부)</li>
-        </ul>
+        <p>이 페이지에서 바로 보내실 수 있습니다. 적어 주신 이메일로 회신드립니다.</p>
       </div>
-      <div class="contact-actions">
-        <a class="btn mail" id="mail-ask" href="mailto:syseo0107@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%C2%B7%EA%B5%90%EC%95%88%20%EC%9A%94%EC%B2%AD%5D%20%EA%B3%BC%EC%A0%95%20%EB%AF%B8%EC%A0%95&amp;body=%EA%B3%BC%EC%A0%95%3A%20%EB%AF%B8%EC%A0%95%0A%EA%B8%B0%EA%B4%80%20%EC%9C%A0%ED%98%95%3A%20%EC%A7%81%EC%A0%91%20%EC%A0%81%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%0A%EA%B5%90%EC%9C%A1%20%EC%8B%9C%EA%B0%84%3A%20%EB%AF%B8%EC%A0%95%0A%EC%83%81%EC%84%B8%20%EA%B5%90%EC%95%88%20%EC%9A%94%EC%B2%AD%3A%20%EC%98%88%0A%0A%EA%B8%B0%EA%B4%80%EB%AA%85%20%2F%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%8B%9C%20%28%EB%B3%B5%EC%88%98%20%ED%9B%84%EB%B3%B4%20%EA%B0%80%EB%8A%A5%29%3A%20%0A%EA%B5%90%EC%9C%A1%20%EB%8C%80%EC%83%81%EA%B3%BC%20%EC%98%88%EC%83%81%20%EC%9D%B8%EC%9B%90%3A%20%0A%EC%8B%A4%EC%8A%B5%20%ED%99%98%EA%B2%BD%20%28%EB%85%B8%ED%8A%B8%EB%B6%81%20%EC%A7%80%EC%B0%B8%2C%20%EC%9D%B8%ED%84%B0%EB%84%B7%20%EC%82%AC%EC%9A%A9%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%29%3A%20%0A">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          문의 메일 보내기
-        </a>
-        <p class="send-note">메일 앱이 열리면 내용을 확인하신 뒤 직접 보내 주세요.</p>
-        <button type="button" class="btn btn-line" id="copy-ask">문의 항목 복사하기</button>
-        <button type="button" class="btn btn-line" id="copy-mail">이메일 주소 복사</button>
-        <p class="contact-mail" id="mail-addr">syseo0107@gmail.com</p>
-        <p class="send-fallback">메일 앱이 열리지 않으면 ① 문의 항목 복사 → ② 사용하시는 메일에서 위 주소로 보내기</p>
-        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      <form class="ask-form" id="ask-form" action="https://formsubmit.co/syseo0107@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" id="f-subject" value="[강의·교안 요청] 과정 미정">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://uxdbea.com/?sent=1#contact">
+        <div class="f-trap" aria-hidden="true"><label>이 칸은 비워 두세요<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+        <fieldset class="f-group">
+          <legend>1. 무엇을 문의하시나요</legend>
+            <div class="ask-sel" id="ask-sel" tabindex="-1" role="group" aria-label="문의 내용: 과정, 기관, 시간">
+              <label class="ask-field ask-field-course"><span>과정</span><select id="ask-course" name="과정"><option value="">미정 (상담 후 결정)</option><option value="vibe">바이브코딩 AI 서비스 MVP</option><option value="automation">생성형 AI 업무자동화</option><option value="pm">PM·서비스 기획 실무</option><option value="rag">LLM 챗봇·RAG 개발</option><option value="startup">AI 창업·MVP 코칭</option><option value="youth">청소년 AI 콘텐츠 특강</option></select></label>
+              <label class="ask-field"><span>기관</span><select id="ask-org" name="기관 유형"><option value="">미선택</option><option value="company">기업</option><option value="public">공공기관</option><option value="school">학교·청소년</option></select></label>
+              <label class="ask-field"><span>시간</span><select id="ask-time" name="교육 시간" aria-describedby="ask-time-hint"><option value="">미정 (상담 후 결정)</option><option value="60">60분</option><option value="120">120분</option><option value="180">180분</option><option value="long">장기 과정 (협의)</option></select></label>
+              <p class="ask-hint" id="ask-time-hint"></p>
+            </div>
+            <p class="ask-note" id="ask-note" role="status" aria-live="polite"></p>
+            <label class="ask-check"><input type="checkbox" id="ask-lesson" name="상세 교안 요청" value="예" checked><span>상세 교안 함께 요청</span></label>
+            <p class="ask-lesson-note">상세 교안을 요청하시면, 문의를 확인한 뒤 교육 대상과 시간에 맞춰 담당자분께 직접 보내드립니다.</p>
+        </fieldset>
+
+        <fieldset class="f-group">
+          <legend>2. 회신받으실 정보</legend>
+          <div class="f-grid">
+              <div class="f-field"><label for="f-orgname">기관명<b class="req" aria-hidden="true">*</b></label><input id="f-orgname" name="기관명" type="text" required aria-required="true" autocomplete="organization" aria-describedby="f-orgname-err"><p class="f-err" id="f-orgname-err"></p></div>
+              <div class="f-field"><label for="f-name">담당자 성함<b class="req" aria-hidden="true">*</b></label><input id="f-name" name="담당자 성함" type="text" required aria-required="true" autocomplete="name" aria-describedby="f-name-err"><p class="f-err" id="f-name-err"></p></div>
+              <div class="f-field"><label for="f-email">이메일<b class="req" aria-hidden="true">*</b></label><input id="f-email" name="이메일" type="email" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="f-email-err f-email-hint"><p class="f-hint" id="f-email-hint">회신을 받으실 주소입니다. 오타가 없는지 확인해 주세요.</p><p class="f-err" id="f-email-err"></p></div>
+              <div class="f-field"><label for="f-phone">연락처<span class="opt">선택</span></label><input id="f-phone" name="연락처" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err"><p class="f-err" id="f-phone-err"></p></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="f-group">
+          <legend>3. 일정과 대상</legend>
+          <div class="f-grid">
+              <div class="f-field"><label for="f-date">희망 일시<span class="opt">선택</span></label><input id="f-date" name="희망 일시" type="text" placeholder="예: 3월 둘째 주 화·목 오후" aria-describedby="f-date-err"><p class="f-err" id="f-date-err"></p></div>
+              <div class="f-field"><label for="f-aud">교육 대상과 인원<span class="opt">선택</span></label><input id="f-aud" name="교육 대상과 인원" type="text" placeholder="예: 신입사원 25명" aria-describedby="f-aud-err"><p class="f-err" id="f-aud-err"></p></div>
+            <div class="f-field f-wide"><label for="f-env">실습 환경<span class="opt">선택</span></label><input id="f-env" name="실습 환경" type="text" placeholder="예: 개인 노트북 지참, 와이파이 가능" aria-describedby="f-env-err"><p class="f-err" id="f-env-err"></p></div>
+            <div class="f-field f-wide"><label for="f-msg">더 알려 주실 내용<span class="opt">선택</span></label><textarea id="f-msg" name="문의 내용" rows="4" placeholder="교육 목적, 바라는 결과, 예산 기준 등" aria-describedby="f-msg-err"></textarea><p class="f-err" id="f-msg-err"></p></div>
+          </div>
+        </fieldset>
+
+        <div class="f-consent">
+          <label class="ask-check"><input type="checkbox" id="f-agree" required aria-required="true" aria-describedby="f-agree-info f-agree-err"><span>개인정보 수집·이용에 동의합니다<b class="req" aria-hidden="true">*</b></span></label>
+          <p class="f-hint" id="f-agree-info">수집 항목: 기관명, 담당자 성함, 이메일, 연락처 · 목적: 강의 문의 회신 · 보관: 회신과 강의 진행에 필요한 기간이 끝나면 파기</p>
+          <p class="f-err" id="f-agree-err"></p>
+        </div>
+
+        <div class="f-submit">
+          <button type="submit" class="btn f-send" id="f-send">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            <span>문의하기</span>
+          </button>
+          <p class="f-status" id="f-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="f-done" id="f-done" tabindex="-1" hidden>
+        <p class="f-done-h">문의를 보냈습니다</p>
+        <p id="f-done-msg">확인 후 적어 주신 이메일로 회신드리겠습니다.</p>
+        <button type="button" class="btn btn-line" id="f-again">다른 문의 작성하기</button>
       </div>
     </div>
   </section>
@@ -1997,17 +2069,9 @@
     // Inquiry (section 7): one state - course, org, time, lesson request - feeds the selects, the mail and the copy text.
     var ask = { course: '', org: '', time: '', lesson: true, autoTime: false };
     var selCourse = document.getElementById('ask-course'), selOrg = document.getElementById('ask-org'), selTime = document.getElementById('ask-time');
-    var chkLesson = document.getElementById('ask-lesson'), askNote = document.getElementById('ask-note'), mail = document.getElementById('mail-ask');
-    var BLANKS = ['기관명 / 담당자 연락처', '희망 일시 (복수 후보 가능)', '교육 대상과 예상 인원', '실습 환경 (노트북 지참, 인터넷 사용 가능 여부)'];
+    var chkLesson = document.getElementById('ask-lesson'), askNote = document.getElementById('ask-note'), fSubject = document.getElementById('f-subject');
     function fits(c, t) { return !c || !t || COURSE[c].times.indexOf(t) > -1; }
     function courseName(c) { return c ? COURSE[c].name : '과정 미정'; }
-    function askText() {
-      return ['과정: ' + (ask.course ? COURSE[ask.course].name : '미정'),
-        '기관 유형: ' + (ask.org ? LABEL[ask.org] : '직접 적어 주세요'),
-        '교육 시간: ' + (ask.time ? TIME_LABEL[ask.time] : '미정'),
-        '상세 교안 요청: ' + (ask.lesson ? '예' : '아니요'),
-        ''].concat(BLANKS.map(function (b) { return b + ': '; })).join('\n');
-    }
     var timeHint = document.getElementById('ask-time-hint');
     var TIME_OPTS = Array.prototype.slice.call(selTime.options).filter(function (o) { return o.value; });
     function renderAskOut() {
@@ -2020,7 +2084,7 @@
       timeHint.textContent = ok && ok.length < TIME_OPTS.length ? '고르신 과정은 ' + ok.map(function (t) { return TIME_LABEL[t]; }).join(', ') + '으로 진행합니다.' : '';
       selCourse.value = ask.course; selOrg.value = ask.org; selTime.value = ask.time; chkLesson.checked = ask.lesson;
       var subject = (ask.lesson ? '[강의·교안 요청] ' : '[강의 문의] ') + courseName(ask.course);
-      mail.href = 'mailto:syseo0107@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(askText() + '\n');
+      fSubject.value = subject;
     }
     // Newer choice wins: a course drops a time it does not run; a time drops a course that does not run it.
     function setCourse(c) {
@@ -2085,29 +2149,90 @@
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-act="pick"]'), function (b) { b.addEventListener('click', goPick); });
 
-    // Copy the inquiry lines or the address; if the browser blocks it, select the text for a manual copy.
-    var copyStatus = document.getElementById('copy-status');
-    function copy(btn, text, okMsg, selectNode) {
-      var done = function () { copyStatus.textContent = okMsg; };
-      var manual = function () {
-        var r = document.createRange(), sel = window.getSelection();
-        r.selectNodeContents(selectNode); sel.removeAllRanges(); sel.addRange(r);
-        copyStatus.textContent = '자동 복사가 막혀 있어 내용을 선택해 두었습니다. 직접 복사해 주세요.';
-      };
-      var legacy = function () {
-        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-        document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); btn.focus(); ok ? done() : manual();
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, legacy); else legacy();
+    // Inquiry form: check the required fields and the reply address, then send it to the inbox through FormSubmit.
+    var form = document.getElementById('ask-form'), sendBtn = document.getElementById('f-send'), fStatus = document.getElementById('f-status');
+    var done = document.getElementById('f-done'), doneMsg = document.getElementById('f-done-msg');
+    var EMAIL_RE = /^[^\s@.,;:()<>\[\]"'][^\s@,;:()<>\[\]"']*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
+    var TYPO = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmali.com': 'gmail.com', 'gnail.com': 'gmail.com',
+      'naver.co': 'naver.com', 'naver.con': 'naver.com', 'nave.com': 'naver.com', 'naver.cm': 'naver.com', 'navr.com': 'naver.com',
+      'hanmail.ner': 'hanmail.net', 'hanmail.com': 'hanmail.net', 'hanmai.net': 'hanmail.net', 'daum.ne': 'daum.net', 'daum.com': 'daum.net',
+      'kakao.co': 'kakao.com', 'nate.co': 'nate.com', 'hotmail.co': 'hotmail.com', 'outlook.co': 'outlook.com' };
+    function setErr(input, msg, fix) {
+      var err = document.getElementById(input.id + '-err');
+      err.textContent = msg || '';
+      if (fix) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'f-fix'; b.textContent = '이 주소로 바꾸기';
+        b.addEventListener('click', function () { input.value = fix; check(input); input.focus(); });
+        err.appendChild(b);
+      }
+      if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+      return !msg;
     }
-    var askPre = document.createElement('pre'); askPre.className = 'sr-only'; contactSec.appendChild(askPre);
-    document.getElementById('copy-ask').addEventListener('click', function () {
-      askPre.textContent = askText();
-      copy(this, askText(), '문의 항목을 복사했습니다. 메일에 붙여 넣어 주세요.', askPre);
+    function check(input) {
+      var v = input.type === 'checkbox' ? input.checked : input.value.trim();
+      if (input.id === 'f-agree') return setErr(input, v ? '' : '개인정보 수집·이용에 동의해 주셔야 보낼 수 있습니다.');
+      if (input.required && !v) return setErr(input, { 'f-orgname': '기관명을 적어 주세요.', 'f-name': '담당자 성함을 적어 주세요.', 'f-email': '회신받으실 이메일을 적어 주세요.' }[input.id]);
+      if (input.id === 'f-email' && v) {
+        if (!EMAIL_RE.test(v)) return setErr(input, '이메일 주소 형식이 맞지 않습니다. 예: name@company.com');
+        var parts = v.split('@'), dom = parts[1].toLowerCase();
+        if (TYPO[dom]) return setErr(input, '혹시 ' + parts[0] + '@' + TYPO[dom] + ' 아닌가요?', parts[0] + '@' + TYPO[dom]);
+      }
+      if (input.id === 'f-phone' && v && !/^[0-9+()\-\s]{8,20}$/.test(v)) return setErr(input, '연락처는 숫자와 - 로 적어 주세요. 예: 010-1234-5678');
+      return setErr(input, '');
+    }
+    var checked = ['f-orgname', 'f-name', 'f-email', 'f-phone', 'f-agree'].map(function (id) { return document.getElementById(id); });
+    checked.forEach(function (input) {
+      input.addEventListener(input.type === 'checkbox' ? 'change' : 'blur', function () { if (input.type === 'checkbox' || input.value.trim() || input.hasAttribute('aria-invalid')) check(input); });
+      if (input.type !== 'checkbox') input.addEventListener('input', function () { if (input.hasAttribute('aria-invalid')) check(input); });
     });
-    document.getElementById('copy-mail').addEventListener('click', function () {
-      copy(this, 'syseo0107@gmail.com', '이메일 주소를 복사했습니다.', document.getElementById('mail-addr'));
+    function payload() {
+      var email = document.getElementById('f-email').value.trim(), data = {};
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name || el.type === 'submit') return;
+        if (el.type === 'checkbox') { if (el.name) data[el.name] = el.checked ? '예' : '아니요'; return; }
+        if (el.tagName === 'SELECT') { data[el.name] = el.value ? el.options[el.selectedIndex].text.replace(/ · 이 과정은 미운영$/, '') : (el.id === 'ask-org' ? '미선택' : '미정'); return; }
+        data[el.name] = el.value.trim();
+      });
+      if (ask.course) data['과정'] = COURSE[ask.course].name;
+      data._subject = fSubject.value + ' · ' + (document.getElementById('f-orgname').value.trim() || '기관명 없음');
+      data._replyto = email;
+      delete data._next;
+      return data;
+    }
+    function fail(msg) {
+      fStatus.textContent = '';
+      fStatus.appendChild(document.createTextNode(msg + ' 잠시 뒤 다시 시도하시거나 '));
+      var a = document.createElement('a'); a.href = 'mailto:syseo0107@gmail.com'; a.textContent = 'syseo0107@gmail.com'; fStatus.appendChild(a);
+      fStatus.appendChild(document.createTextNode('으로 보내 주세요.'));
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sendBtn.getAttribute('aria-busy') === 'true') return;
+      var bad = checked.filter(function (input) { return !check(input); });
+      if (bad.length) { fStatus.textContent = '표시된 칸을 확인해 주세요.'; bad[0].focus(); return; }
+      if (form.querySelector('[name="_honey"]').value) return;
+      sendBtn.setAttribute('aria-busy', 'true'); sendBtn.querySelector('span').textContent = '보내는 중…'; fStatus.textContent = '';
+      var email = document.getElementById('f-email').value.trim();
+      fetch('https://formsubmit.co/ajax/syseo0107@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload()) })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, j: j }; }); })
+        .then(function (r) {
+          if (r.ok && String(r.j.success) === 'true') {
+            form.hidden = true; done.hidden = false;
+            doneMsg.textContent = '확인 후 ' + email + ' 주소로 회신드리겠습니다.';
+            try { done.focus({ preventScroll: true }); } catch (e2) { done.focus(); }
+            done.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+          } else fail('문의를 보내지 못했습니다.');
+        })
+        .catch(function () { fail('네트워크 문제로 문의를 보내지 못했습니다.'); })
+        .then(function () { sendBtn.removeAttribute('aria-busy'); sendBtn.querySelector('span').textContent = '문의하기'; });
     });
+    document.getElementById('f-again').addEventListener('click', function () {
+      done.hidden = true; form.hidden = false; fStatus.textContent = '';
+      ['f-date', 'f-aud', 'f-env', 'f-msg'].forEach(function (id) { document.getElementById(id).value = ''; });
+      goAsk();
+    });
+    // Without the script the form posts to FormSubmit, which sends the visitor back here with ?sent=1.
+    try { if (new URLSearchParams(location.search).get('sent') === '1') { form.hidden = true; done.hidden = false; } } catch (e) {}
 
     // Start from ?org= (shared links, reload, back). Anything else opens with no org chosen.
     var start = null;
