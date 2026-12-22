@@ -904,7 +904,8 @@
   .more > .rows, .more > .career, .more > .faq { border-top-color: var(--line); }
   .more > .lesson-list { margin-top: var(--s-2); }
   .lesson-list + .more { margin-top: var(--s-4); }
-  .contact-actions { display: grid; gap: var(--s-3); justify-items: start; }
+  .contact-actions { display: grid; gap: var(--s-3); justify-items: stretch; align-content: start; }
+  @media (min-width: 40rem) and (max-width: 63.99rem) { .contact-actions { max-width: 24rem; } }
   @media (min-width: 64rem) { .contact-actions { justify-items: stretch; min-width: 16rem; } }
   .contact .btn-line { background: transparent; color: var(--on-ink); border-color: var(--on-ink-muted); cursor: pointer; }
   @media (hover: hover) { .contact .btn-line:hover { background: rgb(255 255 255 / .08); border-color: var(--on-ink); } }
@@ -1146,15 +1147,26 @@
   .tp-ask { margin-top: var(--s-2); }
   .lesson-req { margin-top: var(--s-10); padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--radius); background: var(--band); display: grid; gap: var(--s-4); justify-items: start; }
   .lesson-req p { max-width: 40rem; }
-  .ask-sel { margin-top: var(--s-6); display: grid; gap: var(--s-3); padding: var(--s-4); border: 1px solid rgb(255 255 255 / .18); border-radius: var(--radius); transition: box-shadow 600ms var(--ease-out), border-color 600ms var(--ease-out); }
-  @media (min-width: 48rem) { .ask-sel { grid-template-columns: 1.4fr 1fr 1fr; } }
+  .ask-sel { margin-top: var(--s-6); display: grid; gap: var(--s-3); padding: var(--s-3); border: 1px solid rgb(255 255 255 / .18); border-radius: var(--radius); transition: box-shadow 600ms var(--ease-out), border-color 600ms var(--ease-out); }
+  @media (min-width: 30rem) { .ask-sel { padding: var(--s-4); }
+    .ask-sel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ask-field-course { grid-column: 1 / -1; } }
   .ask-sel.is-flash { border-color: var(--on-ink); box-shadow: 0 0 0 4px rgb(255 255 255 / .22); }
   .ask-sel:focus { outline: none; }
   .ask-sel:focus-visible { outline: 2px solid var(--on-ink); outline-offset: 3px; }
-  .ask-field { display: grid; gap: var(--s-1); min-width: 0; }
+  .ask-field { display: grid; gap: var(--s-1); min-width: 0; align-content: start; }
+  .ask-sel .ask-hint { grid-column: 1 / -1; }
   .ask-field span { font-size: 0.8125rem; font-weight: 700; color: var(--on-ink-muted); }
-  .contact select { width: 100%; min-height: 2.75rem; padding: 0 var(--s-3); border: 1px solid var(--on-ink-muted); border-radius: var(--radius-sm); background: transparent; color: var(--on-ink); font: inherit; font-size: 0.9375rem; color-scheme: dark; text-overflow: ellipsis; }
+  .contact select { -webkit-appearance: none; appearance: none; width: 100%; min-height: 3rem; padding: 0 2.75rem 0 var(--s-4); border: 1px solid var(--on-ink-muted); border-radius: var(--radius-sm);
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3F4F6' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right var(--s-4) center / 1.125rem;
+    color: var(--on-ink); font: inherit; font-size: 1rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+    transition: border-color var(--t-micro) ease-out, background-color var(--t-micro) ease-out; }
+  @media (hover: hover) { .contact select:hover { border-color: var(--on-ink); background-color: rgb(255 255 255 / .04); } }
+  .contact select:focus-visible { outline: 2px solid var(--on-ink); outline-offset: 2px; border-color: var(--on-ink); }
   .contact select option { color: #15171C; background: #FFFFFF; }
+  .contact select option:disabled { color: #8A8F99; }
+  .contact .ask-hint { margin-top: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--on-ink-muted); }
+  .contact .ask-hint:empty { display: none; }
+  #qb-org { font-size: 1rem; }
   .contact .ask-note { margin-top: var(--s-2); min-height: 1.5em; font-size: 0.875rem; color: #FFFFFF; font-weight: 600; }
   .contact .ask-note:empty { margin-top: 0; }
   .ask-check { margin-top: var(--s-3); display: inline-flex; align-items: center; gap: var(--s-2); min-height: 2.75rem; font-weight: 700; cursor: pointer; }
@@ -1749,9 +1761,10 @@
         <h2 id="contact-h">과정을 고르셨다면, 문의를 보내 주세요</h2>
         <p>고르신 과정·기관·시간이 메일에 미리 채워집니다. 여기서 바로 바꿀 수도 있습니다.</p>
         <div class="ask-sel" id="ask-sel" tabindex="-1" role="group" aria-label="문의 내용: 과정, 기관, 시간">
-          <label class="ask-field"><span>과정</span><select id="ask-course"><option value="">미정</option><option value="vibe">바이브코딩으로 만드는 AI 서비스 MVP</option><option value="automation">생성형 AI 업무자동화 실무</option><option value="pm">PM · 서비스 기획 실무</option><option value="rag">LLM 챗봇 · RAG 개발</option><option value="startup">AI 창업 아이템 · MVP 사업화 코칭</option><option value="youth">청소년 AI 콘텐츠 · 디자인씽킹 특강</option></select></label>
+          <label class="ask-field ask-field-course"><span>과정</span><select id="ask-course"><option value="">미정 (상담 후 결정)</option><option value="vibe">바이브코딩 AI 서비스 MVP</option><option value="automation">생성형 AI 업무자동화</option><option value="pm">PM·서비스 기획 실무</option><option value="rag">LLM 챗봇·RAG 개발</option><option value="startup">AI 창업·MVP 코칭</option><option value="youth">청소년 AI 콘텐츠 특강</option></select></label>
           <label class="ask-field"><span>기관</span><select id="ask-org"><option value="">미선택</option><option value="company">기업</option><option value="public">공공기관</option><option value="school">학교·청소년</option></select></label>
-          <label class="ask-field"><span>시간</span><select id="ask-time"><option value="">미정</option><option value="60">60분</option><option value="120">120분</option><option value="180">180분</option><option value="long">장기 과정 (협의)</option></select></label>
+          <label class="ask-field"><span>시간</span><select id="ask-time" aria-describedby="ask-time-hint"><option value="">미정 (상담 후 결정)</option><option value="60">60분</option><option value="120">120분</option><option value="180">180분</option><option value="long">장기 과정 (협의)</option></select></label>
+          <p class="ask-hint" id="ask-time-hint"></p>
         </div>
         <p class="ask-note" id="ask-note" role="status" aria-live="polite"></p>
         <label class="ask-check"><input type="checkbox" id="ask-lesson" checked><span>상세 교안 함께 요청</span></label>
@@ -1982,7 +1995,7 @@
     }
 
     // Inquiry (section 7): one state - course, org, time, lesson request - feeds the selects, the mail and the copy text.
-    var ask = { course: '', org: '', time: '', lesson: true };
+    var ask = { course: '', org: '', time: '', lesson: true, autoTime: false };
     var selCourse = document.getElementById('ask-course'), selOrg = document.getElementById('ask-org'), selTime = document.getElementById('ask-time');
     var chkLesson = document.getElementById('ask-lesson'), askNote = document.getElementById('ask-note'), mail = document.getElementById('mail-ask');
     var BLANKS = ['기관명 / 담당자 연락처', '희망 일시 (복수 후보 가능)', '교육 대상과 예상 인원', '실습 환경 (노트북 지참, 인터넷 사용 가능 여부)'];
@@ -1995,20 +2008,32 @@
         '상세 교안 요청: ' + (ask.lesson ? '예' : '아니요'),
         ''].concat(BLANKS.map(function (b) { return b + ': '; })).join('\n');
     }
+    var timeHint = document.getElementById('ask-time-hint');
+    var TIME_OPTS = Array.prototype.slice.call(selTime.options).filter(function (o) { return o.value; });
     function renderAskOut() {
+      // A chosen course shows which lengths it runs; the others stay visible but cannot be picked here.
+      var ok = ask.course ? COURSE[ask.course].times : null;
+      TIME_OPTS.forEach(function (o) {
+        var off = !!ok && ok.indexOf(o.value) < 0;
+        o.disabled = off; o.textContent = TIME_LABEL[o.value] + (off ? ' · 이 과정은 미운영' : '');
+      });
+      timeHint.textContent = ok && ok.length < TIME_OPTS.length ? '고르신 과정은 ' + ok.map(function (t) { return TIME_LABEL[t]; }).join(', ') + '으로 진행합니다.' : '';
       selCourse.value = ask.course; selOrg.value = ask.org; selTime.value = ask.time; chkLesson.checked = ask.lesson;
       var subject = (ask.lesson ? '[강의·교안 요청] ' : '[강의 문의] ') + courseName(ask.course);
       mail.href = 'mailto:syseo0107@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(askText() + '\n');
     }
     // Newer choice wins: a course drops a time it does not run; a time drops a course that does not run it.
     function setCourse(c) {
+      if (ask.autoTime) { ask.time = ''; ask.autoTime = false; } // a time the page filled in goes with its course
       ask.course = c || ''; askNote.textContent = '';
-      if (!fits(ask.course, ask.time)) { askNote.textContent = '선택하신 과정은 ' + TIME_LABEL[ask.time] + ' 진행 여부를 확인해야 해 시간을 \'미정\'으로 바꿨습니다.'; ask.time = ''; }
+      if (!fits(ask.course, ask.time)) { askNote.textContent = '선택하신 과정은 ' + TIME_LABEL[ask.time] + '으로 운영하지 않아 시간을 \'미정\'으로 바꿨습니다.'; ask.time = ''; }
+      // A course that runs in only one way fills it in.
+      if (ask.course && !ask.time && COURSE[ask.course].times.length === 1) { ask.time = COURSE[ask.course].times[0]; ask.autoTime = true; }
       renderAskOut();
     }
     function setTime(t) {
-      ask.time = t || ''; askNote.textContent = '';
-      if (!fits(ask.course, ask.time)) { askNote.textContent = TIME_LABEL[ask.time] + '은 선택하신 과정의 기본 구성이 아니어서 과정을 \'미정\'으로 바꿨습니다. 과정을 다시 골라 주세요.'; ask.course = ''; }
+      ask.time = t || ''; ask.autoTime = false; askNote.textContent = '';
+      if (!fits(ask.course, ask.time)) { askNote.textContent = '앞서 고르신 ' + COURSE[ask.course].name + ' 과정은 ' + TIME_LABEL[ask.time] + '으로 운영하지 않아 과정을 \'미정\'으로 바꿨습니다. 과정을 다시 골라 주세요.'; ask.course = ''; }
       renderAskOut();
     }
     function renderAsk(org) { ask.org = org || ''; renderAskOut(); }
@@ -2028,7 +2053,7 @@
       if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       var c = a.getAttribute('data-ask-course'), t = a.getAttribute('data-ask-time');
-      if (c && t) { ask.course = c; ask.time = t; askNote.textContent = ''; renderAskOut(); }
+      if (c && t) { ask.course = c; ask.time = t; ask.autoTime = false; askNote.textContent = ''; renderAskOut(); }
       else if (c) setCourse(c);
       else if (t) setTime(t);
       if (a.hasAttribute('data-ask-lesson')) { ask.lesson = true; renderAskOut(); }
