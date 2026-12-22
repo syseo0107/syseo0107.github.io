@@ -8,8 +8,9 @@
       var label = btn.querySelector('span');
       var done = function () {
         btn.setAttribute('data-done', '');
+        var orig = btn.getAttribute('data-label') || '복사';
         if (label) label.textContent = '복사했어요';
-        setTimeout(function () { btn.removeAttribute('data-done'); if (label) label.textContent = '복사'; }, 1800);
+        setTimeout(function () { btn.removeAttribute('data-done'); if (label) label.textContent = orig; }, 1800);
       };
       var fallback = function () {
         var ta = document.createElement('textarea');
