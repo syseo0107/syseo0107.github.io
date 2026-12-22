@@ -1217,6 +1217,31 @@
   .contact .f-done-h { margin-top: 0; font-family: var(--font-display); font-size: 1.375rem; font-weight: 800; color: #FFFFFF; }
   .contact .f-done p { margin-top: 0; }
   @media print { .ask-form .f-submit, .f-consent { display: none; } }
+
+  /* 문의 폼: 필수 항목은 왼쪽, 부가 항목은 오른쪽 (모바일에서는 숨김) */
+  .contact--form .inner { max-width: none; }
+  .f-cols { display: grid; gap: var(--s-8); }
+  .f-main { display: grid; gap: var(--s-4); align-content: start; min-width: 0; }
+  .f-pair { display: grid; gap: var(--s-4); }
+  @media (min-width: 30rem) { .f-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .contact .ask-sel { margin-top: 0; padding: 0; border: 0; border-radius: var(--radius-sm); grid-template-columns: none; }
+  .contact .ask-sel.is-flash { box-shadow: 0 0 0 6px rgb(255 255 255 / .18); }
+  .f-main .ask-check { margin-top: 0; }
+  .f-side { display: grid; gap: var(--s-4); align-content: start; min-width: 0; padding: var(--s-6); border-radius: var(--radius); background: rgb(255 255 255 / .04); border: 1px solid rgb(255 255 255 / .12); }
+  .contact .f-side-h { margin-top: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--on-ink); }
+  .contact .f-side .opt { font-family: var(--font-body); }
+  @media (min-width: 64rem) { .f-cols { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s-10); } }
+  @media (min-width: 48rem) and (max-width: 63.99rem) { .f-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .f-side-h { grid-column: 1 / -1; } }
+  @media (max-width: 47.99rem) { .f-side { display: none; } }
+  .ask-form { gap: var(--s-6); }
+
+  .f-end { display: grid; gap: var(--s-5); align-content: start; min-width: 0; }
+  @media (min-width: 64rem) {
+    .f-cols { grid-template-areas: "main side" "end side"; grid-template-rows: auto 1fr; row-gap: var(--s-6); }
+    .f-main { grid-area: main; } .f-side { grid-area: side; align-self: start; } .f-end { grid-area: end; }
+  }
+  .f-main .ask-note:empty { display: none; }
+  .f-main .ask-note { min-height: 0; }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -1809,52 +1834,44 @@
         <input type="hidden" name="_next" value="https://uxdbea.com/?sent=1#contact">
         <div class="f-trap" aria-hidden="true"><label>이 칸은 비워 두세요<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 
-        <fieldset class="f-group">
-          <legend>1. 무엇을 문의하시나요</legend>
-            <div class="ask-sel" id="ask-sel" tabindex="-1" role="group" aria-label="문의 내용: 과정, 기관, 시간">
-              <label class="ask-field ask-field-course"><span>과정</span><select id="ask-course" name="과정"><option value="">미정 (상담 후 결정)</option><option value="vibe">바이브코딩 AI 서비스 MVP</option><option value="automation">생성형 AI 업무자동화</option><option value="pm">PM·서비스 기획 실무</option><option value="rag">LLM 챗봇·RAG 개발</option><option value="startup">AI 창업·MVP 코칭</option><option value="youth">청소년 AI 콘텐츠 특강</option></select></label>
-              <label class="ask-field"><span>기관</span><select id="ask-org" name="기관 유형"><option value="">미선택</option><option value="company">기업</option><option value="public">공공기관</option><option value="school">학교·청소년</option></select></label>
-              <label class="ask-field"><span>시간</span><select id="ask-time" name="교육 시간" aria-describedby="ask-time-hint"><option value="">미정 (상담 후 결정)</option><option value="60">60분</option><option value="120">120분</option><option value="180">180분</option><option value="long">장기 과정 (협의)</option></select></label>
-              <p class="ask-hint" id="ask-time-hint"></p>
-            </div>
-            <p class="ask-note" id="ask-note" role="status" aria-live="polite"></p>
-            <label class="ask-check"><input type="checkbox" id="ask-lesson" name="상세 교안 요청" value="예" checked><span>상세 교안 함께 요청</span></label>
-            <p class="ask-lesson-note">상세 교안을 요청하시면, 문의를 확인한 뒤 교육 대상과 시간에 맞춰 담당자분께 직접 보내드립니다.</p>
-        </fieldset>
-
-        <fieldset class="f-group">
-          <legend>2. 회신받으실 정보</legend>
-          <div class="f-grid">
+        <div class="f-cols">
+          <div class="f-main">
+            <div class="f-field ask-sel" id="ask-sel" tabindex="-1"><label for="ask-course">문의하실 과정</label><select id="ask-course" name="과정"><option value="">미정 (상담 후 결정)</option><option value="vibe">바이브코딩 AI 서비스 MVP</option><option value="automation">생성형 AI 업무자동화</option><option value="pm">PM·서비스 기획 실무</option><option value="rag">LLM 챗봇·RAG 개발</option><option value="startup">AI 창업·MVP 코칭</option><option value="youth">청소년 AI 콘텐츠 특강</option></select><p class="ask-note" id="ask-note" role="status" aria-live="polite"></p></div>
+            <div class="f-pair">
               <div class="f-field"><label for="f-orgname">기관명<b class="req" aria-hidden="true">*</b></label><input id="f-orgname" name="기관명" type="text" required aria-required="true" autocomplete="organization" aria-describedby="f-orgname-err"><p class="f-err" id="f-orgname-err"></p></div>
               <div class="f-field"><label for="f-name">담당자 성함<b class="req" aria-hidden="true">*</b></label><input id="f-name" name="담당자 성함" type="text" required aria-required="true" autocomplete="name" aria-describedby="f-name-err"><p class="f-err" id="f-name-err"></p></div>
-              <div class="f-field"><label for="f-email">이메일<b class="req" aria-hidden="true">*</b></label><input id="f-email" name="이메일" type="email" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="f-email-err f-email-hint"><p class="f-hint" id="f-email-hint">회신을 받으실 주소입니다. 오타가 없는지 확인해 주세요.</p><p class="f-err" id="f-email-err"></p></div>
-              <div class="f-field"><label for="f-phone">연락처<span class="opt">선택</span></label><input id="f-phone" name="연락처" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err"><p class="f-err" id="f-phone-err"></p></div>
+            </div>
+            <div class="f-field"><label for="f-email">이메일<b class="req" aria-hidden="true">*</b></label><input id="f-email" name="이메일" type="email" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="f-email-err f-email-hint"><p class="f-hint" id="f-email-hint">회신을 받으실 주소입니다.</p><p class="f-err" id="f-email-err"></p></div>
+            <div class="f-field"><label for="f-msg">문의 내용</label><textarea id="f-msg" name="문의 내용" rows="3" placeholder="교육 목적이나 궁금하신 점을 적어 주세요." aria-describedby="f-msg-err"></textarea><p class="f-err" id="f-msg-err"></p></div>
+            <label class="ask-check"><input type="checkbox" id="ask-lesson" name="상세 교안 요청" value="예" checked><span>상세 교안도 함께 받아 보기</span></label>
           </div>
-        </fieldset>
 
-        <fieldset class="f-group">
-          <legend>3. 일정과 대상</legend>
-          <div class="f-grid">
-              <div class="f-field"><label for="f-date">희망 일시<span class="opt">선택</span></label><input id="f-date" name="희망 일시" type="text" placeholder="예: 3월 둘째 주 화·목 오후" aria-describedby="f-date-err"><p class="f-err" id="f-date-err"></p></div>
-              <div class="f-field"><label for="f-aud">교육 대상과 인원<span class="opt">선택</span></label><input id="f-aud" name="교육 대상과 인원" type="text" placeholder="예: 신입사원 25명" aria-describedby="f-aud-err"><p class="f-err" id="f-aud-err"></p></div>
-            <div class="f-field f-wide"><label for="f-env">실습 환경<span class="opt">선택</span></label><input id="f-env" name="실습 환경" type="text" placeholder="예: 개인 노트북 지참, 와이파이 가능" aria-describedby="f-env-err"><p class="f-err" id="f-env-err"></p></div>
-            <div class="f-field f-wide"><label for="f-msg">더 알려 주실 내용<span class="opt">선택</span></label><textarea id="f-msg" name="문의 내용" rows="4" placeholder="교육 목적, 바라는 결과, 예산 기준 등" aria-describedby="f-msg-err"></textarea><p class="f-err" id="f-msg-err"></p></div>
+          <aside class="f-side" aria-labelledby="f-side-h">
+            <p class="f-side-h" id="f-side-h">더 알려 주시면 준비가 빨라집니다 <span class="opt">모두 선택</span></p>
+            <div class="f-field"><label for="ask-org">기관 유형</label><select id="ask-org" name="기관 유형"><option value="">미선택</option><option value="company">기업</option><option value="public">공공기관</option><option value="school">학교·청소년</option></select></div>
+            <div class="f-field"><label for="ask-time">교육 시간</label><select id="ask-time" name="교육 시간" aria-describedby="ask-time-hint"><option value="">미정 (상담 후 결정)</option><option value="60">60분</option><option value="120">120분</option><option value="180">180분</option><option value="long">장기 과정 (협의)</option></select><p class="ask-hint" id="ask-time-hint"></p></div>
+            <div class="f-field"><label for="f-date">희망 일시</label><input id="f-date" name="희망 일시" type="text" placeholder="예: 3월 둘째 주 화·목 오후" aria-describedby="f-date-err"><p class="f-err" id="f-date-err"></p></div>
+            <div class="f-field"><label for="f-aud">교육 대상과 인원</label><input id="f-aud" name="교육 대상과 인원" type="text" placeholder="예: 신입사원 25명" aria-describedby="f-aud-err"><p class="f-err" id="f-aud-err"></p></div>
+            <div class="f-field"><label for="f-env">실습 환경</label><input id="f-env" name="실습 환경" type="text" placeholder="예: 노트북 지참, 와이파이 가능" aria-describedby="f-env-err"><p class="f-err" id="f-env-err"></p></div>
+            <div class="f-field"><label for="f-phone">연락처</label><input id="f-phone" name="연락처" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err"><p class="f-err" id="f-phone-err"></p></div>
+          </aside>
+          <div class="f-end">
+          <div class="f-consent">
+            <label class="ask-check"><input type="checkbox" id="f-agree" required aria-required="true" aria-describedby="f-agree-info f-agree-err"><span>개인정보 수집·이용에 동의합니다<b class="req" aria-hidden="true">*</b></span></label>
+            <p class="f-hint" id="f-agree-info">수집 항목: 기관명, 담당자 성함, 이메일, 연락처 · 목적: 강의 문의 회신 · 보관: 회신과 강의 진행에 필요한 기간이 끝나면 파기</p>
+            <p class="f-err" id="f-agree-err"></p>
           </div>
-        </fieldset>
 
-        <div class="f-consent">
-          <label class="ask-check"><input type="checkbox" id="f-agree" required aria-required="true" aria-describedby="f-agree-info f-agree-err"><span>개인정보 수집·이용에 동의합니다<b class="req" aria-hidden="true">*</b></span></label>
-          <p class="f-hint" id="f-agree-info">수집 항목: 기관명, 담당자 성함, 이메일, 연락처 · 목적: 강의 문의 회신 · 보관: 회신과 강의 진행에 필요한 기간이 끝나면 파기</p>
-          <p class="f-err" id="f-agree-err"></p>
+          <div class="f-submit">
+            <button type="submit" class="btn f-send" id="f-send">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              <span>문의하기</span>
+            </button>
+            <p class="f-status" id="f-status" role="status" aria-live="polite"></p>
+          </div>
+          </div>
         </div>
 
-        <div class="f-submit">
-          <button type="submit" class="btn f-send" id="f-send">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-            <span>문의하기</span>
-          </button>
-          <p class="f-status" id="f-status" role="status" aria-live="polite"></p>
-        </div>
       </form>
       <div class="f-done" id="f-done" tabindex="-1" hidden>
         <p class="f-done-h">문의를 보냈습니다</p>
@@ -2109,7 +2126,7 @@
     var contactSec = document.getElementById('contact'), askSel = document.getElementById('ask-sel'), reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)'), flashT;
     function goAsk() {
       contactSec.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-      try { askSel.focus({ preventScroll: true }); } catch (e) { askSel.focus(); }
+      try { selCourse.focus({ preventScroll: true }); } catch (e) { selCourse.focus(); }
       askSel.classList.add('is-flash'); clearTimeout(flashT); flashT = setTimeout(function () { askSel.classList.remove('is-flash'); }, 1600);
     }
     document.addEventListener('click', function (e) {
@@ -2177,6 +2194,7 @@
         var parts = v.split('@'), dom = parts[1].toLowerCase();
         if (TYPO[dom]) return setErr(input, '혹시 ' + parts[0] + '@' + TYPO[dom] + ' 아닌가요?', parts[0] + '@' + TYPO[dom]);
       }
+      if (input.id === 'f-phone' && !input.offsetParent) return setErr(input, ''); // hidden on phones: never block sending
       if (input.id === 'f-phone' && v && !/^[0-9+()\-\s]{8,20}$/.test(v)) return setErr(input, '연락처는 숫자와 - 로 적어 주세요. 예: 010-1234-5678');
       return setErr(input, '');
     }
