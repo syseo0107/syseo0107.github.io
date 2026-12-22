@@ -1926,7 +1926,7 @@
         <p>이 페이지에서 바로 보내실 수 있습니다. 적어 주신 이메일로 회신드립니다.</p>
         <p class="contact-fit">특강 최소 2시간 · 2시간 특강 1회도 강사료 30만원 이상 · 실습 중심 회차 단위로 진행합니다. <a href="#fit">진행 기준</a></p>
       </div>
-      <form class="ask-form" id="ask-form" action="https://formsubmit.co/syseo0107@gmail.com" method="POST" novalidate>
+      <form class="ask-form" id="ask-form" action="https://formsubmit.co/syseo@uxdbea.com" method="POST" novalidate>
         <input type="hidden" name="_subject" id="f-subject" value="[강의·교안 요청] 과정 미정">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -2334,7 +2334,7 @@
       var email = document.getElementById('f-email').value.trim();
       // Give up after 30 s so the button never stays on '보내는 중…'.
       var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
-      fetch('https://formsubmit.co/ajax/syseo0107@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload()), signal: ctl ? ctl.signal : undefined })
+      fetch('https://formsubmit.co/ajax/syseo@uxdbea.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload()), signal: ctl ? ctl.signal : undefined })
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, j: j }; }); })
         .then(function (r) {
           if (r.ok && String(r.j.success) === 'true') {
