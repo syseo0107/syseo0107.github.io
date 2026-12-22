@@ -1134,6 +1134,36 @@
     .course h4, .combo-title, .tp-item-title, .lc-title { font-size: 1.0625rem; }
   }
   @media print { .quickbar, .org-pick, .filters, .timeplan, .match { display: none !important; } }
+
+  /* 과정별 상단 문의 버튼과 문의 상태 (홈 리뉴얼안 3차) */
+  .course-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s-2) var(--s-4); }
+  .course-head h4 { flex: 1 1 13rem; min-width: 0; }
+  .course-head .ask-btn { flex: none; }
+  @media (max-width: 47.99rem) { .course-head { flex-direction: column; align-items: stretch; } .course-head h4 { flex: none; } .course-head .ask-btn { align-self: flex-start; } }
+  .combo-acts, .tp-ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+  .combo .combo-acts { margin-top: auto; padding-top: var(--s-3); }
+  .combo .combo-acts .lesson-go { margin-top: 0; padding-top: 0; }
+  .tp-ask { margin-top: var(--s-2); }
+  .lesson-req { margin-top: var(--s-10); padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--radius); background: var(--band); display: grid; gap: var(--s-4); justify-items: start; }
+  .lesson-req p { max-width: 40rem; }
+  .ask-sel { margin-top: var(--s-6); display: grid; gap: var(--s-3); padding: var(--s-4); border: 1px solid rgb(255 255 255 / .18); border-radius: var(--radius); transition: box-shadow 600ms var(--ease-out), border-color 600ms var(--ease-out); }
+  @media (min-width: 48rem) { .ask-sel { grid-template-columns: 1.4fr 1fr 1fr; } }
+  .ask-sel.is-flash { border-color: var(--on-ink); box-shadow: 0 0 0 4px rgb(255 255 255 / .22); }
+  .ask-sel:focus { outline: none; }
+  .ask-sel:focus-visible { outline: 2px solid var(--on-ink); outline-offset: 3px; }
+  .ask-field { display: grid; gap: var(--s-1); min-width: 0; }
+  .ask-field span { font-size: 0.8125rem; font-weight: 700; color: var(--on-ink-muted); }
+  .contact select { width: 100%; min-height: 2.75rem; padding: 0 var(--s-3); border: 1px solid var(--on-ink-muted); border-radius: var(--radius-sm); background: transparent; color: var(--on-ink); font: inherit; font-size: 0.9375rem; color-scheme: dark; text-overflow: ellipsis; }
+  .contact select option { color: #15171C; background: #FFFFFF; }
+  .contact .ask-note { margin-top: var(--s-2); min-height: 1.5em; font-size: 0.875rem; color: #FFFFFF; font-weight: 600; }
+  .contact .ask-note:empty { margin-top: 0; }
+  .ask-check { margin-top: var(--s-3); display: inline-flex; align-items: center; gap: var(--s-2); min-height: 2.75rem; font-weight: 700; cursor: pointer; }
+  .ask-check input { width: 1.25rem; height: 1.25rem; accent-color: var(--on-ink); }
+  .contact .ask-lesson-note { margin-top: 0; font-size: 0.875rem; }
+  .contact .ask-more-h { margin-top: var(--s-6); font-size: 0.875rem; font-weight: 700; color: var(--on-ink); }
+  .contact .ask-more-h + .ask { margin-top: var(--s-2); }
+  .contact .send-note, .contact .send-fallback { margin-top: 0; font-size: 0.8125rem; line-height: 1.55; }
+  @media print { .lesson-req .btn, .ask-btn, .tp-ask { display: none; } }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -1187,13 +1217,13 @@
     <div class="wrap sec">
       <div class="sec-head">
         <h2 id="courses-h">교육 과정</h2>
-        <p>과정 6개를 주제나 시간으로 골라 보세요. 카드마다 실제 교안을 바로 여실 수 있습니다.</p>
+        <p>과정 6개를 주제나 시간으로 골라 보세요. 카드마다 바로 문의하거나 실제 교안을 여실 수 있습니다.</p>
       </div>
       <div>
         <h3 class="sub-h2" id="by-topic">주제로 고르기</h3>
         <div class="courses">
         <article class="course">
-          <h4>바이브코딩으로 만드는 AI 서비스 MVP</h4>
+          <div class="course-head"><h4>바이브코딩으로 만드는 AI 서비스 MVP</h4><a class="btn btn-primary btn-sm ask-btn" href="#contact" data-ask-course="vibe" aria-label="이 과정 문의하기: 바이브코딩으로 만드는 AI 서비스 MVP">이 과정 문의하기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           <p class="course-sum">Cursor·Claude Code로 아이디어를 기획하고 직접 만들어 배포합니다. 코딩 경험이 없어도 따라올 수 있게 기획부터 시작합니다.</p>
           <dl class="course-meta">
             <div><dt>대상</dt><dd>취업준비생, 비전공자, 예비창업자</dd></div>
@@ -1202,13 +1232,13 @@
           </dl>
           <p class="lg-label"><b>교안</b> 「따라 만들기」 · 비개발자 3시간 과정 2교시</p>
           <div class="lesson-go">
-            <a class="btn btn-primary btn-sm" href="/lessons/vibe-coding/">교안 바로보기<span class="sr-only">: 바이브코딩 활용</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost btn-sm" href="/lessons/vibe-coding/">교안 바로보기<span class="sr-only">: 바이브코딩 활용</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <span class="tags"><span class="tag tag-org">기업</span><span class="tag">바이브코딩</span></span>
           </div>
           <p class="course-extra"><a class="inline-link" href="/cases/supermarket-ai-helper/">사례: 동네 슈퍼 AI 발주 도우미</a><a class="inline-link" href="/cases/supermarket-ai-helper/demo/">개선판 대시보드</a></p>
         </article>
         <article class="course">
-          <h4>생성형 AI 업무자동화 실무</h4>
+          <div class="course-head"><h4>생성형 AI 업무자동화 실무</h4><a class="btn btn-primary btn-sm ask-btn" href="#contact" data-ask-course="automation" aria-label="이 과정 문의하기: 생성형 AI 업무자동화 실무">이 과정 문의하기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           <p class="course-sum">ChatGPT 등 생성형 AI로 문서 작성, 데이터 정리, Excel·PPT 작업을 자동화하고 각자의 업무 프로세스를 개선합니다.</p>
           <dl class="course-meta">
             <div><dt>대상</dt><dd>직장인, 예비창업자, 공공기관·지역 공동체</dd></div>
@@ -1217,12 +1247,12 @@
           </dl>
           <p class="lg-label"><b>교안</b> 「회의록을 보고서로」 · 3시간 특강 2교시</p>
           <div class="lesson-go">
-            <a class="btn btn-primary btn-sm" href="/lessons/ai-automation/">교안 바로보기<span class="sr-only">: 생성형 AI 업무자동화</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost btn-sm" href="/lessons/ai-automation/">교안 바로보기<span class="sr-only">: 생성형 AI 업무자동화</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <span class="tags"><span class="tag tag-org">기업</span><span class="tag tag-org">공공기관</span><span class="tag">업무자동화</span></span>
           </div>
         </article>
         <article class="course">
-          <h4>PM · 서비스 기획 실무</h4>
+          <div class="course-head"><h4>PM · 서비스 기획 실무</h4><a class="btn btn-primary btn-sm ask-btn" href="#contact" data-ask-course="pm" aria-label="이 과정 문의하기: PM · 서비스 기획 실무">이 과정 문의하기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           <p class="course-sum">요구사항 분석, PRD 작성, SQL 데이터 분석까지 PM·기획 직무에 필요한 실무를 프로젝트로 익힙니다.</p>
           <dl class="course-meta">
             <div><dt>대상</dt><dd>PM·서비스 기획 직무 취업준비생, 주니어 기획자</dd></div>
@@ -1231,12 +1261,12 @@
           </dl>
           <p class="lg-label"><b>교안</b> 「SQL로 근거 찾고 PRD 완성」 · 4시간 모듈 3교시</p>
           <div class="lesson-go">
-            <a class="btn btn-primary btn-sm" href="/lessons/pm-prd/">교안 바로보기<span class="sr-only">: 데이터로 근거를 대는 PRD 쓰기</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost btn-sm" href="/lessons/pm-prd/">교안 바로보기<span class="sr-only">: 데이터로 근거를 대는 PRD 쓰기</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <span class="tags"><span class="tag tag-org">기업</span><span class="tag">PM·기획</span></span>
           </div>
         </article>
         <article class="course">
-          <h4>LLM 챗봇 · RAG 개발</h4>
+          <div class="course-head"><h4>LLM 챗봇 · RAG 개발</h4><a class="btn btn-primary btn-sm ask-btn" href="#contact" data-ask-course="rag" aria-label="이 과정 문의하기: LLM 챗봇 · RAG 개발">이 과정 문의하기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           <p class="course-sum">ChatGPT API와 LangChain으로 대화 시나리오를 설계하고, 문서 검색 기반(RAG) 챗봇을 직접 구현합니다.</p>
           <dl class="course-meta">
             <div><dt>대상</dt><dd>직장인, 개발 입문자, AI 서비스 기획자</dd></div>
@@ -1245,13 +1275,13 @@
           </dl>
           <p class="lg-label"><b>교안</b> 「문서를 넣고 검색되게 만들기」 · 4회 스터디 2회차</p>
           <div class="lesson-go">
-            <a class="btn btn-primary btn-sm" href="/lessons/rag-chatbot/">교안 바로보기<span class="sr-only">: 사내 문서로 답하는 RAG 챗봇</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost btn-sm" href="/lessons/rag-chatbot/">교안 바로보기<span class="sr-only">: 사내 문서로 답하는 RAG 챗봇</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <span class="tags"><span class="tag tag-org">기업</span><span class="tag">챗봇·RAG</span></span>
           </div>
           <p class="course-extra"><a class="inline-link" href="/lessons/multi-agent/">교안: LangGraph 멀티 에이전트 · 120분 시연</a></p>
         </article>
         <article class="course">
-          <h4>AI 창업 아이템 · MVP 사업화 코칭</h4>
+          <div class="course-head"><h4>AI 창업 아이템 · MVP 사업화 코칭</h4><a class="btn btn-primary btn-sm ask-btn" href="#contact" data-ask-course="startup" aria-label="이 과정 문의하기: AI 창업 아이템 · MVP 사업화 코칭">이 과정 문의하기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           <p class="course-sum">AI 창업 아이템을 발굴하고 BMC, MVP 기획, IR 피치덱까지 사업화 흐름을 멘토링합니다.</p>
           <dl class="course-meta">
             <div><dt>대상</dt><dd>예비창업자, 창업 동아리, 사내 신사업 팀</dd></div>
@@ -1260,13 +1290,13 @@
           </dl>
           <p class="lg-label"><b>교안</b> 「가설을 세우고 MVP로 검증 계획 짜기」 · 3시간 특강 2교시</p>
           <div class="lesson-go">
-            <a class="btn btn-primary btn-sm" href="/lessons/ai-startup/">교안 바로보기<span class="sr-only">: AI 창업 아이템 검증하기</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost btn-sm" href="/lessons/ai-startup/">교안 바로보기<span class="sr-only">: AI 창업 아이템 검증하기</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <span class="tags"><span class="tag tag-org">기업</span><span class="tag tag-org">공공기관</span><span class="tag tag-org">학교·청소년</span><span class="tag">AI 창업</span></span>
           </div>
           <p class="course-extra"><a class="inline-link" href="/cases/supermarket-ai-helper/">사례: 공공 AI 공모전 출품작</a><a class="inline-link" href="/cases/supermarket-ai-helper/demo/">개선판 대시보드</a></p>
         </article>
         <article class="course">
-          <h4>청소년 AI 콘텐츠 · 디자인씽킹 특강</h4>
+          <div class="course-head"><h4>청소년 AI 콘텐츠 · 디자인씽킹 특강</h4><a class="btn btn-primary btn-sm ask-btn" href="#contact" data-ask-course="youth" aria-label="이 과정 문의하기: 청소년 AI 콘텐츠 · 디자인씽킹 특강">이 과정 문의하기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           <p class="course-sum">생성형 AI로 영상을 기획·제작하고, 디자인씽킹으로 문제를 정의해 AI 프로젝트 아이디어를 만듭니다.</p>
           <dl class="course-meta">
             <div><dt>대상</dt><dd>중·고등학생, 특성화고, AI 활용 진로교육·진로 체험 프로그램</dd></div>
@@ -1275,7 +1305,7 @@
           </dl>
           <p class="lg-label"><b>교안</b> 「우리 학교 문제를 AI 영상으로」 · 120분 특강 전체</p>
           <div class="lesson-go">
-            <a class="btn btn-primary btn-sm" href="/lessons/youth-ai-video/">교안 바로보기<span class="sr-only">: 우리 학교 문제를 AI 영상으로</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost btn-sm" href="/lessons/youth-ai-video/">교안 바로보기<span class="sr-only">: 우리 학교 문제를 AI 영상으로</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <span class="tags"><span class="tag tag-org">학교·청소년</span><span class="tag">청소년 AI</span></span>
           </div>
           <p class="course-extra"><a class="inline-link" href="/ai-career-education/">AI 활용 진로교육 출강 안내</a></p>
@@ -1525,6 +1555,10 @@
         </li>
         </ul>
         <p class="sr-only" id="library-status" role="status" aria-live="polite"></p>
+        <div class="lesson-req">
+          <p>상세 교안을 요청하시면, 문의를 확인한 뒤 교육 대상과 시간에 맞춰 담당자분께 직접 보내드립니다.</p>
+          <a class="btn btn-primary" href="#contact" data-ask-lesson>상세 교안 요청하기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
@@ -1712,25 +1746,34 @@
   <section id="contact" class="contact" aria-labelledby="contact-h">
     <div class="wrap inner">
       <div>
-        <h2 id="contact-h">교안을 보셨다면, 일정을 알려 주세요</h2>
-        <p>첫 문의 메일에 아래 항목을 적어 주시면 일정과 주제를 검토하는 데 필요한 정보가 한 번에 전달됩니다.</p>
+        <h2 id="contact-h">과정을 고르셨다면, 문의를 보내 주세요</h2>
+        <p>고르신 과정·기관·시간이 메일에 미리 채워집니다. 여기서 바로 바꿀 수도 있습니다.</p>
+        <div class="ask-sel" id="ask-sel" tabindex="-1" role="group" aria-label="문의 내용: 과정, 기관, 시간">
+          <label class="ask-field"><span>과정</span><select id="ask-course"><option value="">미정</option><option value="vibe">바이브코딩으로 만드는 AI 서비스 MVP</option><option value="automation">생성형 AI 업무자동화 실무</option><option value="pm">PM · 서비스 기획 실무</option><option value="rag">LLM 챗봇 · RAG 개발</option><option value="startup">AI 창업 아이템 · MVP 사업화 코칭</option><option value="youth">청소년 AI 콘텐츠 · 디자인씽킹 특강</option></select></label>
+          <label class="ask-field"><span>기관</span><select id="ask-org"><option value="">미선택</option><option value="company">기업</option><option value="public">공공기관</option><option value="school">학교·청소년</option></select></label>
+          <label class="ask-field"><span>시간</span><select id="ask-time"><option value="">미정</option><option value="60">60분</option><option value="120">120분</option><option value="180">180분</option><option value="long">장기 과정 (협의)</option></select></label>
+        </div>
+        <p class="ask-note" id="ask-note" role="status" aria-live="polite"></p>
+        <label class="ask-check"><input type="checkbox" id="ask-lesson" checked><span>상세 교안 함께 요청</span></label>
+        <p class="ask-lesson-note">상세 교안을 요청하시면, 문의를 확인한 뒤 교육 대상과 시간에 맞춰 담당자분께 직접 보내드립니다.</p>
+        <p class="ask-more-h">메일에 함께 적어 주세요</p>
         <ul class="ask" id="ask-list">
           <li>기관명 / 담당자 연락처</li>
-          <li data-ask="org">기관 유형 (기업 / 공공기관 / 학교·청소년)</li>
           <li>희망 일시 (복수 후보 가능)</li>
           <li>교육 대상과 예상 인원</li>
-          <li>교육 시간 (60분 / 120분 / 180분 / 기타)</li>
-          <li>희망 주제 또는 보신 교안명</li>
-          <li>실습 환경 (수강생 노트북 지참 여부, 인터넷 사용 가능 여부)</li>
+          <li>실습 환경 (노트북 지참, 인터넷 사용 가능 여부)</li>
         </ul>
       </div>
       <div class="contact-actions">
-        <a class="btn mail" id="mail-ask" href="mailto:syseo0107@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D&amp;body=%EA%B8%B0%EA%B4%80%EB%AA%85%20/%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%EA%B8%B0%EA%B4%80%20%EC%9C%A0%ED%98%95%20%28%EA%B8%B0%EC%97%85%20/%20%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%20/%20%ED%95%99%EA%B5%90%C2%B7%EC%B2%AD%EC%86%8C%EB%85%84%29%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%8B%9C%20%28%EB%B3%B5%EC%88%98%20%ED%9B%84%EB%B3%B4%20%EA%B0%80%EB%8A%A5%29%3A%20%0A%EA%B5%90%EC%9C%A1%20%EB%8C%80%EC%83%81%EA%B3%BC%20%EC%98%88%EC%83%81%20%EC%9D%B8%EC%9B%90%3A%20%0A%EA%B5%90%EC%9C%A1%20%EC%8B%9C%EA%B0%84%20%2860%EB%B6%84%20/%20120%EB%B6%84%20/%20180%EB%B6%84%20/%20%EA%B8%B0%ED%83%80%29%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%A3%BC%EC%A0%9C%20%EB%98%90%EB%8A%94%20%EB%B3%B4%EC%8B%A0%20%EA%B5%90%EC%95%88%EB%AA%85%3A%20%0A%EC%8B%A4%EC%8A%B5%20%ED%99%98%EA%B2%BD%20%28%EC%88%98%EA%B0%95%EC%83%9D%20%EB%85%B8%ED%8A%B8%EB%B6%81%20%EC%A7%80%EC%B0%B8%20%EC%97%AC%EB%B6%80%2C%20%EC%9D%B8%ED%84%B0%EB%84%B7%20%EC%82%AC%EC%9A%A9%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%29%3A%20%0A">
+        <a class="btn mail" id="mail-ask" href="mailto:syseo0107@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%C2%B7%EA%B5%90%EC%95%88%20%EC%9A%94%EC%B2%AD%5D%20%EA%B3%BC%EC%A0%95%20%EB%AF%B8%EC%A0%95&amp;body=%EA%B3%BC%EC%A0%95%3A%20%EB%AF%B8%EC%A0%95%0A%EA%B8%B0%EA%B4%80%20%EC%9C%A0%ED%98%95%3A%20%EC%A7%81%EC%A0%91%20%EC%A0%81%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%0A%EA%B5%90%EC%9C%A1%20%EC%8B%9C%EA%B0%84%3A%20%EB%AF%B8%EC%A0%95%0A%EC%83%81%EC%84%B8%20%EA%B5%90%EC%95%88%20%EC%9A%94%EC%B2%AD%3A%20%EC%98%88%0A%0A%EA%B8%B0%EA%B4%80%EB%AA%85%20%2F%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%8B%9C%20%28%EB%B3%B5%EC%88%98%20%ED%9B%84%EB%B3%B4%20%EA%B0%80%EB%8A%A5%29%3A%20%0A%EA%B5%90%EC%9C%A1%20%EB%8C%80%EC%83%81%EA%B3%BC%20%EC%98%88%EC%83%81%20%EC%9D%B8%EC%9B%90%3A%20%0A%EC%8B%A4%EC%8A%B5%20%ED%99%98%EA%B2%BD%20%28%EB%85%B8%ED%8A%B8%EB%B6%81%20%EC%A7%80%EC%B0%B8%2C%20%EC%9D%B8%ED%84%B0%EB%84%B7%20%EC%82%AC%EC%9A%A9%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%29%3A%20%0A">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           문의 메일 보내기
         </a>
+        <p class="send-note">메일 앱이 열리면 내용을 확인하신 뒤 직접 보내 주세요.</p>
         <button type="button" class="btn btn-line" id="copy-ask">문의 항목 복사하기</button>
-        <p class="contact-mail">syseo0107@gmail.com</p>
+        <button type="button" class="btn btn-line" id="copy-mail">이메일 주소 복사</button>
+        <p class="contact-mail" id="mail-addr">syseo0107@gmail.com</p>
+        <p class="send-fallback">메일 앱이 열리지 않으면 ① 문의 항목 복사 → ② 사용하시는 메일에서 위 주소로 보내기</p>
         <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -1752,7 +1795,7 @@
       </select>
     </label>
     <a class="btn btn-primary qb-rep" id="qb-rep" href="#courses" hidden>대표 교안 <span class="qb-long">바로보기</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="btn btn-ghost qb-ask" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="qb-ask-t">강의 문의하기</span></a>
+    <a class="btn btn-ghost qb-ask" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="qb-ask-t">강의·교안 문의하기</span></a>
   </div>
 </div>
 
@@ -1798,12 +1841,12 @@
     var LABEL = { company: '기업', public: '공공기관', school: '학교·청소년' };
     // Every lesson link the script draws comes from this one table.
     var L = {
-      automation: { url: '/lessons/ai-automation/', title: '생성형 AI 업무자동화', unit: '2교시 「회의록을 보고서로」 교안', fmt: '3시간 특강', min: 180, course: '업무자동화', orgs: ['company', 'public'] },
-      vibe: { url: '/lessons/vibe-coding/', title: '바이브코딩 활용', unit: '2교시 「따라 만들기」 교안', fmt: '3시간 과정', min: 180, course: '바이브코딩', orgs: ['company'] },
-      startup: { url: '/lessons/ai-startup/', title: 'AI 창업 아이템 검증하기', unit: '2교시 「가설을 세우고 MVP로 검증 계획 짜기」 교안', fmt: '3시간 특강', min: 180, course: 'AI 창업', orgs: ['company', 'public', 'school'] },
-      youth: { url: '/lessons/youth-ai-video/', title: '우리 학교 문제를 AI 영상으로', unit: '120분 특강 전체 교안', fmt: '120분 특강', min: 120, course: '청소년 AI', orgs: ['school'] },
-      agent: { url: '/lessons/multi-agent/', title: 'Claude Code로 만드는 LangGraph 멀티 에이전트', unit: '강사 시연형 교안', fmt: '120분 시연', min: 120, course: '챗봇·RAG', orgs: ['company'] },
-      caseStudy: { url: '/cases/supermarket-ai-helper/', title: '동네 슈퍼 AI 발주 도우미', unit: '기획부터 웹 프로토타입까지, 4회 실습 과정 구성', fmt: '교육 사례', course: 'AI 창업', orgs: ['public'], isCase: true }
+      automation: { ask: 'automation', url: '/lessons/ai-automation/', title: '생성형 AI 업무자동화', unit: '2교시 「회의록을 보고서로」 교안', fmt: '3시간 특강', min: 180, course: '업무자동화', orgs: ['company', 'public'] },
+      vibe: { ask: 'vibe', url: '/lessons/vibe-coding/', title: '바이브코딩 활용', unit: '2교시 「따라 만들기」 교안', fmt: '3시간 과정', min: 180, course: '바이브코딩', orgs: ['company'] },
+      startup: { ask: 'startup', url: '/lessons/ai-startup/', title: 'AI 창업 아이템 검증하기', unit: '2교시 「가설을 세우고 MVP로 검증 계획 짜기」 교안', fmt: '3시간 특강', min: 180, course: 'AI 창업', orgs: ['company', 'public', 'school'] },
+      youth: { ask: 'youth', url: '/lessons/youth-ai-video/', title: '우리 학교 문제를 AI 영상으로', unit: '120분 특강 전체 교안', fmt: '120분 특강', min: 120, course: '청소년 AI', orgs: ['school'] },
+      agent: { ask: 'rag', url: '/lessons/multi-agent/', title: 'Claude Code로 만드는 LangGraph 멀티 에이전트', unit: '강사 시연형 교안', fmt: '120분 시연', min: 120, course: '챗봇·RAG', orgs: ['company'] },
+      caseStudy: { ask: 'startup', url: '/cases/supermarket-ai-helper/', title: '동네 슈퍼 AI 발주 도우미', unit: '기획부터 웹 프로토타입까지, 4회 실습 과정 구성', fmt: '교육 사례', course: 'AI 창업', orgs: ['public'], isCase: true }
     };
     // First pick of each org is its representative lesson (quick bar).
     var PANEL = {
@@ -1812,6 +1855,17 @@
       school: { hook: '학생이 AI로 직접 만들어 보는 수업', picks: [['youth', '중·고등학생'], ['startup', '창업 동아리']] }
     };
     var TIME_ORDER = ['automation', 'vibe', 'startup', 'youth', 'agent'];
+    // Courses for the inquiry. Times come from each card: 60·120·180-minute talks where the card lists them,
+    // otherwise the length of its sample lesson; 'long' is a multi-day course arranged case by case.
+    var COURSE = {
+      vibe: { name: '바이브코딩으로 만드는 AI 서비스 MVP', times: ['180', 'long'] },
+      automation: { name: '생성형 AI 업무자동화 실무', times: ['60', '120', '180', 'long'] },
+      pm: { name: 'PM · 서비스 기획 실무', times: ['long'] },
+      rag: { name: 'LLM 챗봇 · RAG 개발', times: ['120', 'long'] },
+      startup: { name: 'AI 창업 아이템 · MVP 사업화 코칭', times: ['60', '120', '180', 'long'] },
+      youth: { name: '청소년 AI 콘텐츠 · 디자인씽킹 특강', times: ['60', '120', '180', 'long'] }
+    };
+    var TIME_LABEL = { '60': '60분', '120': '120분', '180': '180분', long: '장기 과정 (협의)' };
     var NS = 'http://www.w3.org/2000/svg';
 
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -1821,7 +1875,7 @@
       p.setAttribute('d', 'M5 12h14M13 6l6 6-6 6'); s.appendChild(p); return s;
     }
     function lessonGo(id, org) {
-      var ls = L[id], box = el('div', 'lesson-go'), a = el('a', 'btn btn-primary btn-sm', ls.isCase ? '사례 바로보기' : '교안 바로보기'), tags = el('span', 'tags');
+      var ls = L[id], box = el('div', 'lesson-go'), a = el('a', 'btn btn-ghost btn-sm', ls.isCase ? '사례 바로보기' : '교안 바로보기'), tags = el('span', 'tags');
       a.href = ls.url;
       a.appendChild(el('span', 'sr-only', ': ' + ls.title));
       a.appendChild(arrow());
@@ -1829,6 +1883,15 @@
       tags.appendChild(el('span', 'tag', ls.course));
       box.appendChild(a); box.appendChild(tags);
       return box;
+    }
+
+    // Inquiry buttons drawn by the script. They are links to #contact, so they still work without the script's state.
+    function askBtn(text, label, data) {
+      var a = el('a', 'btn btn-primary btn-sm ask-btn', text);
+      a.href = '#contact'; a.setAttribute('aria-label', label);
+      Object.keys(data).forEach(function (k) { a.setAttribute('data-ask-' + k, data[k]); });
+      a.appendChild(arrow());
+      return a;
     }
 
     // Section 2: the panel under the picker.
@@ -1843,7 +1906,12 @@
       p.picks.forEach(function (pk) {
         var ls = L[pk[0]], li = el('li', 'combo'), meta = el('p', 'combo-meta');
         meta.appendChild(el('b', null, ls.fmt)); meta.appendChild(document.createTextNode(' · ' + pk[1]));
-        li.appendChild(meta); li.appendChild(el('p', 'combo-title', ls.title)); li.appendChild(el('p', 'combo-unit', ls.unit)); li.appendChild(lessonGo(pk[0], org));
+        li.appendChild(meta); li.appendChild(el('p', 'combo-title', ls.title)); li.appendChild(el('p', 'combo-unit', ls.unit));
+        var acts = el('div', 'combo-acts'), data = { course: ls.ask };
+        if (ls.min && !ls.isCase) data.time = String(ls.min);
+        acts.appendChild(askBtn('이 과정 문의하기', '이 과정 문의하기: ' + COURSE[ls.ask].name + (data.time ? ' · ' + data.time + '분' : ''), data));
+        acts.appendChild(lessonGo(pk[0], org));
+        li.appendChild(acts);
         ol.appendChild(li);
       });
       ask.href = '#contact'; more.appendChild(ask);
@@ -1867,6 +1935,9 @@
           it.appendChild(el('p', 'tp-item-title', ls.title)); it.appendChild(el('p', 'tp-item-sub', ls.fmt + ' · ' + ls.unit)); it.appendChild(lessonGo(id, org));
           ul.appendChild(it);
         });
+        var ask = el('div', 'tp-ask');
+        ask.appendChild(askBtn('이 시간으로 문의하기', '이 시간으로 문의하기: ' + m + '분', { time: String(m) }));
+        dur.appendChild(ask);
         row.appendChild(dur); row.appendChild(ul); tpRows.appendChild(row);
       });
       tpFor.appendChild(el('span', 'tag tag-org', LABEL[org])); tpFor.appendChild(document.createTextNode('기준 시간 구성'));
@@ -1910,18 +1981,59 @@
       io.observe(hero); io.observe(contact);
     }
 
-    // Inquiry: the org line is filled in, and the mail carries the same lines.
-    var askOrg = document.querySelector('#ask-list [data-ask="org"]'), mail = document.getElementById('mail-ask');
+    // Inquiry (section 7): one state - course, org, time, lesson request - feeds the selects, the mail and the copy text.
+    var ask = { course: '', org: '', time: '', lesson: true };
+    var selCourse = document.getElementById('ask-course'), selOrg = document.getElementById('ask-org'), selTime = document.getElementById('ask-time');
+    var chkLesson = document.getElementById('ask-lesson'), askNote = document.getElementById('ask-note'), mail = document.getElementById('mail-ask');
+    var BLANKS = ['기관명 / 담당자 연락처', '희망 일시 (복수 후보 가능)', '교육 대상과 예상 인원', '실습 환경 (노트북 지참, 인터넷 사용 가능 여부)'];
+    function fits(c, t) { return !c || !t || COURSE[c].times.indexOf(t) > -1; }
+    function courseName(c) { return c ? COURSE[c].name : '과정 미정'; }
     function askText() {
-      return Array.prototype.map.call(document.querySelectorAll('#ask-list li'), function (li) {
-        return li.hasAttribute('data-filled') ? li.textContent.trim() : li.textContent.trim() + ': ';
-      }).join('\n');
+      return ['과정: ' + (ask.course ? COURSE[ask.course].name : '미정'),
+        '기관 유형: ' + (ask.org ? LABEL[ask.org] : '직접 적어 주세요'),
+        '교육 시간: ' + (ask.time ? TIME_LABEL[ask.time] : '미정'),
+        '상세 교안 요청: ' + (ask.lesson ? '예' : '아니요'),
+        ''].concat(BLANKS.map(function (b) { return b + ': '; })).join('\n');
     }
-    function renderAsk(org) {
-      if (org) { askOrg.textContent = '기관 유형: ' + LABEL[org]; askOrg.setAttribute('data-filled', ''); }
-      else { askOrg.textContent = '기관 유형 (기업 / 공공기관 / 학교·청소년)'; askOrg.removeAttribute('data-filled'); }
-      mail.href = 'mailto:syseo0107@gmail.com?subject=' + encodeURIComponent('[강의 문의]' + (org ? ' ' + LABEL[org] + ' 교육' : '')) + '&body=' + encodeURIComponent(askText() + '\n');
+    function renderAskOut() {
+      selCourse.value = ask.course; selOrg.value = ask.org; selTime.value = ask.time; chkLesson.checked = ask.lesson;
+      var subject = (ask.lesson ? '[강의·교안 요청] ' : '[강의 문의] ') + courseName(ask.course);
+      mail.href = 'mailto:syseo0107@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(askText() + '\n');
     }
+    // Newer choice wins: a course drops a time it does not run; a time drops a course that does not run it.
+    function setCourse(c) {
+      ask.course = c || ''; askNote.textContent = '';
+      if (!fits(ask.course, ask.time)) { askNote.textContent = '선택하신 과정은 ' + TIME_LABEL[ask.time] + ' 진행 여부를 확인해야 해 시간을 \'미정\'으로 바꿨습니다.'; ask.time = ''; }
+      renderAskOut();
+    }
+    function setTime(t) {
+      ask.time = t || ''; askNote.textContent = '';
+      if (!fits(ask.course, ask.time)) { askNote.textContent = TIME_LABEL[ask.time] + '은 선택하신 과정의 기본 구성이 아니어서 과정을 \'미정\'으로 바꿨습니다. 과정을 다시 골라 주세요.'; ask.course = ''; }
+      renderAskOut();
+    }
+    function renderAsk(org) { ask.org = org || ''; renderAskOut(); }
+    selCourse.addEventListener('change', function () { setCourse(selCourse.value); });
+    selTime.addEventListener('change', function () { setTime(selTime.value); });
+    chkLesson.addEventListener('change', function () { ask.lesson = chkLesson.checked; renderAskOut(); });
+
+    // Every inquiry button: change only its own values, then land on section 7 with focus on the selection.
+    var contactSec = document.getElementById('contact'), askSel = document.getElementById('ask-sel'), reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)'), flashT;
+    function goAsk() {
+      contactSec.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      try { askSel.focus({ preventScroll: true }); } catch (e) { askSel.focus(); }
+      askSel.classList.add('is-flash'); clearTimeout(flashT); flashT = setTimeout(function () { askSel.classList.remove('is-flash'); }, 1600);
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#contact"]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var c = a.getAttribute('data-ask-course'), t = a.getAttribute('data-ask-time');
+      if (c && t) { ask.course = c; ask.time = t; askNote.textContent = ''; renderAskOut(); }
+      else if (c) setCourse(c);
+      else if (t) setTime(t);
+      if (a.hasAttribute('data-ask-lesson')) { ask.lesson = true; renderAskOut(); }
+      goAsk();
+    });
 
     var btns = Array.prototype.slice.call(document.querySelectorAll('.org-btn')), status = document.getElementById('org-status');
     function setOrg(org, how) {
@@ -1940,6 +2052,7 @@
 
     btns.forEach(function (b) { b.addEventListener('click', function () { setOrg(b.getAttribute('data-org'), { save: true, announce: true, reveal: true }); }); });
     qbSel.addEventListener('change', function () { setOrg(qbSel.value, { save: true, announce: true }); });
+    selOrg.addEventListener('change', function () { setOrg(selOrg.value, { save: true }); });
     function goPick() {
       var target = document.querySelector('.org-btn[aria-pressed="true"]') || btns[0];
       document.getElementById('org-pick').scrollIntoView({ block: 'center' });
@@ -1947,21 +2060,28 @@
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-act="pick"]'), function (b) { b.addEventListener('click', goPick); });
 
-    // Copy the inquiry lines; if the browser blocks it, select them for a manual copy.
-    var copyBtn = document.getElementById('copy-ask'), copyStatus = document.getElementById('copy-status'), askList = document.getElementById('ask-list');
-    copyBtn.addEventListener('click', function () {
-      var text = askText();
-      var done = function () { copyStatus.textContent = '문의 항목을 복사했습니다. 메일에 붙여 넣어 주세요.'; };
+    // Copy the inquiry lines or the address; if the browser blocks it, select the text for a manual copy.
+    var copyStatus = document.getElementById('copy-status');
+    function copy(btn, text, okMsg, selectNode) {
+      var done = function () { copyStatus.textContent = okMsg; };
       var manual = function () {
-        var r = document.createRange(), s = window.getSelection();
-        r.selectNodeContents(askList); s.removeAllRanges(); s.addRange(r);
-        copyStatus.textContent = '자동 복사가 막혀 있어 항목을 선택해 두었습니다. 직접 복사해 주세요.';
+        var r = document.createRange(), sel = window.getSelection();
+        r.selectNodeContents(selectNode); sel.removeAllRanges(); sel.addRange(r);
+        copyStatus.textContent = '자동 복사가 막혀 있어 내용을 선택해 두었습니다. 직접 복사해 주세요.';
       };
       var legacy = function () {
         var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-        document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); copyBtn.focus(); ok ? done() : manual();
+        document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); btn.focus(); ok ? done() : manual();
       };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, legacy); else legacy();
+    }
+    var askPre = document.createElement('pre'); askPre.className = 'sr-only'; contactSec.appendChild(askPre);
+    document.getElementById('copy-ask').addEventListener('click', function () {
+      askPre.textContent = askText();
+      copy(this, askText(), '문의 항목을 복사했습니다. 메일에 붙여 넣어 주세요.', askPre);
+    });
+    document.getElementById('copy-mail').addEventListener('click', function () {
+      copy(this, 'syseo0107@gmail.com', '이메일 주소를 복사했습니다.', document.getElementById('mail-addr'));
     });
 
     // Start from ?org= (shared links, reload, back). Anything else opens with no org chosen.
