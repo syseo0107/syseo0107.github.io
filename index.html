@@ -1242,6 +1242,8 @@
   }
   .f-main .ask-note:empty { display: none; }
   .f-main .ask-note { min-height: 0; }
+  .f-pair-pc { grid-template-columns: none !important; }
+  @media (min-width: 64rem) { .f-pair-pc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; } }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -1837,8 +1839,10 @@
         <div class="f-cols">
           <div class="f-main">
             <div class="f-field ask-sel" id="ask-sel" tabindex="-1"><label for="ask-course">문의하실 과정</label><select id="ask-course" name="과정"><option value="">미정 (상담 후 결정)</option><option value="vibe">바이브코딩 AI 서비스 MVP</option><option value="automation">생성형 AI 업무자동화</option><option value="pm">PM·서비스 기획 실무</option><option value="rag">LLM 챗봇·RAG 개발</option><option value="startup">AI 창업·MVP 코칭</option><option value="youth">청소년 AI 콘텐츠 특강</option></select><p class="ask-note" id="ask-note" role="status" aria-live="polite"></p></div>
-            <div class="f-field"><label for="f-orgname">기관명 / 담당자 성함<b class="req" aria-hidden="true">*</b></label><input id="f-orgname" name="기관명 / 담당자 성함" type="text" required aria-required="true" autocomplete="organization" placeholder="예: ○○주식회사 / 홍길동" aria-describedby="f-orgname-err"><p class="f-err" id="f-orgname-err"></p></div>
-            <div class="f-field"><label for="f-email">이메일<b class="req" aria-hidden="true">*</b></label><input id="f-email" name="이메일" type="email" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="f-email-err f-email-hint"><p class="f-hint" id="f-email-hint">회신을 받으실 주소입니다.</p><p class="f-err" id="f-email-err"></p></div>
+            <div class="f-pair f-pair-pc">
+              <div class="f-field"><label for="f-orgname">기관명 / 담당자 성함<b class="req" aria-hidden="true">*</b></label><input id="f-orgname" name="기관명 / 담당자 성함" type="text" required aria-required="true" autocomplete="organization" placeholder="예: ○○주식회사 / 홍길동" aria-describedby="f-orgname-err"><p class="f-err" id="f-orgname-err"></p></div>
+              <div class="f-field"><label for="f-email">이메일<b class="req" aria-hidden="true">*</b></label><input id="f-email" name="이메일" type="email" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="f-email-err f-email-hint"><p class="f-hint" id="f-email-hint">회신을 받으실 주소입니다.</p><p class="f-err" id="f-email-err"></p></div>
+            </div>
             <div class="f-field"><label for="f-msg">문의 내용</label><textarea id="f-msg" name="문의 내용" rows="3" placeholder="교육 목적이나 궁금하신 점을 적어 주세요." aria-describedby="f-msg-err"></textarea><p class="f-err" id="f-msg-err"></p></div>
             <label class="ask-check"><input type="checkbox" id="ask-lesson" name="상세 교안 요청" value="예" checked><span>상세 교안도 함께 받아 보기</span></label>
           </div>
