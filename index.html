@@ -1364,7 +1364,7 @@
           <p class="course-extra"><a class="inline-link" href="/ai-career-education/">AI 활용 진로교육 출강 안내</a></p>
         </article>
         </div>
-        <p class="sec-cta">찾는 주제가 목록에 없다면 교육 목적과 대상을 적어 문의해 주세요. 진행 가능 여부를 확인해 답변드립니다. <a class="inline-link" href="mailto:syseo0107@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D%20%EB%8C%80%EC%83%81%EB%B3%84%20%EA%B0%95%EC%9D%98%20%EC%A3%BC%EC%A0%9C&amp;body=%ED%9D%AC%EB%A7%9D%20%EC%A3%BC%EC%A0%9C%3A%20%0A%EB%8C%80%EC%83%81%C2%B7%EC%9D%B8%EC%9B%90%3A%20%0A%EC%8B%9C%EA%B0%84%20%2860%EB%B6%84%20/%20120%EB%B6%84%20/%20180%EB%B6%84%29%3A%20%0A%EC%A7%84%ED%96%89%20%ED%98%95%ED%83%9C%20%28%EA%B0%95%EC%9D%98%ED%98%95%20/%20%EC%8B%A4%EC%8A%B5%ED%98%95%20/%20%ED%98%BC%ED%95%A9%ED%98%95%20/%20%EC%A7%88%EC%9D%98%EC%9D%91%EB%8B%B5%20%EC%A4%91%EC%8B%AC%ED%98%95%29%3A%20%0A%EC%9D%BC%EC%A0%95%C2%B7%EC%9E%A5%EC%86%8C%20%28%EC%98%A8%EB%9D%BC%EC%9D%B8/%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%29%3A%20%0A">주제 문의하기</a></p>
+        <p class="sec-cta">찾는 주제가 목록에 없다면 교육 목적과 대상을 적어 문의해 주세요. 진행 가능 여부를 확인해 답변드립니다. <a class="inline-link" href="#contact">주제 문의하기</a></p>
 
         <div class="timeplan" id="timeplan">
           <h3 class="sub-h2" id="by-time">시간으로 고르기</h3>
@@ -1477,7 +1477,7 @@
           <p class="tg-proof"><span>운영 이력</span> 하남시 노인복지관 키오스크 사용법 교육 (2022)</p>
         </article>
         </div>
-        <p class="topics-cta"><a class="btn btn-primary" href="mailto:syseo0107@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D%20%EB%8C%80%EC%83%81%EB%B3%84%20%EA%B0%95%EC%9D%98%20%EC%A3%BC%EC%A0%9C&amp;body=%ED%9D%AC%EB%A7%9D%20%EC%A3%BC%EC%A0%9C%3A%20%0A%EB%8C%80%EC%83%81%C2%B7%EC%9D%B8%EC%9B%90%3A%20%0A%EC%8B%9C%EA%B0%84%20%2860%EB%B6%84%20/%20120%EB%B6%84%20/%20180%EB%B6%84%29%3A%20%0A%EC%A7%84%ED%96%89%20%ED%98%95%ED%83%9C%20%28%EA%B0%95%EC%9D%98%ED%98%95%20/%20%EC%8B%A4%EC%8A%B5%ED%98%95%20/%20%ED%98%BC%ED%95%A9%ED%98%95%20/%20%EC%A7%88%EC%9D%98%EC%9D%91%EB%8B%B5%20%EC%A4%91%EC%8B%AC%ED%98%95%29%3A%20%0A%EC%9D%BC%EC%A0%95%C2%B7%EC%9E%A5%EC%86%8C%20%28%EC%98%A8%EB%9D%BC%EC%9D%B8/%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%29%3A%20%0A">
+        <p class="topics-cta"><a class="btn btn-primary" href="#contact">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           주제 골라 문의하기</a>
           <span>주제·대상·시간·형태를 적는 메일이 열립니다.</span></p>
@@ -2213,7 +2213,9 @@
       if (form.querySelector('[name="_honey"]').value) return;
       sendBtn.setAttribute('aria-busy', 'true'); sendBtn.querySelector('span').textContent = '보내는 중…'; fStatus.textContent = '';
       var email = document.getElementById('f-email').value.trim();
-      fetch('https://formsubmit.co/ajax/syseo0107@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload()) })
+      // Give up after 30 s so the button never stays on '보내는 중…'.
+      var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
+      fetch('https://formsubmit.co/ajax/syseo0107@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload()), signal: ctl ? ctl.signal : undefined })
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, j: j }; }); })
         .then(function (r) {
           if (r.ok && String(r.j.success) === 'true') {
@@ -2223,8 +2225,8 @@
             done.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
           } else fail('문의를 보내지 못했습니다.');
         })
-        .catch(function () { fail('네트워크 문제로 문의를 보내지 못했습니다.'); })
-        .then(function () { sendBtn.removeAttribute('aria-busy'); sendBtn.querySelector('span').textContent = '문의하기'; });
+        .catch(function (err) { fail(err && err.name === 'AbortError' ? '응답이 늦어 문의를 보내지 못했습니다.' : '네트워크 문제로 문의를 보내지 못했습니다.'); })
+        .then(function () { clearTimeout(timer); sendBtn.removeAttribute('aria-busy'); sendBtn.querySelector('span').textContent = '문의하기'; });
     });
     document.getElementById('f-again').addEventListener('click', function () {
       done.hidden = true; form.hidden = false; fStatus.textContent = '';
