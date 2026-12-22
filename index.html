@@ -1837,10 +1837,7 @@
         <div class="f-cols">
           <div class="f-main">
             <div class="f-field ask-sel" id="ask-sel" tabindex="-1"><label for="ask-course">문의하실 과정</label><select id="ask-course" name="과정"><option value="">미정 (상담 후 결정)</option><option value="vibe">바이브코딩 AI 서비스 MVP</option><option value="automation">생성형 AI 업무자동화</option><option value="pm">PM·서비스 기획 실무</option><option value="rag">LLM 챗봇·RAG 개발</option><option value="startup">AI 창업·MVP 코칭</option><option value="youth">청소년 AI 콘텐츠 특강</option></select><p class="ask-note" id="ask-note" role="status" aria-live="polite"></p></div>
-            <div class="f-pair">
-              <div class="f-field"><label for="f-orgname">기관명<b class="req" aria-hidden="true">*</b></label><input id="f-orgname" name="기관명" type="text" required aria-required="true" autocomplete="organization" aria-describedby="f-orgname-err"><p class="f-err" id="f-orgname-err"></p></div>
-              <div class="f-field"><label for="f-name">담당자 성함<b class="req" aria-hidden="true">*</b></label><input id="f-name" name="담당자 성함" type="text" required aria-required="true" autocomplete="name" aria-describedby="f-name-err"><p class="f-err" id="f-name-err"></p></div>
-            </div>
+            <div class="f-field"><label for="f-orgname">기관명 / 담당자 성함<b class="req" aria-hidden="true">*</b></label><input id="f-orgname" name="기관명 / 담당자 성함" type="text" required aria-required="true" autocomplete="organization" placeholder="예: ○○주식회사 / 홍길동" aria-describedby="f-orgname-err"><p class="f-err" id="f-orgname-err"></p></div>
             <div class="f-field"><label for="f-email">이메일<b class="req" aria-hidden="true">*</b></label><input id="f-email" name="이메일" type="email" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="f-email-err f-email-hint"><p class="f-hint" id="f-email-hint">회신을 받으실 주소입니다.</p><p class="f-err" id="f-email-err"></p></div>
             <div class="f-field"><label for="f-msg">문의 내용</label><textarea id="f-msg" name="문의 내용" rows="3" placeholder="교육 목적이나 궁금하신 점을 적어 주세요." aria-describedby="f-msg-err"></textarea><p class="f-err" id="f-msg-err"></p></div>
             <label class="ask-check"><input type="checkbox" id="ask-lesson" name="상세 교안 요청" value="예" checked><span>상세 교안도 함께 받아 보기</span></label>
@@ -1858,7 +1855,7 @@
           <div class="f-end">
           <div class="f-consent">
             <label class="ask-check"><input type="checkbox" id="f-agree" required aria-required="true" aria-describedby="f-agree-info f-agree-err"><span>개인정보 수집·이용에 동의합니다<b class="req" aria-hidden="true">*</b></span></label>
-            <p class="f-hint" id="f-agree-info">수집 항목: 기관명, 담당자 성함, 이메일, 연락처 · 목적: 강의 문의 회신 · 보관: 회신과 강의 진행에 필요한 기간이 끝나면 파기</p>
+            <p class="f-hint" id="f-agree-info">수집 항목: 기관명·담당자 성함, 이메일, 연락처 · 목적: 강의 문의 회신 · 보관: 회신과 강의 진행에 필요한 기간이 끝나면 파기</p>
             <p class="f-err" id="f-agree-err"></p>
           </div>
 
@@ -2188,7 +2185,7 @@
     function check(input) {
       var v = input.type === 'checkbox' ? input.checked : input.value.trim();
       if (input.id === 'f-agree') return setErr(input, v ? '' : '개인정보 수집·이용에 동의해 주셔야 보낼 수 있습니다.');
-      if (input.required && !v) return setErr(input, { 'f-orgname': '기관명을 적어 주세요.', 'f-name': '담당자 성함을 적어 주세요.', 'f-email': '회신받으실 이메일을 적어 주세요.' }[input.id]);
+      if (input.required && !v) return setErr(input, { 'f-orgname': '기관명과 담당자 성함을 적어 주세요.', 'f-email': '회신받으실 이메일을 적어 주세요.' }[input.id]);
       if (input.id === 'f-email' && v) {
         if (!EMAIL_RE.test(v)) return setErr(input, '이메일 주소 형식이 맞지 않습니다. 예: name@company.com');
         var parts = v.split('@'), dom = parts[1].toLowerCase();
@@ -2198,7 +2195,7 @@
       if (input.id === 'f-phone' && v && !/^[0-9+()\-\s]{8,20}$/.test(v)) return setErr(input, '연락처는 숫자와 - 로 적어 주세요. 예: 010-1234-5678');
       return setErr(input, '');
     }
-    var checked = ['f-orgname', 'f-name', 'f-email', 'f-phone', 'f-agree'].map(function (id) { return document.getElementById(id); });
+    var checked = ['f-orgname', 'f-email', 'f-phone', 'f-agree'].map(function (id) { return document.getElementById(id); });
     checked.forEach(function (input) {
       input.addEventListener(input.type === 'checkbox' ? 'change' : 'blur', function () { if (input.type === 'checkbox' || input.value.trim() || input.hasAttribute('aria-invalid')) check(input); });
       if (input.type !== 'checkbox') input.addEventListener('input', function () { if (input.hasAttribute('aria-invalid')) check(input); });
@@ -2212,7 +2209,7 @@
         data[el.name] = el.value.trim();
       });
       if (ask.course) data['과정'] = COURSE[ask.course].name;
-      data._subject = fSubject.value + ' · ' + (document.getElementById('f-orgname').value.trim() || '기관명 없음');
+      data._subject = fSubject.value + ' · ' + (document.getElementById('f-orgname').value.trim() || '기관 미기재');
       data._replyto = email;
       delete data._next;
       return data;
