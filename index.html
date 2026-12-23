@@ -2349,6 +2349,8 @@ gtag('config', 'G-0Q2XYD97K1', {
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, j: j }; }); })
         .then(function (r) {
           if (r.ok && String(r.j.success) === 'true') {
+            // Analytics: count the inquiry only. Never pass what the visitor typed.
+            try { gtag('event', 'generate_lead', { form_id: 'ask-form' }); } catch (e3) {}
             form.hidden = true; done.hidden = false;
             doneMsg.textContent = '확인 후 ' + email + ' 주소로 회신드리겠습니다.';
             try { done.focus({ preventScroll: true }); } catch (e2) { done.focus(); }
