@@ -966,10 +966,7 @@
     .org-btn[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
   }
 
-  /* hero badges + secondary inquiry */
-  .badges { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-2); }
-  .badges li { display: inline-block; padding: 0.3125rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.875rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
-  .badges b { margin-left: 0.25rem; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+  /* hero buttons */
   .hero .actions { margin-top: var(--s-6); }
   .hero .actions .btn-ghost { border-color: var(--text-muted); }
 
@@ -1124,7 +1121,6 @@
     main .btn, .more > summary { white-space: normal; text-align: center; }
     .career { grid-template-columns: minmax(0, 1fr); }
     .career .top { flex-wrap: wrap; }
-    .badges li { white-space: normal; }
   }
   /* hangul-wrap: when the text is large for its card (text zoom, a very narrow phone),
      stack the course facts and ease the title size so Korean words stay whole */
@@ -1398,10 +1394,6 @@ gtag('config', 'G-0Q2XYD97K1', {
         </ul>
       </div>
       <p class="hero-ask">이미 날짜와 인원이 정해졌다면 <a class="inline-link" href="#contact">바로 문의하기</a></p>
-      <ul class="badges" aria-label="경력 요약">
-        <li>기획 실무<b class="num">10</b>년</li>
-        <li>함께한 기관<b class="num">18</b>곳</li>
-      </ul>
     </div>
   </div>
 
