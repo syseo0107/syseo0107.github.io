@@ -1720,8 +1720,8 @@ gtag('config', 'G-0Q2XYD97K1', {
     var RESULT = {
       company: { lead: 'AI를 처음 쓰는 직원부터 현업 부서까지, 하는 일과 수준에 맞춰 진행합니다.',
         items: [
-          { ask: 'automation', want: 'AI를 거의 써 보지 않았어요', lv: 1, id: 'ai-first', title: '처음 쓰는 생성형 AI', time: '120분·180분 특강', who: 'AI를 거의 써 보지 않은 직원', desc: '메일과 보고서 초안을 AI와 함께 쓰고, 틀린 답을 가려내는 법을 익힙니다.' },
-          { ask: 'automation', want: '써 봤지만 업무에 잘 활용하지 못해요', lv: 2, id: 'ai-work', title: '반복 업무 줄이기', time: '120분·180분 특강, 12~24시간 과정', who: '전 직원, 현업 부서, 공공기관', desc: '회의록 정리, 엑셀·PPT처럼 매일 하는 일을 AI로 줄입니다.' },
+          { ask: 'automation', want: 'AI를 거의 써 보지 않았어요', lv: 1, quote: true, id: 'ai-first', title: '처음 쓰는 생성형 AI', time: '120분·180분 특강', who: 'AI를 거의 써 보지 않은 직원', desc: '메일과 보고서 초안을 AI와 함께 쓰고, 틀린 답을 가려내는 법을 익힙니다.' },
+          { ask: 'automation', want: '써 봤지만 업무에 잘 활용하지 못해요', lv: 2, quote: true, id: 'ai-work', title: '반복 업무 줄이기', time: '120분·180분 특강, 12~24시간 과정', who: '전 직원, 현업 부서, 공공기관', desc: '회의록 정리, 엑셀·PPT처럼 매일 하는 일을 AI로 줄입니다.' },
           { ask: 'vibe', want: '우리 팀이 쓸 도구를 직접 만들고 싶어요', lv: 3, id: 'tool', title: '업무 도구 직접 만들기', time: '24~40시간 과정', who: '코딩을 모르는 직원도 가능', desc: 'AI에게 말로 요청해 우리 팀에 필요한 도구나 웹 서비스를 만듭니다.' },
           { ask: 'rag', want: '회사 문서로 답하는 챗봇이 필요해요', lv: 3, id: 'chatbot', title: '사내 문서로 답하는 챗봇 만들기', time: '16~24시간 과정', who: '개발·IT팀, AI 서비스 기획자', desc: '회사 문서를 넣어 직원 질문에 답하는 챗봇을 만듭니다.' }] },
       school: { lead: '교시를 이어서 최소 2시간부터 진행합니다. 학년과 학급 수에 맞춰 구성합니다.',
@@ -1770,6 +1770,9 @@ gtag('config', 'G-0Q2XYD97K1', {
     function picks(org) { return RESULT[org] ? RESULT[org].items.filter(function (it) { return PICKED[org].indexOf(it.id) > -1; }) : []; } // always beginner first
     function pick(org, id, on) { PICKED[org] = PICKED[org].filter(function (x) { return x !== id; }).concat(on ? [id] : []); }
     function named(it) { return (it.lv ? '[' + LEVEL[it.lv] + '] ' : '') + it.title; }
+    // Only trainings with a set price get a quote by mail; the rest are priced after a talk, so they get the curriculum alone.
+    var PUBLIC_MAIL = /(^|\.)(korea\.kr|(go|or|re|mil)\.kr)$/;
+    function hasQuote(org) { return picks(org).some(function (it) { return it.quote; }) && !PUBLIC_MAIL.test((document.getElementById('f-email').value.trim().split('@')[1] || '').toLowerCase()); }
     function badge(it) { return el('span', 'lad-lv lv' + it.lv, LEVEL[it.lv]); }
     function radio(name, text, on, fn) {
       var l = el('label', 'lad-opt'), i = el('input'); i.type = 'radio'; i.name = name; i.checked = on;
@@ -1788,7 +1791,7 @@ gtag('config', 'G-0Q2XYD97K1', {
       var r = RESULT[org], h = el('h2', null, '어떤 교육이 나에게 맞을까요?'), lad = el('div', 'lad'), next = el('div', 'flow-next');
       h.id = 'flow-result-h'; h.tabIndex = -1; h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '1');
       result.textContent = '';
-      result.appendChild(h); result.appendChild(el('p', 'flow-lead', '해당하는 상황을 모두 골라 주세요. 선을 따라 맞는 교육이 정해지고, 여러 교육을 한 번에 견적 요청할 수 있습니다.'));
+      result.appendChild(h); result.appendChild(el('p', 'flow-lead', '해당하는 상황을 모두 골라 주세요. 선을 따라 맞는 교육이 정해지고, 여러 교육을 한 번에 요청할 수 있습니다.'));
       var svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('class', 'lad-lines'); svg.setAttribute('aria-hidden', 'true'); lad.appendChild(svg);
       var g1 = group('lad-orgs', 'lad-q1', '1. 어디에서 필요한가요?');
       ORGS.forEach(function (o) {
@@ -1840,8 +1843,8 @@ gtag('config', 'G-0Q2XYD97K1', {
         li.appendChild(el('p', null, it.desc)); li.appendChild(el('p', 'lad-meta', it.who + ' · ' + it.time)); ul.appendChild(li);
       });
       done.appendChild(ul);
-      done.appendChild(el('p', 'lad-meta', '견적서와 상세 교안, 커리큘럼은 회사·기관 메일로 보내드립니다.'));
-      var go = askBtn('견적 요청하기', '견적 요청하기: ' + list.map(named).join(', '), { picks: '1' }); go.classList.remove('btn-sm');
+      done.appendChild(el('p', 'lad-meta', (hasQuote(org) ? '견적서와 상세 교안, 커리큘럼은' : '상세 교안과 커리큘럼은') + ' 회사·기관 메일로 보내드립니다.' + (list.every(function (it) { return it.quote; }) ? '' : (hasQuote(org) ? ' 긴 과정의' : '') + ' 견적은 시간과 인원을 확인한 뒤 보내드립니다.')));
+      var goText = hasQuote(org) ? '견적 요청하기' : '커리큘럼 요청하기', go = askBtn(goText, goText + ': ' + list.map(named).join(', '), { picks: '1' }); go.classList.remove('btn-sm');
       cta.appendChild(el('p', null, '교육 ' + list.length + '개 선택')); cta.appendChild(go);
     }
     function drawLines(live) { // live: the row to draw in with motion, -1 for none
@@ -2050,10 +2053,11 @@ gtag('config', 'G-0Q2XYD97K1', {
     // A personal address can still ask, but the visitor sees why a work address is better.
     var mailBox = document.getElementById('f-email'), mailHint = document.getElementById('f-email-hint'), mailNote = mailHint.textContent;
     function hintMail() {
-      var d = (mailBox.value.trim().split('@')[1] || '').toLowerCase(), t = FREE_MAIL.test(d) ? '개인 메일입니다. 회사·기관 메일로 적어 주시면 견적서와 커리큘럼, 강사 이력도 보내드립니다.' : mailNote;
+      var d = (mailBox.value.trim().split('@')[1] || '').toLowerCase(), t = FREE_MAIL.test(d) ? '개인 메일입니다. 회사·기관 메일로 적어 주시면 커리큘럼과 강사 이력도 보내드립니다.' : mailNote;
       if (mailHint.textContent !== t) mailHint.textContent = t;
     }
     mailBox.addEventListener('blur', hintMail); mailBox.addEventListener('change', hintMail);
+    mailBox.addEventListener('change', function () { if (!curBox.hidden && ask.org) curNext(); }); // a public institution's address changes what is sent
     var curBox = document.getElementById('cur-box'), curOpen = document.getElementById('cur-open'), curStatus = document.getElementById('cur-status'), curSend = document.getElementById('cur-send');
     function curDraw() {
       var opts = document.getElementById('cur-opts'), r = RESULT[ask.org]; opts.textContent = ''; curStatus.textContent = '';
@@ -2072,7 +2076,7 @@ gtag('config', 'G-0Q2XYD97K1', {
       document.getElementById('cur-res').textContent = mine.length ? '고른 교육 ' + mine.length + '개: ' + mine.map(named).join(', ') : '';
       document.getElementById('cur-q').textContent = what + '을 받아보시겠습니까?'; renderAskOut();
     }
-    function curWhat() { return (picks(ask.org).length ? ['견적서', '커리큘럼'] : []).concat(ask.profile ? '강사 이력' : []).join(', '); } // always ends in a closed syllable, so 을 fits
+    function curWhat() { return (hasQuote(ask.org) ? ['견적서'] : []).concat(picks(ask.org).length ? '커리큘럼' : []).concat(ask.profile ? '강사 이력' : []).join(', '); } // always ends in a closed syllable, so 을 fits
     document.getElementById('cur-prof').addEventListener('change', function () { ask.profile = this.checked; curNext(); });
     function curShow(on) { curBox.hidden = !on; curOpen.setAttribute('aria-expanded', String(on)); if (on) curDraw(); else renderAskOut(); }
     document.getElementById('cur').hidden = !MATERIAL_URL; document.querySelector('.ask-check-sm').hidden = !!MATERIAL_URL;
@@ -2092,7 +2096,7 @@ gtag('config', 'G-0Q2XYD97K1', {
       fetch(MATERIAL_URL, { method: 'POST', body: body, signal: ctl ? ctl.signal : undefined })
         .then(function (res) { return res.json(); })
         .then(function (j) {
-          if (j.ok) { try { gtag('event', 'generate_lead', { form_id: 'curriculum' }); } catch (e3) {} showDone(curWhat() + '을 ' + mail.value.trim() + ' 주소로 보냈습니다. 5분 안에 보이지 않으면 스팸함을 확인해 주세요.'); return; }
+          if (j.ok) { try { gtag('event', 'generate_lead', { form_id: 'curriculum' }); } catch (e3) {} showDone((j.quote === false ? curWhat().replace('견적서, ', '') : curWhat()) + '을 ' + mail.value.trim() + ' 주소로 보냈습니다. 5분 안에 보이지 않으면 스팸함을 확인해 주세요.'); return; }
           if (j.reason === 'mail') { setErr(mail, '회사·기관 메일인지 확인하지 못했습니다. 주소를 다시 확인해 주세요.'); mail.focus(); return; }
           curStatus.textContent = j.reason === 'again' ? '이 주소로 이미 보내드렸습니다. 스팸함을 확인해 주세요.' : '지금은 자동으로 보내드릴 수 없습니다. 아래 문의 보내기를 누르시면 직접 보내드리겠습니다.';
         })
