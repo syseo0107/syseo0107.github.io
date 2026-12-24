@@ -64,6 +64,7 @@ code, .mono { font-family: var(--font-mono); font-size: .9em; }
   .brand-mark { width: 2rem; height: 2rem; }
   .nav { gap: 0; } .nav a { padding-inline: var(--s-2); font-size: .875rem; }
 }
+@media (max-width: 22.5rem) { .nav a { padding-inline: var(--s-1); font-size: .8125rem; } }
 
 /* lesson hero */
 .crumbs { padding-top: var(--s-8); font-size: .875rem; color: var(--text-muted); }
@@ -238,6 +239,7 @@ figure.fig figcaption { padding: var(--s-3) var(--s-4); font-size: .875rem; colo
 .next .btn-light { background: var(--on-ink); color: #15171C; }
 .next .btn-line { border-color: #4A4F5A; color: var(--on-ink); }
 @media (hover: hover) { .next .btn-light:hover { background: #FFF; } .next .btn-line:hover { border-color: var(--on-ink); } }
+.next .inline-link { color: var(--on-ink); }
 .next :focus-visible { outline-color: var(--on-ink); }
 footer { padding-block: var(--s-8); color: var(--text-muted); font-size: .875rem; border-top: 1px solid var(--line); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-6); }
@@ -303,6 +305,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .dg-bar { position: absolute; top: 0; bottom: 0; left: calc(var(--s) / var(--total) * 100%); width: calc(var(--d) / var(--total) * 100% - 2px);
   display: flex; align-items: center; padding-inline: .5rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
   border-radius: 4px; background: color-mix(in srgb, var(--accent) 22%, var(--bg)); color: var(--text); font-size: .75rem; font-weight: 600; }
+@media (max-width: 47.99rem) { .dg-track { height: 3.25rem; } .dg-bar { padding-inline: .25rem; white-space: normal; line-height: 1.2; } }
 .dg-bar.is-on { background: var(--accent); color: var(--on-accent); }
 .dg-bar.is-break { background: repeating-linear-gradient(135deg, var(--line) 0 4px, transparent 4px 8px); color: var(--text-muted); }
 .dg-axis { display: flex; justify-content: space-between; font-size: .6875rem; color: var(--text-muted); }

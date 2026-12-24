@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-8ExtraBold.woff2" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/lesson.css?v=10">
+<link rel="stylesheet" href="/assets/lesson.css?v=11">
 <style>
 /* 평가표 표와 설계 이유 문단: lesson.css 변수만 사용 */
 .eval { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: .9375rem; border-top: 1px solid var(--text); }
@@ -61,7 +61,7 @@
    "isPartOf": {
     "@id": "https://uxdbea.com/#website"
    },
-   "dateModified": "2026-12-23",
+   "dateModified": "2026-12-24",
    "audience": {
     "@type": "Audience",
     "audienceType": "개발 입문자, AI 서비스 기획자, 직장인"
@@ -536,7 +536,7 @@ $env:OPENAI_API_KEY="발급받은 키"</pre>
           <p class="part-label">2교시 · 실습 4</p>
           <h2 id="eval-h">챗봇은 테스트 질문 평가표로 확인합니다</h2>
           <p class="desc">"잘 되는 것 같다"로 끝내지 않습니다. 정답 조항을 미리 정한 질문을 넣고, 맞음·틀림·출처 누락으로 기록합니다. 오늘은 5개, 3교시에 10개로 늘립니다.</p>
-          <div class="fig-wrap block">
+          <div class="fig-wrap block" tabindex="0" role="region" aria-label="테스트 질문 평가표, 옆으로 넘겨 보기">
             <table class="eval">
               <caption>평가표 예시 · 2교시에 채우는 5행. 판정은 정답 조항과 챗봇 답을 비교해 사람이 적습니다.</caption>
               <thead>
