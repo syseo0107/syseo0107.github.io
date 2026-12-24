@@ -2167,7 +2167,7 @@ gtag('config', 'G-0Q2XYD97K1', {
       if (r.learn) { var ul = el('ul', 'learn'); r.learn.forEach(function (x) { ul.appendChild(el('li', null, x)); }); result.appendChild(ul); }
       r.items.forEach(function (it) {
         var li = el('li', 'combo'), acts = el('div', 'combo-acts'), see = el('a', 'btn btn-ghost btn-sm', '수업 자료 보기');
-        li.appendChild(el('h2', 'combo-title', it.title)); li.appendChild(el('p', 'combo-unit', it.desc));
+        var ct = el('h3', 'combo-title', it.title); ct.setAttribute('role', 'heading'); ct.setAttribute('aria-level', '2'); li.appendChild(ct); li.appendChild(el('p', 'combo-unit', it.desc));
         li.appendChild(el('p', 'combo-meta', '대상: ' + it.who)); li.appendChild(el('p', 'combo-meta', '시간: ' + it.time));
         see.href = it.url; see.appendChild(el('span', 'sr-only', ': ' + it.title));
         acts.appendChild(askBtn('이 교육으로 문의하기', '이 교육으로 문의하기: ' + it.title, { course: it.ask })); acts.appendChild(see);
