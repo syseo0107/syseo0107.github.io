@@ -1216,6 +1216,12 @@
   .f-done:focus { outline: none; }
   .contact .f-done-h { margin-top: 0; font-family: var(--font-display); font-size: 1.375rem; font-weight: 800; color: #FFFFFF; }
   .contact .f-done p { margin-top: 0; }
+  .contact .ask-picked { margin: 0 0 var(--s-2); font-size: 0.9375rem; font-weight: 600; color: var(--on-ink); }
+  .contact .ask-picked[hidden] { display: none; }
+  .ask-picked .f-fix { margin-left: var(--s-2); padding: 0.25rem 0.75rem; min-height: 2.75rem; border: 1px solid var(--on-ink-muted); border-radius: 0.375rem; background: transparent; color: var(--on-ink); font: inherit; font-weight: 700; cursor: pointer; }
+  @media (hover: hover) { .ask-picked .f-fix:hover { background: rgb(255 255 255 / .08); } }
+  .ask-picked .f-fix:active { background: rgb(255 255 255 / .14); }
+  .ask-picked .f-fix:focus-visible { outline: 2px solid var(--on-ink); outline-offset: 2px; }
   .contact .f-done .f-done-sum { font-size: 1.125rem; font-weight: 700; color: var(--on-ink); overflow-wrap: anywhere; }
   @media print { .ask-form .f-submit, .f-consent { display: none; } }
 
@@ -1999,7 +2005,7 @@ gtag('config', 'G-0Q2XYD97K1', {
       <div class="contact-head">
         <button type="button" class="btn btn-line btn-sm" id="back-spot" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>보던 곳으로 돌아가기</button>
         <h2 id="contact-h">날짜와 인원만 알려 주세요</h2>
-        <p>교육 내용과 시간표를 짜서 적어 주신 이메일로 보내 드립니다. 과정은 정하지 않으셔도 됩니다.</p>
+        <p>교육 내용과 시간표를 짜서 적어 주신 이메일로 보내 드립니다. 무엇을 배울지는 정하지 않으셔도 됩니다.</p>
         <p class="contact-fit">특강 최소 2시간 · 2시간 특강 1회도 강사료 30만원 이상 · 실습 중심 회차 단위로 진행합니다. <a href="#fit">진행 기준</a></p>
       </div>
       <form class="ask-form" id="ask-form" action="https://formsubmit.co/syseo@uxdbea.com" method="POST" novalidate>
@@ -2020,7 +2026,7 @@ gtag('config', 'G-0Q2XYD97K1', {
               <div class="f-field"><label for="f-orgname">기관명 / 담당자 성함<b class="req" aria-hidden="true">*</b></label><input id="f-orgname" name="기관명 / 담당자 성함" type="text" required aria-required="true" autocomplete="organization" placeholder="예: ○○주식회사 / 홍길동" aria-describedby="f-orgname-err"><p class="f-err" id="f-orgname-err"></p></div>
               <div class="f-field"><label for="f-email">이메일<b class="req" aria-hidden="true">*</b></label><input id="f-email" name="이메일" type="email" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="f-email-err f-email-hint"><p class="f-hint" id="f-email-hint">회신을 받으실 주소입니다.</p><p class="f-err" id="f-email-err"></p></div>
             </div>
-            <div class="f-field ask-course"><label for="ask-course">문의하실 과정</label><select id="ask-course" name="과정"><option value="">잘 모르겠어요 (추천받기)</option><option value="automation">생성형 AI 업무자동화</option><option value="pm">PM·서비스 기획 실무</option><option value="vibe">바이브코딩 AI 서비스 MVP</option><option value="rag">LLM 챗봇·RAG 개발</option><option value="startup">AI 신사업·MVP 코칭</option><option value="youth">청소년 AI 콘텐츠 특강 (학교)</option></select><p class="ask-note" id="ask-note" role="status" aria-live="polite"></p><label class="ask-check ask-check-sm"><input type="checkbox" id="ask-lesson" name="상세 수업 자료 요청" value="예" checked><span>상세 수업 자료도 함께 받아 보기</span></label></div>
+            <div class="f-field ask-course"><input type="hidden" id="ask-course" name="과정" value=""><p class="ask-picked" id="ask-picked" hidden><span id="ask-picked-t"></span><button type="button" class="f-fix" id="ask-picked-x" aria-label="함께 보내는 과정 빼기">빼기</button></p><p class="ask-note" id="ask-note" role="status" aria-live="polite"></p><label class="ask-check ask-check-sm"><input type="checkbox" id="ask-lesson" name="상세 수업 자료 요청" value="예" checked><span>상세 수업 자료도 함께 받아 보기</span></label></div>
             <div class="f-field"><label for="f-msg">궁금하신 점</label><textarea id="f-msg" name="문의 내용" rows="2" placeholder="예: 신입사원 대상 2시간 특강을 생각합니다. AI는 거의 처음입니다." aria-describedby="f-msg-err"></textarea><p class="f-err" id="f-msg-err"></p></div>
           </div>
 
@@ -2235,6 +2241,8 @@ gtag('config', 'G-0Q2XYD97K1', {
         o.disabled = off; o.textContent = TIME_LABEL[o.value] + (off ? ' · 이 과정은 미운영' : '');
       });
       timeHint.textContent = ok && ok.length < TIME_OPTS.length ? '고르신 과정은 ' + ok.map(function (t) { return TIME_LABEL[t]; }).join(', ') + '으로 진행합니다.' : '';
+      // Only when the visitor came from a course's own button: say which one goes with the inquiry.
+      document.getElementById('ask-picked').hidden = !ask.course; document.getElementById('ask-picked-t').textContent = ask.course ? '함께 보내는 과정: ' + COURSE[ask.course].name : '';
       selCourse.value = ask.course; selOrg.value = ask.org; selTime.value = ask.time; chkLesson.checked = ask.lesson;
       var meta = [ask.org ? '기관 유형: ' + ORG_TYPE[ask.org] : '', ask.time ? '교육 시간: ' + TIME_LABEL[ask.time] : ''].filter(Boolean).join(' · ');
       document.getElementById('f-track').value = ask.track ? LABEL[ask.track] : '미선택';
@@ -2253,10 +2261,10 @@ gtag('config', 'G-0Q2XYD97K1', {
     }
     function setTime(t) {
       ask.time = t || ''; ask.autoTime = false; askNote.textContent = '';
-      if (!fits(ask.course, ask.time)) { askNote.textContent = '앞서 고르신 ' + COURSE[ask.course].name + ' 과정은 ' + TIME_LABEL[ask.time] + '으로 운영하지 않아 과정을 \'미정\'으로 바꿨습니다. 과정을 다시 골라 주세요.'; ask.course = ''; }
+      if (!fits(ask.course, ask.time)) { askNote.textContent = '앞서 고르신 ' + COURSE[ask.course].name + ' 과정은 ' + TIME_LABEL[ask.time] + '으로 운영하지 않아 과정을 \'미정\'으로 바꿨습니다.'; ask.course = ''; }
       renderAskOut();
     }
-    selCourse.addEventListener('change', function () { setCourse(selCourse.value); });
+    document.getElementById('ask-picked-x').addEventListener('click', function () { setCourse(''); document.getElementById('f-date').focus(); });
     selTime.addEventListener('change', function () { setTime(selTime.value); });
     chkLesson.addEventListener('change', function () { ask.lesson = chkLesson.checked; renderAskOut(); });
 
@@ -2413,7 +2421,7 @@ gtag('config', 'G-0Q2XYD97K1', {
         if (el.tagName === 'SELECT') { data[el.name] = el.value ? el.options[el.selectedIndex].text.replace(/ · 이 과정은 미운영$/, '') : (el.id === 'ask-org' ? '미선택' : '미정'); return; }
         data[el.name] = el.value.trim();
       });
-      if (ask.course) data['과정'] = COURSE[ask.course].name;
+      data['과정'] = ask.course ? COURSE[ask.course].name : '미정';
       data._subject = fSubject.value + ' · ' + (document.getElementById('f-orgname').value.trim() || '기관 미기재');
       data['날짜'] = dateText() || '미정'; data['인원'] = audText() || '미정';
       data._replyto = email;
