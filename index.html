@@ -1812,7 +1812,7 @@ gtag('config', 'G-0Q2XYD97K1', {
               <div class="f-field"><label for="f-email">이메일<b class="req" aria-hidden="true">*</b></label><input id="f-email" name="이메일" type="email" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="예: name@company.co.kr" aria-describedby="f-email-err f-email-hint"><p class="f-hint" id="f-email-hint" aria-live="polite">개인 메일 대신 회사·기관 메일을 적어 주세요.</p><p class="f-err" id="f-email-err"></p></div>
               <div class="f-field"><label for="f-phone">전화번호 <span class="f-opt">선택</span></label><input id="f-phone" name="전화번호" type="tel" autocomplete="tel" inputmode="tel" placeholder="예: 010-1234-5678" aria-describedby="f-phone-err"><p class="f-err" id="f-phone-err"></p></div>
             </div>
-            <div class="f-field"><label for="f-msg">상담하실 내용</label><textarea id="f-msg" name="상담하실 내용" rows="4" placeholder="예: 1월 둘째 주, 신입사원 25명, 2시간. AI는 거의 처음입니다." aria-describedby="f-msg-hint f-msg-err">1월 둘째 주, 신입사원 25명, 2시간. AI는 거의 처음입니다.</textarea><p class="f-hint" id="f-msg-hint">예시로 적은 내용입니다. 날짜와 인원을 맞게 고쳐 주세요. 미정이면 미정이라고 적으셔도 됩니다.</p><p class="f-err" id="f-msg-err"></p></div>
+            <div class="f-field"><label for="f-msg">상담하실 내용</label><textarea id="f-msg" name="상담하실 내용" rows="4" placeholder="예: 1월 둘째 주, 신입사원 20명, 2시간. AI는 거의 처음입니다." aria-describedby="f-msg-hint f-msg-err">1월 둘째 주, 신입사원 20명, 2시간. AI는 거의 처음입니다.</textarea><p class="f-hint" id="f-msg-hint">예시로 적은 내용입니다. 날짜와 인원을 맞게 고쳐 주세요. 미정이면 미정이라고 적으셔도 됩니다.</p><p class="f-err" id="f-msg-err"></p></div>
             <div class="cur" id="cur" hidden>
               <button type="button" class="btn cur-open" id="cur-open" aria-expanded="false" aria-controls="cur-box">나에게 맞는 커리큘럼 확인하기</button>
               <div class="cur-box" id="cur-box" hidden>
@@ -2120,9 +2120,9 @@ gtag('config', 'G-0Q2XYD97K1', {
 
     // The message starts filled in. It follows the chosen organisation until the visitor edits it.
     var msgBox = document.getElementById('f-msg'), MSG = {
-      company: '1월 둘째 주, 신입사원 25명, 2시간. AI는 거의 처음입니다.',
-      school: '1월 둘째 주, 2학년 학생 25명, 2시간. AI는 거의 처음입니다.',
-      bootcamp: '1월 둘째 주, 수강생 25명, 2시간. AI는 거의 처음입니다.'
+      company: '1월 둘째 주, 신입사원 20명, 2시간. AI는 거의 처음입니다.',
+      school: '1월 둘째 주, 2학년 학생 20명, 2시간. AI는 거의 처음입니다.',
+      bootcamp: '1월 둘째 주, 수강생 20명, 2시간. AI는 거의 처음입니다.'
     };
     function msgIsSample() { var v = msgBox.value.trim(); return Object.keys(MSG).some(function (k) { return MSG[k] === v; }); }
     function fitMsg() { if (msgIsSample()) msgBox.value = MSG[ask.org] || MSG.company; }
