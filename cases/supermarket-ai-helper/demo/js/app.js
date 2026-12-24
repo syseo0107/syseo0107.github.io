@@ -9,7 +9,7 @@
   const SUPS = data.suppliers.map((s) => s.공급처);
   const SUP_INFO = Object.fromEntries(data.suppliers.map((s) => [s.공급처, s]));
   // 공급처 색: 색각 이상 검증을 통과한 범주 색 1~3번을 공급처 순서대로 고정합니다. (순위가 바뀌어도 색은 그대로)
-  const SUP_COLOR = Object.fromEntries(SUPS.map((s, i) => [s, ["#257de0", "#f47230", "#00b894"][i]]));
+  const SUP_COLOR = Object.fromEntries(SUPS.map((s, i) => [s, ["#4a95ec", "#f47230", "#00b894"][i]]));
   const dot = (sup) => `<i class="sw" style="background:${SUP_COLOR[sup]}"></i>`;
 
   // 예측할 날: 데이터 마지막 날(12/13) 다음 날부터 7일

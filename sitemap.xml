@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://uxdbea.com/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://uxdbea.com/personal/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uxdbea.com/ai-career-education/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uxdbea.com/lessons/vibe-coding/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uxdbea.com/lessons/multi-agent/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uxdbea.com/lessons/ai-automation/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uxdbea.com/lessons/pm-prd/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uxdbea.com/lessons/rag-chatbot/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uxdbea.com/lessons/ai-startup/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uxdbea.com/lessons/youth-ai-video/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uxdbea.com/cases/supermarket-ai-helper/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uxdbea.com/cases/supermarket-ai-helper/demo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://uxdbea.com/personal/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://uxdbea.com/ai-career-education/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://uxdbea.com/cases/supermarket-ai-helper/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://uxdbea.com/cases/supermarket-ai-helper/demo/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://uxdbea.com/privacy/</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>
