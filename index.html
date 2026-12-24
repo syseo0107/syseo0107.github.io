@@ -1232,7 +1232,14 @@
   .f-pair { display: grid; gap: var(--s-4); }
   @media (min-width: 30rem) { .f-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
   .contact .ask-sel { margin-top: 0; padding: 0; border: 0; border-radius: var(--radius-sm); grid-template-columns: none; }
-  .contact .ask-sel.is-flash { box-shadow: 0 0 0 6px rgb(255 255 255 / .18); }
+  /* The highlight sits up to 16px outside the fields, so it never touches them */
+  .contact .ask-sel { position: relative; margin-block: var(--s-2) var(--s-4); }
+  .contact .ask-sel::before { content: ""; position: absolute; inset: calc(-1 * var(--s-4)) calc(-1 * min(var(--s-4), 2.5vw)); border: 2px solid var(--on-ink); border-radius: var(--radius); background: rgb(255 255 255 / .06); opacity: 0; pointer-events: none; transition: opacity 600ms var(--ease-out); }
+  .contact .ask-sel.is-flash { box-shadow: none; }
+  .contact .ask-sel.is-flash::before { opacity: 1; }
+  .contact .ask-sel:focus-visible { outline: none; }
+  .contact .ask-sel:focus-visible::before { opacity: 1; }
+  .contact .ask-sel > .f-field { position: relative; }
   .f-main .ask-check { margin-top: 0; }
   .f-side { display: grid; gap: var(--s-4); align-content: start; min-width: 0; padding: var(--s-6); border-radius: var(--radius); background: rgb(255 255 255 / .04); border: 1px solid rgb(255 255 255 / .12); }
   .contact .f-side-h { margin-top: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--on-ink); }
