@@ -1812,7 +1812,7 @@ gtag('config', 'G-0Q2XYD97K1', {
               <div class="f-field"><label for="f-email">이메일<b class="req" aria-hidden="true">*</b></label><input id="f-email" name="이메일" type="email" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="예: name@company.co.kr" aria-describedby="f-email-err f-email-hint"><p class="f-hint" id="f-email-hint" aria-live="polite">개인 메일 대신 회사·기관 메일을 적어 주세요.</p><p class="f-err" id="f-email-err"></p></div>
               <div class="f-field"><label for="f-phone">전화번호 <span class="f-opt">선택</span></label><input id="f-phone" name="전화번호" type="tel" autocomplete="tel" inputmode="tel" placeholder="예: 010-1234-5678" aria-describedby="f-phone-err"><p class="f-err" id="f-phone-err"></p></div>
             </div>
-            <div class="f-field"><label for="f-msg">상담하실 내용</label><textarea id="f-msg" name="상담하실 내용" rows="4" placeholder="예: 1월 둘째 주, 신입사원 25명, 2시간. AI는 거의 처음입니다." aria-describedby="f-msg-hint f-msg-err"></textarea><p class="f-hint" id="f-msg-hint">날짜와 인원을 먼저 적어 주세요. 미정이면 미정이라고 적으셔도 됩니다.</p><p class="f-err" id="f-msg-err"></p></div>
+            <div class="f-field"><label for="f-msg">상담하실 내용</label><textarea id="f-msg" name="상담하실 내용" rows="4" placeholder="예: 1월 둘째 주, 신입사원 25명, 2시간. AI는 거의 처음입니다." aria-describedby="f-msg-hint f-msg-err">1월 둘째 주, 신입사원 25명, 2시간. AI는 거의 처음입니다.</textarea><p class="f-hint" id="f-msg-hint">예시로 적은 내용입니다. 날짜와 인원을 맞게 고쳐 주세요. 미정이면 미정이라고 적으셔도 됩니다.</p><p class="f-err" id="f-msg-err"></p></div>
             <div class="cur" id="cur" hidden>
               <button type="button" class="btn cur-open" id="cur-open" aria-expanded="false" aria-controls="cur-box">나에게 맞는 커리큘럼 확인하기</button>
               <div class="cur-box" id="cur-box" hidden>
@@ -2093,7 +2093,7 @@ gtag('config', 'G-0Q2XYD97K1', {
     function renderAskOut() {
       // Only when the visitor came from a course's own button: say which one goes with the inquiry.
       document.getElementById('ask-picked').hidden = !ask.course; document.getElementById('ask-picked-t').textContent = ask.course ? '함께 보내는 교육: ' + (ask.title || COURSE[ask.course].name) : '';
-      selCourse.value = ask.course; orgRadios.forEach(function (r) { r.checked = r.getAttribute('data-org') === ask.org; }); chkLesson.checked = ask.lesson;
+      selCourse.value = ask.course; orgRadios.forEach(function (r) { r.checked = r.getAttribute('data-org') === ask.org; }); if (msgBox) fitMsg(); chkLesson.checked = ask.lesson;
       fSubject.value = (ask.lesson ? '[출강·상세 교안 요청] ' : '[출강 문의] ') + (ask.title || courseName(ask.course));
     }
     function setCourse(c) { ask.course = COURSE[c] ? c : ''; ask.title = ''; renderAskOut(); }
@@ -2118,7 +2118,17 @@ gtag('config', 'G-0Q2XYD97K1', {
       goAsk();
     });
 
-    orgRadios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) ask.org = r.getAttribute('data-org'); }); });
+    // The message starts filled in. It follows the chosen organisation until the visitor edits it.
+    var msgBox = document.getElementById('f-msg'), MSG = {
+      company: '1월 둘째 주, 신입사원 25명, 2시간. AI는 거의 처음입니다.',
+      school: '1월 둘째 주, 2학년 학생 25명, 2시간. AI는 거의 처음입니다.',
+      bootcamp: '1월 둘째 주, 수강생 25명, 2시간. AI는 거의 처음입니다.'
+    };
+    function msgIsSample() { var v = msgBox.value.trim(); return Object.keys(MSG).some(function (k) { return MSG[k] === v; }); }
+    function fitMsg() { if (msgIsSample()) msgBox.value = MSG[ask.org] || MSG.company; }
+    // Tell 서승연 when the sample was sent as it was, so it is not read as a real date.
+    function msgText() { var v = msgBox.value.trim(); return msgIsSample() ? v + ' (예시 문구를 고치지 않고 보냄)' : v; }
+    orgRadios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) { ask.org = r.getAttribute('data-org'); fitMsg(); } }); });
 
     // Steps: home (three buttons) -> result. Each one is a history entry, so the back button and the browser's back all agree.
     var root = document.documentElement, flow = document.getElementById('flow');
@@ -2228,6 +2238,7 @@ gtag('config', 'G-0Q2XYD97K1', {
         data[el.name] = el.value.trim();
       });
       data['과정'] = ask.course ? (ask.title ? ask.title + ' (' + COURSE[ask.course].name + ')' : COURSE[ask.course].name) : '미정';
+      data[msgBox.name] = msgText();
       data._subject = fSubject.value + ' · ' + (document.getElementById('f-orgname').value.trim() || '기관 미기재');
       data._replyto = email;
       delete data._next;
@@ -2267,7 +2278,7 @@ gtag('config', 'G-0Q2XYD97K1', {
       if (!bad.length && FREE_MAIL.test(mail.value.trim().split('@')[1].toLowerCase())) { setErr(mail, '견적서와 커리큘럼은 회사·기관 메일로만 보내드립니다. 개인 메일이면 아래 문의 보내기를 눌러 주세요.'); bad = [mail]; }
       if (bad.length) { curStatus.textContent = '표시된 칸을 확인해 주세요.'; bad[0].focus(); return; }
       if (form.querySelector('[name="_honey"]').value) return;
-      var body = new URLSearchParams({ item: curItem.id, org: ORG_NAME[ask.org], name: document.getElementById('f-orgname').value.trim(), email: mail.value.trim(), phone: document.getElementById('f-phone').value.trim(), msg: document.getElementById('f-msg').value.trim(), agree: 'yes' });
+      var body = new URLSearchParams({ item: curItem.id, org: ORG_NAME[ask.org], name: document.getElementById('f-orgname').value.trim(), email: mail.value.trim(), phone: document.getElementById('f-phone').value.trim(), msg: msgText(), agree: 'yes' });
       var label = curSend.querySelector('span'), ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 40000);
       curSend.setAttribute('aria-busy', 'true'); label.textContent = '보내는 중…'; curStatus.textContent = '';
       fetch(MATERIAL_URL, { method: 'POST', body: body, signal: ctl ? ctl.signal : undefined })
@@ -2320,7 +2331,7 @@ gtag('config', 'G-0Q2XYD97K1', {
     });
     document.getElementById('f-again').addEventListener('click', function () {
       done.hidden = true; form.hidden = false; fStatus.textContent = '';
-      document.getElementById('f-msg').value = '';
+      msgBox.value = MSG[ask.org] || MSG.company;
       goAsk();
     });
     // Without the script the form posts to FormSubmit, which sends the visitor back here with ?sent=1.
