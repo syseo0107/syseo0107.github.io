@@ -416,7 +416,7 @@
      "name": "강의 문의는 어떻게 하나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "이 페이지 맨 아래 문의 양식에 과정과 기관명, 회신받을 이메일을 적어 보내 주세요. 교육 대상과 인원, 총 시수와 일정, 교육 목표를 함께 적어 주시면 커리큘럼 초안과 진행 방식을 회신드립니다. 메일(syseo@uxdbea.com)로 보내셔도 됩니다."
+      "text": "이 페이지 맨 아래 문의 양식에 날짜와 인원, 기관명, 회신받을 이메일을 적어 보내 주세요. 교육 대상과 총 시수, 교육 목표를 함께 적어 주시면 커리큘럼 초안과 진행 방식을 회신드립니다. 메일(syseo@uxdbea.com)로 보내셔도 됩니다."
      }
     }
    ]
@@ -1216,6 +1216,7 @@
   .f-done:focus { outline: none; }
   .contact .f-done-h { margin-top: 0; font-family: var(--font-display); font-size: 1.375rem; font-weight: 800; color: #FFFFFF; }
   .contact .f-done p { margin-top: 0; }
+  .contact .f-done .f-done-sum { font-size: 1.125rem; font-weight: 700; color: var(--on-ink); overflow-wrap: anywhere; }
   @media print { .ask-form .f-submit, .f-consent { display: none; } }
 
   /* 문의 폼: 필수 항목은 왼쪽, 부가 항목은 오른쪽 (모바일에서는 숨김) */
@@ -1975,7 +1976,7 @@ gtag('config', 'G-0Q2XYD97K1', {
         </details>
         <details>
           <summary><h3>강의 문의는 어떻게 하나요?</h3></summary>
-          <p>이 페이지 맨 아래 <a class="inline-link" href="#contact">문의 양식</a>에 과정과 기관명, 회신받을 이메일을 적어 보내 주세요. 교육 대상과 인원, 총 시수와 일정, 교육 목표를 함께 적어 주시면 커리큘럼 초안과 진행 방식을 회신드립니다. 메일(syseo@<wbr>uxdbea.com)로 보내셔도 됩니다.</p>
+          <p>이 페이지 맨 아래 <a class="inline-link" href="#contact">문의 양식</a>에 날짜와 인원, 기관명, 회신받을 이메일을 적어 보내 주세요. 교육 대상과 총 시수, 교육 목표를 함께 적어 주시면 커리큘럼 초안과 진행 방식을 회신드립니다. 메일(syseo@<wbr>uxdbea.com)로 보내셔도 됩니다.</p>
         </details>
       </div>
         </details>
@@ -1993,7 +1994,6 @@ gtag('config', 'G-0Q2XYD97K1', {
       </div>
       <form class="ask-form" id="ask-form" action="https://formsubmit.co/syseo@uxdbea.com" method="POST" novalidate>
         <input type="hidden" name="_subject" id="f-subject" value="[출강·수업 자료 요청] 과정 미정">
-        <input type="hidden" name="찾는 교육" id="f-track" value="미선택">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" value="https://uxdbea.com/?sent=1#contact">
@@ -2001,21 +2001,24 @@ gtag('config', 'G-0Q2XYD97K1', {
 
         <div class="f-cols">
           <div class="f-main">
-            <div class="f-field ask-sel" id="ask-sel" tabindex="-1"><label for="ask-course">문의하실 과정</label><select id="ask-course" name="과정"><option value="">잘 모르겠어요 (추천받기)</option><option value="automation">생성형 AI 업무자동화</option><option value="pm">PM·서비스 기획 실무</option><option value="vibe">바이브코딩 AI 서비스 MVP</option><option value="rag">LLM 챗봇·RAG 개발</option><option value="startup">AI 신사업·MVP 코칭</option><option value="youth">청소년 AI 콘텐츠 특강 (학교)</option></select><p class="ask-note" id="ask-note" role="status" aria-live="polite"></p><label class="ask-check ask-check-sm"><input type="checkbox" id="ask-lesson" name="상세 수업 자료 요청" value="예" checked><span>상세 수업 자료도 함께 받아 보기</span></label></div>
+            <div class="f-pair f-pair-pc ask-sel" id="ask-sel" role="group" aria-label="날짜와 인원" tabindex="-1">
+              <div class="f-field"><label for="f-date">날짜</label><input id="f-date" name="날짜" type="text" autocomplete="off" placeholder="예: 1월 둘째 주, 미정" aria-describedby="f-date-err"><p class="f-err" id="f-date-err"></p></div>
+              <div class="f-field"><label for="f-aud">인원</label><input id="f-aud" name="인원" type="text" autocomplete="off" placeholder="예: 신입사원 25명" aria-describedby="f-aud-err"><p class="f-err" id="f-aud-err"></p></div>
+            </div>
+            <input type="hidden" name="찾는 교육" id="f-track" value="미선택">
             <div class="f-pair f-pair-pc">
               <div class="f-field"><label for="f-orgname">기관명 / 담당자 성함<b class="req" aria-hidden="true">*</b></label><input id="f-orgname" name="기관명 / 담당자 성함" type="text" required aria-required="true" autocomplete="organization" placeholder="예: ○○주식회사 / 홍길동" aria-describedby="f-orgname-err"><p class="f-err" id="f-orgname-err"></p></div>
               <div class="f-field"><label for="f-email">이메일<b class="req" aria-hidden="true">*</b></label><input id="f-email" name="이메일" type="email" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="f-email-err f-email-hint"><p class="f-hint" id="f-email-hint">회신을 받으실 주소입니다.</p><p class="f-err" id="f-email-err"></p></div>
             </div>
-            <div class="f-field"><label for="f-msg">날짜, 인원, 궁금하신 점</label><textarea id="f-msg" name="문의 내용" rows="3" placeholder="예: 1월 둘째 주, 신입사원 25명, 2시간. AI는 거의 처음입니다." aria-describedby="f-msg-err"></textarea><p class="f-err" id="f-msg-err"></p></div>
+            <div class="f-field ask-course"><label for="ask-course">문의하실 과정</label><select id="ask-course" name="과정"><option value="">잘 모르겠어요 (추천받기)</option><option value="automation">생성형 AI 업무자동화</option><option value="pm">PM·서비스 기획 실무</option><option value="vibe">바이브코딩 AI 서비스 MVP</option><option value="rag">LLM 챗봇·RAG 개발</option><option value="startup">AI 신사업·MVP 코칭</option><option value="youth">청소년 AI 콘텐츠 특강 (학교)</option></select><p class="ask-note" id="ask-note" role="status" aria-live="polite"></p><label class="ask-check ask-check-sm"><input type="checkbox" id="ask-lesson" name="상세 수업 자료 요청" value="예" checked><span>상세 수업 자료도 함께 받아 보기</span></label></div>
+            <div class="f-field"><label for="f-msg">궁금하신 점</label><textarea id="f-msg" name="문의 내용" rows="2" placeholder="예: 2시간 특강을 생각합니다. AI는 거의 처음입니다." aria-describedby="f-msg-err"></textarea><p class="f-err" id="f-msg-err"></p></div>
           </div>
 
           <details class="f-side f-more" id="f-more">
-            <summary><span class="f-more-t">일정·대상 등 더 알려 주기</span><span class="f-opt">선택</span><span class="f-more-meta" id="f-more-meta"></span></summary>
+            <summary><span class="f-more-t">교육 시간·연락처 등 더 알려 주기</span><span class="f-opt">선택</span><span class="f-more-meta" id="f-more-meta"></span></summary>
             <div class="f-more-body">
             <div class="f-field"><label for="ask-org">기관 유형</label><select id="ask-org" name="기관 유형"><option value="">미선택</option><option value="company">기업</option><option value="public">공공기관</option><option value="bootcamp">부트캠프·교육기관</option><option value="school">학교</option></select></div>
             <div class="f-field"><label for="ask-time">교육 시간</label><select id="ask-time" name="교육 시간" aria-describedby="ask-time-hint"><option value="">미정 (상담 후 결정)</option><option value="120">120분</option><option value="180">180분</option><option value="long">장기 과정 (협의)</option></select><p class="ask-hint" id="ask-time-hint"></p></div>
-            <div class="f-field"><label for="f-date">희망 일시</label><input id="f-date" name="희망 일시" type="text" placeholder="예: 3월 둘째 주 화·목 오후" aria-describedby="f-date-err"><p class="f-err" id="f-date-err"></p></div>
-            <div class="f-field"><label for="f-aud">교육 대상과 인원</label><input id="f-aud" name="교육 대상과 인원" type="text" placeholder="예: 신입사원 25명" aria-describedby="f-aud-err"><p class="f-err" id="f-aud-err"></p></div>
             <div class="f-field"><label for="f-env">실습 환경</label><input id="f-env" name="실습 환경" type="text" placeholder="예: 노트북 지참, 와이파이 가능" aria-describedby="f-env-err"><p class="f-err" id="f-env-err"></p></div>
             <div class="f-field"><label for="f-phone">연락처</label><input id="f-phone" name="연락처" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err"><p class="f-err" id="f-phone-err"></p></div>
             </div>
@@ -2037,6 +2040,7 @@ gtag('config', 'G-0Q2XYD97K1', {
       </form>
       <div class="f-done" id="f-done" tabindex="-1" hidden>
         <p class="f-done-h">문의를 보냈습니다</p>
+        <p class="f-done-sum" id="f-done-sum" hidden></p>
         <p id="f-done-msg">확인 후 적어 주신 이메일로 회신드리겠습니다.</p>
         <button type="button" class="btn btn-line" id="f-again">다른 문의 작성하기</button>
       </div>
@@ -2250,7 +2254,9 @@ gtag('config', 'G-0Q2XYD97K1', {
     var contactSec = document.getElementById('contact'), askSel = document.getElementById('ask-sel'), reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)'), flashT;
     function goAsk() {
       contactSec.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-      try { selCourse.focus({ preventScroll: true }); } catch (e) { selCourse.focus(); }
+      // The date comes first. On touch screens focus the pair, not the field, so the keyboard does not cover the form.
+      var first = window.matchMedia('(pointer: coarse)').matches ? askSel : document.getElementById('f-date');
+      try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
       askSel.classList.add('is-flash'); clearTimeout(flashT); flashT = setTimeout(function () { askSel.classList.remove('is-flash'); }, 1600);
     }
     document.addEventListener('click', function (e) {
@@ -2414,6 +2420,8 @@ gtag('config', 'G-0Q2XYD97K1', {
             // Analytics: count the inquiry only. Never pass what the visitor typed.
             try { gtag('event', 'generate_lead', { form_id: 'ask-form' }); } catch (e3) {}
             form.hidden = true; done.hidden = false;
+            var sum = document.getElementById('f-done-sum'), got = [['f-date', '날짜'], ['f-aud', '인원']].map(function (x) { var v = document.getElementById(x[0]).value.trim(); return v ? x[1] + ': ' + v : ''; }).filter(Boolean);
+            sum.textContent = got.join(' · '); sum.hidden = !got.length;
             doneMsg.textContent = '확인 후 ' + email + ' 주소로 회신드리겠습니다.';
             try { done.focus({ preventScroll: true }); } catch (e2) { done.focus(); }
             done.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
