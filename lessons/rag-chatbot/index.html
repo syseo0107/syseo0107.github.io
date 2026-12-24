@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>사내 문서로 답하는 RAG 챗봇 예시 교안 · LLM 챗봇 · RAG 개발 | AI 강사 서승연</title>
-<meta name="description" content="「LLM 챗봇 · RAG 개발」 4회 스터디 중 2회차 2교시 「문서를 넣고 검색되게 만들기」 60분 교안. 복리후생 규정을 조각으로 나눠 벡터DB에 넣고, 출처 조항을 밝히며 답하는 챗봇을 만듭니다.">
+<title>사내 문서로 답하는 RAG 챗봇 교육 소개 | AI 강사 서승연</title>
+<meta name="description" content="사내 문서로 답하는 RAG 챗봇. 개발 입문자·AI 서비스 기획자 대상 4회 스터디. 결과물: 출처를 밝히며 답하는 규정 Q&amp;amp;A 챗봇. 상세 교안과 커리큘럼은 회사·기관 메일로 보내드립니다.">
 <meta name="author" content="서승연">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://uxdbea.com/lessons/rag-chatbot/">
@@ -12,10 +12,10 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="uxdbea">
 <meta property="og:url" content="https://uxdbea.com/lessons/rag-chatbot/">
-<meta property="og:title" content="사내 문서로 답하는 RAG 챗봇 예시 교안 · LLM 챗봇 · RAG 개발 | AI 강사 서승연">
-<meta property="og:description" content="「LLM 챗봇 · RAG 개발」 4회 스터디 중 2회차 2교시 「문서를 넣고 검색되게 만들기」 60분 교안. 복리후생 규정을 조각으로 나눠 벡터DB에 넣고, 출처 조항을 밝히며 답하는 챗봇을 만듭니다.">
+<meta property="og:title" content="사내 문서로 답하는 RAG 챗봇 교육 소개 | AI 강사 서승연">
+<meta property="og:description" content="사내 문서로 답하는 RAG 챗봇. 개발 입문자·AI 서비스 기획자 대상 4회 스터디. 결과물: 출처를 밝히며 답하는 규정 Q&amp;amp;A 챗봇. 상세 교안과 커리큘럼은 회사·기관 메일로 보내드립니다.">
 <meta property="og:image" content="https://uxdbea.com/lessons/rag-chatbot/og.png?v=1">
-<meta property="og:image:alt" content="사내 문서로 답하는 RAG 챗봇 예시 교안. 개발 입문자 대상 4회 스터디, 출처를 밝히며 답하는 챗봇을 만듭니다. AI 강사 서승연.">
+<meta property="og:image:alt" content="사내 문서로 답하는 RAG 챗봇 교육 소개. 개발 입문자·AI 서비스 기획자 대상 4회 스터디. AI 강사 서승연.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,12 +48,11 @@
    "@type": "LearningResource",
    "@id": "https://uxdbea.com/lessons/rag-chatbot/#lesson",
    "url": "https://uxdbea.com/lessons/rag-chatbot/",
-   "name": "사내 문서로 답하는 RAG 챗봇 예시 교안",
-   "description": "「LLM 챗봇 · RAG 개발」 4회 스터디 중 2회차 2교시 「문서를 넣고 검색되게 만들기」 60분 교안. 복리후생 규정을 조각으로 나눠 벡터DB에 넣고, 출처 조항을 밝히며 답하는 챗봇을 만듭니다.",
+   "name": "사내 문서로 답하는 RAG 챗봇 교육 소개",
+   "description": "사내 문서로 답하는 RAG 챗봇. 개발 입문자·AI 서비스 기획자 대상 4회 스터디. 결과물: 출처를 밝히며 답하는 규정 Q&amp;A 챗봇. 상세 교안과 커리큘럼은 회사·기관 메일로 보내드립니다.",
    "inLanguage": "ko",
-   "learningResourceType": "교안",
+   "learningResourceType": "교육 소개",
    "educationalLevel": "입문",
-   "teaches": "RAG, 청크 나누기, 임베딩, 벡터DB 검색, LangChain, 출처를 밝히는 프롬프트, 챗봇 답변 평가, API 비용 관리",
    "timeRequired": "PT12H",
    "author": {
     "@id": "https://uxdbea.com/#person"
@@ -65,7 +64,12 @@
    "audience": {
     "@type": "Audience",
     "audienceType": "개발 입문자, AI 서비스 기획자, 직장인"
-   }
+   },
+   "teaches": [
+    "문서를 찾아 답하는 챗봇의 흐름을 내 말로 설명할 수 있습니다",
+    "규정 문서에서 근거를 찾아 출처와 함께 답하는 챗봇을 실행할 수 있습니다",
+    "틀린 답이 나온 이유가 검색인지 요청문인지 구분할 수 있습니다"
+   ]
   },
   {
    "@type": "BreadcrumbList",
@@ -79,13 +83,13 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "수업 자료",
+     "name": "교육 소개",
      "item": "https://uxdbea.com/#lessons"
     },
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "사내 문서로 답하는 RAG 챗봇 예시 교안",
+     "name": "사내 문서로 답하는 RAG 챗봇",
      "item": "https://uxdbea.com/lessons/rag-chatbot/"
     }
    ]
@@ -118,7 +122,7 @@ gtag('config', 'G-0Q2XYD97K1', {
     <a class="brand" href="/" aria-label="uxdbea 서승연 프로필로 이동"><svg class="brand-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M8 0H24A8 8 0 0 1 32 8V24A8 8 0 0 1 24 32H8A8 8 0 0 1 0 24V8A8 8 0 0 1 8 0ZM10 6H11A1.5 1.5 0 0 1 12.5 7.5V12H18.5A5 5 0 0 1 23.5 17V26H10A1.5 1.5 0 0 1 8.5 24.5V7.5A1.5 1.5 0 0 1 10 6ZM14 16H18A1.5 1.5 0 0 1 19.5 17.5V20.5A1.5 1.5 0 0 1 18 22H14A1.5 1.5 0 0 1 12.5 20.5V17.5A1.5 1.5 0 0 1 14 16Z"/></svg><span class="brand-name">uxdbea</span></a>
     <nav class="nav" aria-label="사이트 이동">
       <a href="/#courses">교육 과정</a>
-      <a href="/#lessons">수업 자료</a>
+      <a href="/#lessons">교육 소개</a>
       <a href="/#contact">문의</a>
     </nav>
   </div>
@@ -126,12 +130,12 @@ gtag('config', 'G-0Q2XYD97K1', {
 <main id="main">
   <div class="wrap">
     <nav class="crumbs" aria-label="현재 위치">
-      <ol><li><a href="/">홈</a></li><li><a href="/#lessons">수업 자료</a></li><li aria-current="page">RAG 챗봇</li></ol>
+      <ol><li><a href="/">홈</a></li><li><a href="/#lessons">교육 소개</a></li><li aria-current="page">RAG 챗봇</li></ol>
     </nav>
     <div class="lesson-hero">
-      <p class="kicker"><span class="pill">예시 교안</span>교육 과정 「LLM 챗봇 · RAG 개발」의 한 교시를 교안으로 구성</p>
+      <p class="kicker"><span class="pill">교육 소개</span></p>
       <h1>사내 문서로 답하는 RAG 챗봇</h1>
-      <p class="sub">4회 스터디 중 2회차 (3시간) · 2교시 「문서를 넣고 검색되게 만들기」 60분 교안</p>
+      <p class="sub">개발 입문자·AI 서비스 기획자 대상 4회 스터디</p>
       <p class="lead">사내 규정을 넣으면, 질문에 맞는 조항을 찾아 출처와 함께 답하는 챗봇을 만듭니다. 이 교시에서는 문서를 조각으로 나누고 벡터DB에 넣어, 질문하면 알맞은 조항이 검색되게 만듭니다.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="mailto:syseo@uxdbea.com?subject=%5B%EA%B5%90%EC%95%88%20%EB%AC%B8%EC%9D%98%5D%20%EC%82%AC%EB%82%B4%20%EB%AC%B8%EC%84%9C%EB%A1%9C%20%EB%8B%B5%ED%95%98%EB%8A%94%20RAG%20%EC%B1%97%EB%B4%87&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%84%9C%EC%8A%B9%EC%97%B0%20%EA%B0%95%EC%82%AC%EB%8B%98.%0Auxdbea.com%EC%97%90%EC%84%9C%20%E3%80%8C%EC%82%AC%EB%82%B4%20%EB%AC%B8%EC%84%9C%EB%A1%9C%20%EB%8B%B5%ED%95%98%EB%8A%94%20RAG%20%EC%B1%97%EB%B4%87%E3%80%8D%20%EA%B5%90%EC%95%88%EC%9D%84%20%EB%B3%B4%EA%B3%A0%20%EA%B0%95%EC%9D%98%EB%A5%BC%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A-%20%EA%B5%90%EC%95%88%3A%20%EC%82%AC%EB%82%B4%20%EB%AC%B8%EC%84%9C%EB%A1%9C%20%EB%8B%B5%ED%95%98%EB%8A%94%20RAG%20%EC%B1%97%EB%B4%87%20%284%ED%9A%8C%20%EC%8A%A4%ED%84%B0%EB%94%94%20%EC%A4%91%202%ED%9A%8C%EC%B0%A8%20%283%EC%8B%9C%EA%B0%84%29%20%C2%B7%202%EA%B5%90%EC%8B%9C%20%E3%80%8C%EB%AC%B8%EC%84%9C%EB%A5%BC%20%EB%84%A3%EA%B3%A0%20%EA%B2%80%EC%83%89%EB%90%98%EA%B2%8C%20%EB%A7%8C%EB%93%A4%EA%B8%B0%E3%80%8D%2060%EB%B6%84%20%EA%B5%90%EC%95%88%29%0A-%20%EA%B5%90%EC%95%88%20%EB%A7%81%ED%81%AC%3A%20https%3A%2F%2Fuxdbea.com%2Flessons%2Frag-chatbot%2F%0A%0A%5B%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%5D%0A1.%20%EA%B8%B0%EA%B4%80%EB%AA%85%3A%0A2.%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EC%84%B1%ED%95%A8%C2%B7%EC%97%B0%EB%9D%BD%EC%B2%98%3A%0A3.%20%EA%B5%90%EC%9C%A1%20%EB%8C%80%EC%83%81%C2%B7%EC%9D%B8%EC%9B%90%3A%20%28%EA%B5%90%EC%95%88%20%EA%B8%B0%EC%A4%80%20%EB%8C%80%EC%83%81%3A%20%EA%B0%9C%EB%B0%9C%20%EC%9E%85%EB%AC%B8%EC%9E%90%2C%20AI%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EA%B8%B0%ED%9A%8D%EC%9E%90%29%0A4.%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%20%28%EB%82%A0%EC%A7%9C%C2%B7%EC%9A%94%EC%9D%BC%C2%B7%EC%8B%9C%EA%B0%84%EB%8C%80%29%3A%0A5.%20%ED%9D%AC%EB%A7%9D%20%EA%B5%90%EC%9C%A1%20%EC%8B%9C%EA%B0%84%3A%20%28%EA%B5%90%EC%95%88%20%EA%B8%B0%EC%A4%80%3A%20%ED%9A%8C%EC%B0%A8%EB%8B%B9%203%EC%8B%9C%EA%B0%84%20%C2%B7%204%ED%9A%8C%29%0A6.%20%EC%A7%84%ED%96%89%20%EB%B0%A9%EC%8B%9D%3A%20%EB%8C%80%EB%A9%B4%28%EC%A3%BC%EC%86%8C%29%20%2F%20%EC%98%A8%EB%9D%BC%EC%9D%B8%0A7.%20%EC%8B%A4%EC%8A%B5%20%ED%99%98%EA%B2%BD%3A%20%EA%B0%9C%EC%9D%B8%20%EB%85%B8%ED%8A%B8%EB%B6%81%C2%B7PC%20%EC%97%AC%EB%B6%80%2C%20%EC%99%80%EC%9D%B4%ED%8C%8C%EC%9D%B4%0A8.%20%EA%B5%90%EC%95%88%EC%97%90%EC%84%9C%20%EB%B0%94%EA%BE%B8%EA%B1%B0%EB%82%98%20%EB%8D%94%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%82%B4%EC%9A%A9%3A%0A9.%20%EC%98%88%EC%82%B0%20%EB%98%90%EB%8A%94%20%EA%B0%95%EC%82%AC%EB%A3%8C%20%EA%B8%B0%EC%A4%80%20%28%EC%9E%88%EC%9C%BC%EB%A9%B4%29%3A%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4.%0A">이 교안으로 문의하기</a>
@@ -146,496 +150,26 @@ gtag('config', 'G-0Q2XYD97K1', {
       <p class="by"><strong>강사 서승연</strong>서비스 기획 실무 10년 · 고용노동부 NCS 확인강사</p>
     </div>
 
-    <div class="lesson">
-      <aside class="toc">
-        <nav aria-label="교안 차례">
-          <h2>차례</h2>
-          <ol>
-            <li><a href="#why">교육 설계 이유</a></li>
-            <li><a href="#target">대상과 페인포인트</a></li>
-            <li><a href="#structure">과정 흐름 · 산출물 · 비용</a></li>
-            <li><a href="#pipeline">RAG가 일하는 순서</a></li>
-            <li><a href="#doc">오늘 넣을 문서</a></li>
-            <li><a href="#chunk">조각 크기와 겹침</a></li>
-            <li><a href="#code">실습 코드</a></li>
-            <li><a href="#example">질문 → 검색 → 답변</a></li>
-            <li><a href="#eval">평가표와 산출물 확인</a></li>
-            <li><a href="#practice">60분 실습 진행</a></li>
-            <li><a href="#stuck">막혔을 때</a></li>
-          </ol>
-        </nav>
-      </aside>
-
-      <div>
-        <section class="part" id="why" aria-labelledby="why-h">
-          <p class="part-label">교육 설계 이유</p>
-          <h2 id="why-h">챗봇이 틀리는 이유는 모델이 아니라, 문서를 찾아 넣는 구조가 없어서입니다</h2>
-          <p class="desc">이 과정은 "우리 회사 문서로 답하는 챗봇"을 처음 만들어 보려는 입문자와 기획자를 위한 과정입니다.</p>
-          <div class="block why-text">
-            <p>많은 직장인이 이미 ChatGPT에 사내 규정을 물어봤습니다. 답은 빠르고 그럴듯합니다. 그런데 "교육비는 연 얼마까지 지원되나요?"처럼 우리 회사에만 있는 숫자를 물으면, 모델은 일반적인 회사 이야기를 지어냅니다. 그래서 규정 전문을 통째로 붙여 넣어 보지만, 문서가 길어질수록 답이 흐려지고 어느 조항이 근거인지 알 수 없습니다.</p>
-            <p>문제는 모델 성능이 아니라, 질문에 맞는 조항을 먼저 찾아서 근거로 넣는 구조를 만들지 않았다는 데 있습니다. 사람도 규정집을 처음부터 다 읽지 않고, 목차에서 해당 조항을 찾아 읽은 뒤 답합니다. RAG는 이 "찾아 읽고 답하기"를 코드로 옮기는 일입니다.</p>
-            <p>이 교시에서는 가상 회사의 복리후생 규정을 조각으로 나눠 벡터DB(뜻이 비슷한 글을 찾아 주는 저장소, 여기서는 ChromaDB)에 넣고, 질문하면 비슷한 조항 3개를 찾아 그 안에서만 답하게 만듭니다. 답 끝에는 출처 조항을 붙이고, 규정에 없는 질문에는 "찾지 못했습니다"라고 답하게 합니다.</p>
-          </div>
-          <h3 class="sub-h">학습 목표</h3>
-          <ul class="checks block">
-            <li>문서 → 조각 → 임베딩 → 벡터DB → 검색 → 답변으로 이어지는 RAG 흐름을 자기 말로 설명할 수 있습니다.</li>
-            <li>LangChain과 ChromaDB로 규정 문서를 검색되게 만들고, 출처 조항을 밝히며 답하는 챗봇을 실행할 수 있습니다.</li>
-            <li>테스트 질문 평가표로 틀린 답의 원인이 검색인지 프롬프트인지 구분할 수 있습니다.</li>
-          </ul>
-        </section>
-
-        <section class="part" id="target" aria-labelledby="target-h">
-          <p class="part-label">교육 대상 및 페인포인트</p>
-          <h2 id="target-h">API로 질문은 보내 봤지만, 문서로 답하게 해 본 적은 없는 분이 대상입니다</h2>
-          <p class="desc">대상은 ChatGPT를 업무에 써 본 직장인, 개발 입문자, AI 서비스 기획자입니다. 파이썬은 코드를 복사해 실행하고 변수 한 줄을 바꿀 정도면 됩니다. 1회차에서 API 키를 설정하고 코드로 첫 질문을 보내 본 상태로 시작합니다. 임베딩의 수학 원리나 벡터DB 운영 지식은 필요하지 않습니다.</p>
-          <ol class="cards c2 block">
-            <li class="card"><h3>"ChatGPT에 규정을 물으면 우리 회사에 없는 내용을 지어내요"</h3><p>검색한 조항 안에서만 답하고, 없으면 "찾지 못했습니다"라고 답하게 하는 프롬프트 규칙</p><p class="out">해결 · 2회 1·2교시</p></li>
-            <li class="card"><h3>"규정을 통째로 붙여 넣으면 답이 흐려지고 근거를 모르겠어요"</h3><p>조항 하나 크기로 조각을 나누고, 비슷한 조각 3개만 넣어 답 끝에 출처 조항 표기</p><p class="out">해결 · 2회 2교시</p></li>
-            <li class="card"><h3>"만들긴 했는데 잘 되는 건지 판단할 기준이 없어요"</h3><p>정답 조항을 정해 둔 테스트 질문 평가표로 맞음·틀림·출처 누락 기록</p><p class="out">해결 · 2회 2·3교시 → 3회</p></li>
-            <li class="card"><h3>"API 비용이 얼마나 나올지, 키가 새지 않을지 불안해요"</h3><p>키는 환경 변수, 선불 충전 후 상한 고정, 멈추면 다시 실행하지 않는 규칙</p><p class="out">해결 · 1회 → 2회 2교시 시작 10분</p></li>
-          </ol>
-        </section>
-
-        <section class="part" id="structure" aria-labelledby="structure-h">
-          <p class="part-label">전체 교육 흐름 · 4회 × 3시간</p>
-          <h2 id="structure-h">4회 동안 프롬프트에서 시작해 시연할 수 있는 챗봇까지 만듭니다</h2>
-          <figure class="dg block">
-            <figcaption class="dg-cap">검색을 먼저 완성하고, 평가로 고친 뒤, 화면은 마지막에 붙입니다<small>4회 × 3시간 · 이 교안은 2회차</small></figcaption>
-            <ol class="dg-flow is-numbered">
-              <li><div class="dg-node"><strong>프롬프트</strong><span>API 키 설정, 코드로 첫 질문</span></div></li>
-              <li><div class="dg-node is-on"><strong>RAG 기초</strong><span>조각 → 벡터DB → 출처 있는 답</span><em>이 교안 회차</em></div></li>
-              <li><div class="dg-node"><strong>평가와 개선</strong><span>평가표 10개로 고치기</span></div></li>
-              <li><div class="dg-node"><strong>화면과 시연</strong><span>웹 화면 연결, 발표</span></div></li>
-            </ol>
-          </figure>
-          <ul class="checks block">
-            <li>검색이 먼저 되어야 답 품질을 평가할 수 있습니다. 그래서 2회차에 검색과 출처 표기를 끝내고, 3회차에 평가표로 고칩니다.</li>
-            <li>화면은 마지막에 붙입니다. 평가표로 확인하지 않은 챗봇에 화면부터 붙이면, 틀린 답도 그럴듯해 보이기 때문입니다.</li>
-          </ul>
-          <ol class="cards c4 block">
-            <li class="card">
-              <div class="top"><span class="no">1회</span><span class="tag num">3시간</span></div>
-              <h3>LLM·API와 프롬프트</h3>
-              <ul><li>API 키 발급과 환경 변수 설정</li><li>코드로 첫 질문 보내기</li><li>역할·조건을 담은 프롬프트</li></ul>
-              <p class="out">산출물 · 규정 안내 프롬프트 v1</p>
-            </li>
-            <li class="card on">
-              <div class="top"><span class="no">2회</span><span class="tag">이 교안 회차</span></div>
-              <h3>RAG 기초</h3>
-              <ul><li>문서 조각 나누기와 임베딩</li><li>ChromaDB 저장과 검색</li><li>출처를 밝히는 답변</li></ul>
-              <p class="out">산출물 · 규정 검색 챗봇 v1 (터미널)</p>
-            </li>
-            <li class="card">
-              <div class="top"><span class="no">3회</span><span class="tag num">3시간</span></div>
-              <h3>답변 품질 평가와 개선</h3>
-              <ul><li>테스트 질문 10개 평가표</li><li>조각 크기·검색 개수·프롬프트 조정</li><li>개선 전후 비교</li></ul>
-              <p class="out">산출물 · 평가표 + 개선 기록</p>
-            </li>
-            <li class="card">
-              <div class="top"><span class="no">4회</span><span class="tag num">3시간</span></div>
-              <h3>화면 붙이고 시연</h3>
-              <ul><li>간단한 웹 화면 연결 (예: Streamlit)</li><li>시연 시나리오 작성</li><li>발표와 상호 피드백</li></ul>
-              <p class="out">산출물 · 시연용 규정 Q&amp;A 챗봇</p>
-            </li>
-          </ol>
-          <h3 class="sub-h">2회차 3시간은 이렇게 나눕니다</h3>
-          <figure class="dg block">
-            <figcaption class="dg-cap">180분 중 직접 실행하는 시간이 2·3교시 110분입니다<small>1교시 이해 → 2교시 예시 문서로 만들기 → 3교시 내 문서로 바꾸기</small></figcaption>
-            <div class="dg-gantt" style="--total:180">
-              <div class="dg-row"><span class="dg-lab">1교시</span><div class="dg-track"><span class="dg-bar" style="--s:0;--d:50">RAG가 필요한 이유 50분</span></div></div>
-              <div class="dg-row"><span class="dg-lab">쉬는 시간</span><div class="dg-track"><span class="dg-bar is-break" style="--s:50;--d:10">10분</span></div></div>
-              <div class="dg-row"><span class="dg-lab">2교시</span><div class="dg-track"><span class="dg-bar is-on" style="--s:60;--d:60">검색되게 만들기 60분</span></div></div>
-              <div class="dg-row"><span class="dg-lab">쉬는 시간</span><div class="dg-track"><span class="dg-bar is-break" style="--s:120;--d:10">10분</span></div></div>
-              <div class="dg-row"><span class="dg-lab">3교시</span><div class="dg-track"><span class="dg-bar" style="--s:130;--d:50">내 문서로 바꾸기 50분</span></div></div>
-            </div>
-            <div class="dg-axis" aria-hidden="true"><span>0</span><span>60</span><span>120</span><span>180분</span></div>
-            <p class="dg-legend"><span><i></i>1·3교시</span><span><i class="is-on"></i>이 교안 (2교시)</span><span><i class="is-break"></i>쉬는 시간</span></p>
-            <p class="dg-note">수업 50 + 60 + 50분, 쉬는 시간 10분 두 번으로 3시간입니다.</p>
-          </figure>
-          <ol class="cards c3 block">
-            <li class="card">
-              <div class="top"><span class="no">1교시</span><span class="tag num">50분</span></div>
-              <h3>RAG가 필요한 이유</h3>
-              <ul><li>문서 없이 물으면 지어내는 모습 시연</li><li>RAG 흐름 7단계 그려 보기</li></ul>
-              <p class="out">산출물 ① RAG 흐름도</p>
-            </li>
-            <li class="card on">
-              <div class="top"><span class="no">2교시</span><span class="tag num">60분 · 이 교안</span></div>
-              <h3>문서를 넣고 검색되게 만들기</h3>
-              <ul><li>예시 규정을 조각으로 나눠 ChromaDB에 저장</li><li>질문 → 조각 3개 검색 → 출처 있는 답변</li></ul>
-              <p class="out">산출물 ② <code>rag_basic.py</code> · <code>chroma_db/</code> · 테스트 캡처</p>
-            </li>
-            <li class="card">
-              <div class="top"><span class="no">3교시</span><span class="tag num">50분</span></div>
-              <h3>내 문서로 바꿔 보기</h3>
-              <ul><li>공개해도 되는 문서로 교체</li><li>테스트 질문을 10개로 늘리기</li><li>3회차에 고칠 점 적기</li></ul>
-              <p class="out">산출물 ③ 평가표 10행</p>
-            </li>
-          </ol>
-          <h3 class="sub-h">2회차 최종 산출물 정의</h3>
-          <dl class="kv block">
-            <div><dt>① 1교시</dt><dd><b>RAG 흐름도</b> 문서 → 조각 → 임베딩 → 벡터DB → 질문 임베딩 → 검색 → 답변+출처 7단계를 자기 말로 적은 한 장</dd></div>
-            <div><dt>② 2교시</dt><dd><b><code>rag_basic.py</code> + <code>chroma_db/</code></b> 예시 규정 9개 조각이 저장된 ChromaDB 폴더와 실행 코드<br><b>테스트 캡처</b> 출처 조항이 포함된 답변 1건, "규정에서 찾지 못했습니다" 답변 1건을 찍은 화면 + 평가표 5행</dd></div>
-            <div><dt>③ 3교시</dt><dd><b>내 문서 챗봇 + 평가표 10행</b> 공개해도 되는 문서로 바꾼 챗봇과, 틀린 행마다 원인(검색 / 프롬프트)을 적은 평가표</dd></div>
-          </dl>
-          <h3 class="sub-h">이 교육에서 쓰는 도구와 비용</h3>
-          <dl class="kv block">
-            <div><dt>Python · LangChain</dt><dd><b>역할</b> 문서 나누기, 임베딩·답변 모델 연결 (<code>langchain-text-splitters</code>, <code>langchain-openai</code>, <code>langchain-chroma</code>)<br><b>비용</b> 무료 (오픈소스)</dd></div>
-            <div><dt>ChromaDB</dt><dd><b>역할</b> 조각과 임베딩을 저장하고 비슷한 조각을 찾는 벡터DB. 내 PC의 <code>chroma_db/</code> 폴더에 저장합니다<br><b>비용</b> 무료 (오픈소스, 로컬 실행)</dd></div>
-            <div><dt>OpenAI API</dt><dd><b>역할</b> 조각·질문 임베딩과 답변 생성<br><b>비용</b> 종량제. 수강생 각자 선불 충전 후 상한을 고정합니다. 기관 계정을 쓰는 경우 기관 정책을 따릅니다</dd></div>
-            <div><dt>코드 편집기</dt><dd><b>역할</b> 코드 열기와 실행 (예: VS Code)<br><b>비용</b> 무료</dd></div>
-          </dl>
-          <ul class="checks block">
-            <li>API 키는 환경 변수에만 두고, 코드·출력·화면 어디에도 값을 찍지 않습니다.</li>
-            <li>OpenAI API는 선불 충전이 필요합니다. 충전하지 않으면 첫 실행에서 429 "no credits" 오류가 납니다.</li>
-            <li>실행이 반복되다 멈추면 원인을 고치기 전에는 다시 실행하지 않습니다. 반복은 곧 비용입니다.</li>
-            <li>실습 코드는 실행할 때마다 조각 9개를 다시 임베딩합니다. 예시 문서가 작아 부담이 적지만, 큰 문서는 저장과 질문을 나누는 방법을 3회차에 다룹니다.</li>
-          </ul>
-        </section>
-
-        <section class="part" id="pipeline" aria-labelledby="pipeline-h">
-          <p class="part-label">2교시 · 개념 정리</p>
-          <h2 id="pipeline-h">RAG는 미리 넣어 두고, 질문할 때 찾아서 답합니다</h2>
-          <p class="desc">RAG는 "검색해서 찾은 글을 프롬프트에 붙여 답하게 하는 방식"입니다. 준비 단계 4개는 문서가 바뀔 때, 질문 단계 3개는 질문할 때마다 실행합니다.</p>
-          <h3 class="sub-h">준비 단계 · 문서를 넣어 둡니다 (인덱싱)</h3>
-          <figure class="dg block">
-            <figcaption class="dg-cap">1~4단계는 문서가 바뀔 때만 다시 합니다<small>준비 단계 · 결과는 <code>chroma_db/</code> 폴더에 저장됩니다</small></figcaption>
-            <ol class="dg-flow">
-              <li><div class="dg-node"><em>1단계</em><strong>문서</strong><span>규정 텍스트 파일을 읽습니다</span></div></li>
-              <li><div class="dg-node"><em>2단계</em><strong>조각 나누기</strong><span>조항 하나 크기(청크)로 자릅니다</span></div></li>
-              <li><div class="dg-node"><em>3단계</em><strong>임베딩</strong><span>조각의 뜻을 숫자 목록(벡터)으로 바꿉니다</span></div></li>
-              <li><div class="dg-node is-on"><em>4단계</em><strong>벡터DB 저장</strong><span>조각 글과 벡터를 함께 ChromaDB에 넣습니다</span></div></li>
-            </ol>
-            <p class="dg-back"><span>↻ 규정이 바뀌면 1단계부터 다시 저장합니다</span></p>
-          </figure>
-          <h3 class="sub-h">질문 단계 · 찾아서 답합니다 (질문마다)</h3>
-          <figure class="dg block">
-            <figcaption class="dg-cap">5~7단계는 질문할 때마다 실행하고, 답은 찾은 조각 안에서만 만듭니다<small>질문 단계 · 4단계에서 저장한 벡터DB를 씁니다</small></figcaption>
-            <ol class="dg-flow">
-              <li><div class="dg-node"><em>5단계</em><strong>질문 임베딩</strong><span>질문도 같은 방식으로 벡터로 바꿉니다</span></div></li>
-              <li><div class="dg-node"><em>6단계</em><strong>비슷한 조각 검색</strong><span>뜻이 가장 가까운 조각 3개를 가져옵니다</span></div></li>
-              <li><div class="dg-node is-on"><em>7단계</em><strong>답변 + 출처</strong><span>찾은 조각을 프롬프트에 넣고 근거 조항과 함께 답합니다</span></div></li>
-            </ol>
-          </figure>
-          <p class="callout block">검색은 늘 "가장 비슷한 3개"를 가져옵니다. 관련이 없어도 가져옵니다. 그래서 7단계 프롬프트에 "없으면 찾지 못했다고 답하라"는 규칙이 꼭 필요합니다.</p>
-        </section>
-
-        <section class="part" id="doc" aria-labelledby="doc-h">
-          <p class="part-label">2교시 · 실습 자료</p>
-          <h2 id="doc-h">실습 문서는 가상 회사의 복리후생 규정 9개 조항입니다</h2>
-          <p class="desc">실제 사내 문서 대신 실습용으로 만든 규정을 씁니다. 조항마다 숫자가 들어 있어, 답이 맞는지 바로 확인할 수 있습니다.</p>
-          <div class="split block">
-            <div>
-              <p><strong><code>welfare_rules.txt</code> · 실습용 예시 문서</strong></p>
-              <pre class="data">[예시 자료] 가상 회사 '하늘상사' 복리후생 규정 (실습용으로 만든 문서입니다)
-
-제1조(목적) 이 규정은 하늘상사 임직원의 휴가, 경조, 교육 지원 등 복리후생 기준과 신청 방법을 정하여 모든 직원이 같은 기준으로 혜택을 받도록 하는 것을 목적으로 한다.
-
-제2조(적용 대상) 이 규정은 정규직과 1년 이상 계약직 직원에게 적용한다. 수습 기간 중인 직원은 제3조 연차휴가와 제4조 경조휴가만 적용하고, 나머지 지원은 수습 종료 다음 달부터 적용한다.
-
-제3조(연차휴가) 1년 이상 근속한 직원에게는 매년 15일의 연차휴가를 준다. 3년 이상 근속하면 2년마다 1일씩 더하며 최대 25일까지로 한다. 1년 미만 근속 직원은 1개월 개근할 때마다 1일을 준다.
-
-제4조(경조휴가) 경조사가 있을 때 다음 휴가를 준다. 본인 결혼 5일, 자녀 결혼 1일, 부모 또는 배우자 사망 5일, 조부모 또는 형제자매 사망 3일. 휴가일 수에는 토요일, 일요일, 공휴일을 포함하지 않는다.
-
-제5조(경조금) 경조사가 있을 때 다음 금액을 지급한다. 본인 결혼 50만 원, 자녀 결혼 30만 원, 부모 또는 배우자 사망 100만 원, 조부모 또는 형제자매 사망 30만 원. 같은 경조사에 부부가 함께 재직하면 한 사람에게만 지급한다.
-
-제6조(교육비 지원) 직무와 관련된 외부 교육은 1인당 연 100만 원까지 지원한다. 교육 시작 전에 팀장 승인을 받아야 하며, 출석률 80% 이상으로 수료한 경우에만 지원한다. 수료 후 30일 안에 수료증과 영수증을 내야 한다.
-
-제7조(도서 구입비) 직무와 관련된 도서는 1인당 월 3만 원까지 지원한다. 그달에 쓰지 않은 금액은 다음 달로 넘어가지 않는다. 전자책도 포함하며, 영수증에 도서명이 보이도록 첨부한다.
-
-제8조(건강검진) 모든 직원은 연 1회 회사가 지정한 병원에서 건강검진을 받는다. 만 40세 이상 직원은 종합검진으로 받으며, 배우자도 같은 기준으로 연 1회 검진 비용을 지원한다.
-
-제9조(신청과 지급) 이 규정의 지원은 그룹웨어 '복리후생 신청' 메뉴에서 증빙을 첨부해 신청한다. 매월 25일까지 승인된 신청은 그달 급여와 함께 지급하고, 그 뒤에 승인된 신청은 다음 달 급여와 함께 지급한다.</pre>
-            </div>
-            <dl class="kv">
-              <div><dt>왜 규정인가</dt><dd>질문이 자주 반복되고, 정답이 조항으로 딱 정해져 있습니다. 챗봇 답이 맞는지 판단하기 쉽습니다.</dd></div>
-              <div><dt>문서 형식</dt><dd>조항 사이를 빈 줄로 띄운 텍스트 파일입니다. 조각 나누기 도구가 빈 줄을 먼저 경계로 씁니다.</dd></div>
-              <div><dt>조항 길이</dt><dd>조항 하나가 약 100~135자입니다. 오늘 조각 크기 200자 안에 조항이 하나씩 들어갑니다.</dd></div>
-              <div><dt>일부러 넣은 함정</dt><dd>제2조(수습 직원 적용 범위)는 다른 조항과 함께 읽어야 정답이 나옵니다. 평가표에서 다시 봅니다.</dd></div>
-            </dl>
-          </div>
-        </section>
-
-        <section class="part" id="chunk" aria-labelledby="chunk-h">
-          <p class="part-label">2교시 · 실습 1</p>
-          <h2 id="chunk-h">조각은 조항 하나가 들어가는 크기로 자릅니다</h2>
-          <p class="desc">조각 크기(chunk_size)는 조각 하나의 최대 글자 수, 겹침(chunk_overlap)은 긴 글이 잘릴 때 앞 조각 끝을 다음 조각 앞에 다시 붙이는 글자 수입니다.</p>
-          <figure class="dg block">
-            <figcaption class="dg-cap">조각을 작게 자를수록 수가 늘어납니다. 오늘은 조항이 하나씩 들어가는 9개입니다<small>같은 규정 파일을 나누기 단계(주석 1번)만 실행해 센 조각 수</small></figcaption>
-            <ul class="dg-bars">
-              <li><span class="lab">1000자 · 겹침 100</span><span class="bar is-muted" style="--v:8.7"><b>2개</b></span></li>
-              <li><span class="lab">200자 · 겹침 30</span><span class="bar" style="--v:39.1"><b>9개</b></span></li>
-              <li><span class="lab">60자 · 겹침 0</span><span class="bar is-muted" style="--v:100"><b>23개</b></span></li>
-            </ul>
-            <p class="dg-note">겹침은 조각 크기보다 작아야 합니다. 60자에서 겹침 30을 그대로 두면 조각이 더 늘어나므로, 60자 실험은 겹침 0으로 맞춥니다.</p>
-          </figure>
-          <div class="compare block">
-            <div class="bad">
-              <h3>너무 큰 조각</h3>
-              <p class="ask"><code>chunk_size=1000, chunk_overlap=100</code><br>→ 조각 2개 (서문~제8조가 한 덩어리, 제9조가 한 덩어리)</p>
-              <ul><li>교육비를 물어도 제1~8조가 통째로 검색됩니다</li><li>어느 조항이 근거인지 출처가 흐려집니다</li><li>프롬프트가 길어져 비용과 시간이 늘어납니다</li></ul>
-            </div>
-            <div class="good">
-              <h3>적당한 조각 (오늘 설정)</h3>
-              <p class="ask"><code>chunk_size=200, chunk_overlap=30</code><br>→ 조각 9개 (서문+제1조, 그리고 제2조~제9조가 하나씩)</p>
-              <ul><li><b>검색</b>질문과 관련된 조항만 골라 옵니다</li><li><b>출처</b>조각 첫머리에 조항 번호가 있어 인용이 쉽습니다</li><li><b>비용</b>프롬프트에 3개 조항만 들어갑니다</li></ul>
-            </div>
-          </div>
-          <dl class="kv block">
-            <div><dt>너무 작으면</dt><dd><code>chunk_size=60, chunk_overlap=0</code>이면 조각이 23개로 늘고, "부모 또는 배우자 사망 100만 원…"처럼 조항 이름이 빠진 조각이 생깁니다. 금액은 찾아도 어느 조항인지 알 수 없습니다.</dd></div>
-            <div><dt>겹침의 역할</dt><dd>오늘 문서는 조항이 모두 200자 이하라 겹침이 실제로 쓰이지 않습니다. 200자를 넘는 긴 조항이 있는 실제 규정에서는, 잘린 문장의 앞뒤 맥락을 이어 주는 역할을 합니다.</dd></div>
-            <div><dt>실습 방법</dt><dd>조각 크기·겹침을 1000·100, 200·30, 60·0으로 바꿔 나누기 단계(주석 1번)만 실행하고 <code>조각 N개</code> 출력이 2개, 9개, 23개로 바뀌는지 확인합니다. 이 단계는 API를 부르지 않아 비용이 들지 않습니다.</dd></div>
-          </dl>
-        </section>
-
-        <section class="part" id="code" aria-labelledby="code-h">
-          <p class="part-label">2교시 · 실습 2</p>
-          <h2 id="code-h">코드는 나누기, 저장, 검색, 답변 네 덩어리로 읽습니다</h2>
-          <p class="desc">LangChain의 분리된 패키지(텍스트 분할, OpenAI 연결, Chroma 연결)를 씁니다. 코드를 처음부터 쓰지 않고, 주석 번호 1~4를 따라 읽으며 실행합니다. 완성 코드와 예시 규정 파일은 수업이 끝나면 공유해 각자 다시 실행해 볼 수 있게 합니다.</p>
-          <div class="prompt block">
-            <div class="prompt-head">
-              <span>설치 · 터미널에 그대로 붙여 넣습니다</span>
-              <button class="copy" type="button" data-copy="code-install"><span>복사</span></button>
-            </div>
-            <div class="prompt-body"><pre id="code-install">python -m pip install -U langchain-openai langchain-chroma langchain-text-splitters</pre></div>
-          </div>
-          <div class="split block">
-            <div class="prompt">
-              <div class="prompt-head">
-                <span><code>rag_basic.py</code> · 실습 코드 전체</span>
-                <button class="copy" type="button" data-copy="code-rag"><span>복사</span></button>
-              </div>
-              <div class="prompt-body"><pre id="code-rag"># rag_basic.py · 2회차 2교시 실습 코드
-import os
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_openai import OpenAIEmbeddings, ChatOpenAI
-from langchain_chroma import Chroma
-
-# API 키는 코드에 쓰지 않습니다. 환경 변수 OPENAI_API_KEY에서 읽습니다.
-if not os.environ.get("OPENAI_API_KEY"):
-    raise SystemExit("OPENAI_API_KEY 환경 변수를 먼저 설정하세요.")
-
-MODEL = "모델 이름은 수업 당일 기준으로 안내"        # 답변용 모델
-EMBED_MODEL = "임베딩 모델 이름도 수업 당일 안내"   # 임베딩용 모델
-
-# 1) 문서를 읽어 조각(청크)으로 나누기
-text = open("welfare_rules.txt", encoding="utf-8").read()
-splitter = RecursiveCharacterTextSplitter(chunk_size=200, chunk_overlap=30)
-chunks = splitter.split_text(text)
-print(f"조각 {len(chunks)}개")
-
-# 2) 조각을 임베딩해 ChromaDB에 저장 (ids를 주면 다시 실행해도 중복 저장되지 않음)
-db = Chroma.from_texts(
-    chunks,
-    embedding=OpenAIEmbeddings(model=EMBED_MODEL),
-    ids=[f"chunk-{i}" for i in range(len(chunks))],
-    persist_directory="./chroma_db",
-)
-
-# 3) 질문과 가장 비슷한 조각 3개 찾기
-question = input("질문: ")
-docs = db.similarity_search(question, k=3)
-for i, d in enumerate(docs, 1):
-    print(f"[조각 {i}] {d.page_content[:30]}…")
-
-# 4) 찾은 조각만 근거로 답하게 하기
-context = "\n\n".join(d.page_content for d in docs)
-prompt = f"""너는 하늘상사 복리후생 규정 안내 도우미야.
-아래 [규정]에 적힌 내용으로만 답해.
-답 마지막 줄에 근거 조항을 (출처: 제O조) 형식으로 적어.
-[규정]에 답이 없으면 '규정에서 찾지 못했습니다'라고만 답해.
-
-[규정]
-{context}
-
-[질문]
-{question}"""
-answer = ChatOpenAI(model=MODEL).invoke(prompt)
-print(answer.content)</pre></div>
-            </div>
-            <dl class="kv">
-              <div><dt>1) 나누기</dt><dd>빈 줄 → 줄바꿈 → 띄어쓰기 순서로 경계를 찾아 200자 이하 조각을 만듭니다.</dd></div>
-              <div><dt>2) 저장</dt><dd>조각마다 임베딩을 만들어 <code>chroma_db/</code> 폴더에 저장합니다. <code>ids</code>를 정해 두어 다시 실행하면 덮어씁니다.</dd></div>
-              <div><dt>3) 검색</dt><dd><code>k=3</code>은 가장 비슷한 조각 3개를 가져오라는 뜻입니다. 답을 만들기 전에 조각부터 눈으로 확인합니다.</dd></div>
-              <div><dt>4) 답변</dt><dd>프롬프트 규칙 세 가지: 규정 안에서만 답하기, 출처 조항 적기, 없으면 "규정에서 찾지 못했습니다".</dd></div>
-              <div><dt>모델 이름</dt><dd>모델 이름과 가격은 자주 바뀝니다. 수업 당일 기준으로 안내하고, <code>MODEL</code>, <code>EMBED_MODEL</code> 두 줄만 바꿉니다.</dd></div>
-            </dl>
-          </div>
-          <figure class="dg block">
-            <figcaption class="dg-cap">문서 조각이 내 PC 밖으로 나가는 곳은 OpenAI 칸뿐입니다<small>비용과 보안 점검은 이 칸에서 합니다 · 열은 코드 주석 1)~4)</small></figcaption>
-            <div class="dg-lanes" style="--cols:4">
-              <div class="dg-lane"><b>코드 · 내 PC</b>
-                <div class="dg-node" style="--c:1"><em>1) 나누기</em><strong>조각 9개</strong><span>규정 파일을 200자 이하로</span></div>
-                <div class="dg-node" style="--c:4"><em>4) 답변</em><strong>프롬프트 조립</strong><span>규칙 3개 + 조각 3개 + 질문</span></div>
-              </div>
-              <div class="dg-lane"><b>OpenAI · 외부</b>
-                <div class="dg-node is-on" style="--c:2"><em>2) 저장</em><strong>조각 임베딩</strong><span>조각 9개를 벡터로</span></div>
-                <div class="dg-node is-on" style="--c:3"><em>3) 검색</em><strong>질문 임베딩</strong><span>질문 1개를 벡터로</span></div>
-                <div class="dg-node is-on" style="--c:4"><em>4) 답변</em><strong>답변 생성</strong><span>출처 조항을 붙여 답</span></div>
-              </div>
-              <div class="dg-lane"><b>ChromaDB</b>
-                <div class="dg-node" style="--c:2"><em>2) 저장</em><strong><code>chroma_db/</code></strong><span>내 PC 폴더에 조각 글과 벡터 보관</span></div>
-                <div class="dg-node" style="--c:3"><em>3) 검색</em><strong>비슷한 조각 3개</strong><span><code>k=3</code></span></div>
-              </div>
-            </div>
-          </figure>
-          <h3 class="sub-h">API 키는 환경 변수로 넣습니다</h3>
-          <pre class="data block"># macOS · Linux 터미널
-export OPENAI_API_KEY="발급받은 키"
-
-# Windows PowerShell
-$env:OPENAI_API_KEY="발급받은 키"</pre>
-          <p class="callout strong block">보안 주의: API 키는 코드, 화면 공유, 깃허브에 올리지 않습니다. 실제 사내 문서는 기관 보안 지침을 확인한 뒤에만 씁니다. 임베딩과 답변 과정에서 문서 조각이 외부 API로 전송되기 때문입니다.</p>
-        </section>
-
-        <section class="part" id="example" aria-labelledby="example-h">
-          <p class="part-label">2교시 · 실습 3</p>
-          <h2 id="example-h">답을 보기 전에, 검색된 조각 3개가 맞는지 먼저 봅니다</h2>
-          <p class="desc">답이 틀렸을 때 원인은 둘 중 하나입니다. 엉뚱한 조각을 찾았거나, 맞는 조각을 받고도 잘못 답했거나. 조각을 먼저 보면 어느 쪽인지 바로 압니다.</p>
-          <div class="io block">
-            <div class="card">
-              <h3>질문</h3>
-              <p>터미널에서 실행하고 질문을 입력합니다.</p>
-              <pre class="data">조각 9개
-질문: 외부 교육을 들으면 회사에서
-얼마까지 지원해 주나요?</pre>
-            </div>
-            <div class="card">
-              <h3>검색된 조각 3개</h3>
-              <pre class="data">[조각 1] 제6조(교육비 지원) 직무와 관련된 외부 교육…
-[조각 2] 제9조(신청과 지급) 이 규정의 지원은 그룹…
-[조각 3] 제7조(도서 구입비) 직무와 관련된 도서는…</pre>
-              <p>교육비 조항이 1순위로 왔는지 확인합니다. 순서는 임베딩 모델에 따라 달라질 수 있습니다.</p>
-            </div>
-            <div class="card on">
-              <h3>답변 + 출처</h3>
-              <div class="result">
-                <p>직무와 관련된 외부 교육은 1인당 연 100만 원까지 지원됩니다. 교육 시작 전에 팀장 승인을 받아야 하고, 출석률 80% 이상으로 수료해야 합니다. 수료 후 30일 안에 수료증과 영수증을 그룹웨어 '복리후생 신청' 메뉴로 제출합니다.</p>
-                <p><b>(출처: 제6조, 제9조)</b></p>
-              </div>
-              <p>이 화면을 캡처해 산출물 ②의 테스트 캡처로 냅니다.</p>
-            </div>
-          </div>
-          <h3 class="sub-h">규정에 없는 질문에는 "찾지 못했습니다"가 정답입니다</h3>
-          <div class="compare block">
-            <div class="bad">
-              <h3>규칙이 없는 프롬프트</h3>
-              <p class="ask">질문: 회사 주차 지원이 있나요?<br>답: 네, 직원 복지 차원에서 주차비를 지원하는 경우가 많습니다. 인사팀에 문의해 보세요.</p>
-              <ul><li>검색된 조각(제8조, 제7조, 제2조)에 주차 내용이 없음</li><li>그럴듯한 일반론을 지어냄</li><li>출처가 없어 확인할 방법이 없음</li></ul>
-            </div>
-            <div class="good">
-              <h3>오늘 쓰는 프롬프트</h3>
-              <p class="ask">질문: 회사 주차 지원이 있나요?<br>답: 규정에서 찾지 못했습니다.</p>
-              <ul><li><b>범위</b>[규정] 안의 내용으로만 답함</li><li><b>정직</b>없으면 없다고 답함</li><li><b>다음</b>담당 부서 안내 문구는 3회차에 추가</li></ul>
-            </div>
-          </div>
-          <p class="callout block">왼쪽 답은 이런 식으로 나올 수 있다는 예시입니다. 실제 문장은 모델마다 다르지만, 규칙이 없으면 지어낸 답이 나오기 쉽습니다.</p>
-        </section>
-
-        <section class="part" id="eval" aria-labelledby="eval-h">
-          <p class="part-label">2교시 · 실습 4</p>
-          <h2 id="eval-h">챗봇은 테스트 질문 평가표로 확인합니다</h2>
-          <p class="desc">"잘 되는 것 같다"로 끝내지 않습니다. 정답 조항을 미리 정한 질문을 넣고, 맞음·틀림·출처 누락으로 기록합니다. 오늘은 5개, 3교시에 10개로 늘립니다.</p>
-          <div class="fig-wrap block" tabindex="0" role="region" aria-label="테스트 질문 평가표, 옆으로 넘겨 보기">
-            <table class="eval">
-              <caption>평가표 예시 · 2교시에 채우는 5행. 판정은 정답 조항과 챗봇 답을 비교해 사람이 적습니다.</caption>
-              <thead>
-                <tr><th scope="col">번호</th><th scope="col">테스트 질문</th><th scope="col">정답 조항</th><th scope="col">기대하는 답</th><th scope="col">챗봇 답 요약</th><th scope="col">판정</th></tr>
-              </thead>
-              <tbody>
-                <tr><td class="num">Q1</td><td>입사 2년 차인데 연차가 며칠인가요?</td><td>제3조</td><td>15일</td><td>15일 (출처: 제3조)</td><td class="ok">맞음</td></tr>
-                <tr><td class="num">Q2</td><td>할머니가 돌아가시면 휴가는 며칠인가요?</td><td>제4조</td><td>3일</td><td>3일 (출처 표기 없음)</td><td class="miss">출처 누락</td></tr>
-                <tr><td class="num">Q3</td><td>이번 달 도서비를 못 쓰면 다음 달에 쓸 수 있나요?</td><td>제7조</td><td>넘어가지 않음</td><td>다음 달로 넘어가지 않음 (출처: 제7조)</td><td class="ok">맞음</td></tr>
-                <tr><td class="num">Q4</td><td>수습 기간인데 교육비 지원을 받을 수 있나요?</td><td>제2조, 제6조</td><td>수습 종료 다음 달부터</td><td>연 100만 원까지 가능 (출처: 제6조)</td><td class="ng">틀림</td></tr>
-                <tr><td class="num">Q5</td><td>회사 주차 지원이 있나요?</td><td>없음</td><td>규정에서 찾지 못했습니다</td><td>규정에서 찾지 못했습니다</td><td class="ok">맞음</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <figure class="dg block">
-            <figcaption class="dg-cap">틀린 답은 검색된 조각부터 보고, 검색 문제인지 프롬프트 문제인지 나눕니다<small>평가표 5행을 두 질문으로 분류: 맞는 조각이 왔는가? 답변 규칙을 지켰는가?</small></figcaption>
-            <div class="dg-matrix">
-              <span></span><span class="ax">답변 규칙 지킴</span><span class="ax">답변 규칙 놓침</span>
-              <span class="ax y">맞는 조각 옴</span>
-              <div class="dg-node is-good" data-ax="맞는 조각 옴 · 규칙 지킴"><strong>정상 · Q1, Q3, Q5</strong><span>Q5는 정답 조항이 없어 "찾지 못했습니다"가 정답</span></div>
-              <div class="dg-node" data-ax="맞는 조각 옴 · 규칙 놓침"><strong>프롬프트 문제 · Q2</strong><span>조각은 맞는데 출처 규칙을 놓침 → 규칙 문장 고치기</span></div>
-              <span class="ax y">맞는 조각 빠짐</span>
-              <div class="dg-node is-on" data-ax="맞는 조각 빠짐 · 규칙 지킴"><strong>검색 문제 · Q4</strong><span>제2조가 검색되지 않음 → 3회차에 <code>k</code>와 조각 구성 조정</span></div>
-              <div class="dg-node" data-ax="맞는 조각 빠짐 · 규칙 놓침"><strong>둘 다 문제</strong><span>검색부터 고친 뒤 다시 판정</span></div>
-            </div>
-          </figure>
-          <h3 class="sub-h">산출물 ② 확인 체크리스트</h3>
-          <ul class="checks block">
-            <li>실행하면 <code>조각 9개</code>가 출력되고, <code>chroma_db/</code> 폴더가 생긴다</li>
-            <li>질문마다 검색된 조각 3개의 첫머리가 출력된다</li>
-            <li>교육비 질문의 답에 100만 원과 출처 조항이 함께 나오고, 그 화면을 캡처했다</li>
-            <li>주차 질문에 "규정에서 찾지 못했습니다"라고 답하고, 그 화면을 캡처했다</li>
-            <li>평가표 5행을 채우고, 틀린 행에 원인(검색 / 프롬프트)을 적었다</li>
-            <li>코드 주석 1)~4)가 RAG 7단계 중 어느 단계인지 짝지어 말할 수 있다</li>
-            <li>코드 파일 어디에도 API 키 문자열이 없다</li>
-          </ul>
-        </section>
-
-        <section class="part" id="practice" aria-labelledby="practice-h">
-          <p class="part-label">2교시 · 60분 실습</p>
-          <h2 id="practice-h">60분 동안 나누고, 저장하고, 검색하고, 평가합니다</h2>
-          <p class="desc">강사가 한 단계를 화면으로 보여 주면, 수강생이 같은 단계를 바로 실행합니다. 한 단계가 끝나야 다음으로 넘어갑니다.</p>
-          <figure class="dg block">
-            <figcaption class="dg-cap">60분 중 25분을 저장 → 검색 → 답변에 씁니다<small>앞 20분은 준비와 무료 실험, 마지막 15분은 평가표</small></figcaption>
-            <div class="dg-gantt" style="--total:60">
-              <div class="dg-row"><span class="dg-lab">환경 확인</span><div class="dg-track"><span class="dg-bar" style="--s:0;--d:10">10분</span></div></div>
-              <div class="dg-row"><span class="dg-lab">조각 나누기</span><div class="dg-track"><span class="dg-bar" style="--s:10;--d:10">10분</span></div></div>
-              <div class="dg-row"><span class="dg-lab">저장·검색·답변</span><div class="dg-track"><span class="dg-bar is-on" style="--s:20;--d:25">출처 있는 답 25분</span></div></div>
-              <div class="dg-row"><span class="dg-lab">평가표 5행</span><div class="dg-track"><span class="dg-bar" style="--s:45;--d:15">15분</span></div></div>
-            </div>
-            <div class="dg-axis" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60분</span></div>
-            <p class="dg-legend"><span><i></i>준비·평가</span><span><i class="is-on"></i>핵심 실습</span></p>
-          </figure>
-          <ol class="tl block">
-            <li><p class="when num">0–10분</p><h3>환경 확인</h3><p>설치 확인, 환경 변수 설정, 선불 충전 여부 확인, 예시 규정 파일을 같은 폴더에 둡니다</p></li>
-            <li><p class="when num">10–20분</p><h3>조각 나누기</h3><p>조각 크기·겹침을 1000·100, 200·30, 60·0으로 바꿔 조각 수 2·9·23개를 확인합니다. API를 부르지 않아 비용이 들지 않습니다</p></li>
-            <li class="main"><p class="when num">20–45분 · 저장 → 검색 → 답변</p><h3>질문해서 출처 있는 답 받기</h3>
-              <ol><li>임베딩해 ChromaDB에 저장 (<code>chroma_db/</code> 폴더 생성 확인)</li><li>교육비 질문으로 조각 3개 확인</li><li>프롬프트 연결 후 답변과 출처 확인, 화면 캡처</li><li>주차 질문으로 "찾지 못했습니다" 확인, 화면 캡처</li></ol></li>
-            <li><p class="when num">45–60분</p><h3>평가표 5행</h3><p>Q1~Q5를 넣어 판정을 적고, 옆 사람과 틀린 행의 원인을 비교합니다</p></li>
-          </ol>
-          <h3 class="sub-h">강사 운영 메모</h3>
-          <dl class="kv block">
-            <div><dt>준비물</dt><dd>설치가 끝난 강사 PC, <code>welfare_rules.txt</code>와 <code>rag_basic.py</code> 배포 링크, 선불 충전이 된 강사 계정(수강생 결제 문제 시 시연용), 평가표 5행 빈 양식</dd></div>
-            <div><dt>진행 멘트</dt><dd>20분: "지금부터 코드 주석 2)~4)가 아까 그린 7단계의 3~7단계입니다. 단계마다 무엇이 출력되는지 먼저 확인합니다."<br>45분: "답이 틀렸다면 모델 탓을 하기 전에 검색된 조각 3개를 다시 봅니다."</dd></div>
-            <div><dt>빨리 끝낸 분</dt><dd><code>k</code>를 3에서 5로 바꿔 Q4를 다시 실행하고, 제2조가 검색되는지와 답이 바뀌는지 평가표에 한 줄 더 적습니다.</dd></div>
-            <div><dt>늦어진 분</dt><dd>설치·결제 문제로 20분을 넘기면 강사 화면 시연을 보며 평가표 판정만 함께 적고, 실행은 쉬는 시간이나 3교시 시작 전에 맞춥니다. 산출물 ②는 3교시 끝까지 제출하면 됩니다.</dd></div>
-          </dl>
-        </section>
-
-        <section class="part" id="stuck" aria-labelledby="stuck-h">
-          <p class="part-label">2교시 · 막혔을 때</p>
-          <h2 id="stuck-h">막히는 곳은 대부분 설치, 키·결제, 검색 세 군데입니다</h2>
-          <p class="desc">손을 들기 전에 오류 문장의 마지막 줄을 먼저 읽습니다. 아래 다섯 가지 중 하나인 경우가 많습니다.</p>
-          <ol class="cards c2 block">
-            <li class="card"><span class="no">1</span><h3>설치 오류</h3><p><code>ModuleNotFoundError</code> 또는 <code>Failed building wheel</code>이 나옵니다. 설치한 파이썬과 실행하는 파이썬이 다르거나, pip가 오래된 경우가 많습니다.</p>
-              <p class="say"><b>이렇게 해 봅니다</b><code>python -m pip install -U pip</code> 후 설치 줄을 다시 실행합니다. 가상환경을 켰다면 같은 터미널에서 실행합니다.</p></li>
-            <li class="card"><span class="no">2</span><h3>키 오류</h3><p>코드 첫 부분의 안내 문구가 나오거나, <code>AuthenticationError</code>(401)가 나옵니다. 키가 설정되지 않았거나 잘못 복사된 경우입니다.</p>
-              <p class="say"><b>이렇게 해 봅니다</b>키를 설정한 터미널 창에서 실행했는지 확인합니다. 새 창을 열었다면 환경 변수를 다시 설정합니다. 키 값은 화면에 띄우지 않습니다.</p></li>
-            <li class="card"><span class="no">3</span><h3>429 "no credits" 오류</h3><p>키는 맞는데 첫 실행에서 429 오류와 함께 크레딧이 없다는 문구가 나옵니다. 선불 충전이 되어 있지 않은 경우입니다.</p>
-              <p class="say"><b>이렇게 해 봅니다</b>OpenAI 결제 화면에서 충전 상태와 사용 한도를 본인이 확인합니다. 같은 코드를 연달아 다시 실행하지 않습니다. 반복은 곧 비용입니다.</p></li>
-            <li class="card"><span class="no">4</span><h3>엉뚱한 조각이 검색됨</h3><p>교육비를 물었는데 경조금 조항이 1순위로 옵니다. 질문이 너무 짧거나 조각이 너무 크거나 작은 경우입니다.</p>
-              <p class="say"><b>이렇게 해 봅니다</b>질문을 규정 용어로 바꿔 봅니다 ("교육비 지원 한도"). <code>조각 N개</code>가 9개인지, 조각 첫머리에 조항 번호가 있는지 확인합니다.</p></li>
-            <li class="card"><span class="no">5</span><h3>설정을 바꿨는데 예전 조각이 나옴</h3><p>조각 크기를 줄였다가 다시 키우면, 앞서 저장한 조각이 폴더에 남아 함께 검색될 수 있습니다.</p>
-              <p class="say"><b>이렇게 해 봅니다</b>조각 크기를 바꾼 뒤에는 <code>chroma_db/</code> 폴더를 지우고 다시 실행합니다.</p></li>
-          </ol>
-        </section>
-      </div>
-    </div>
+    <section class="part" id="goals" aria-labelledby="goals-h">
+      <h2 id="goals-h">배우고 나면 할 수 있는 것</h2>
+      <ol class="cards c3 block">
+        <li class="card"><span class="no">1</span><h3>문서를 찾아 답하는 챗봇의 흐름을 내 말로 설명할 수 있습니다</h3></li>
+        <li class="card"><span class="no">2</span><h3>규정 문서에서 근거를 찾아 출처와 함께 답하는 챗봇을 실행할 수 있습니다</h3></li>
+        <li class="card"><span class="no">3</span><h3>틀린 답이 나온 이유가 검색인지 요청문인지 구분할 수 있습니다</h3></li>
+      </ol>
+      <p class="callout strong block">상세 교안과 커리큘럼은 회사·기관 메일로 보내드립니다</p>
+    </section>
   </div>
 
   <section class="next" aria-labelledby="next-h">
     <div class="wrap inner">
       <div>
         <h2 id="next-h">이 과정을 우리 조직의 문서에 맞게 운영해 보세요</h2>
-        <p>실습 문서는 기관이 공개해도 되는 규정이나 매뉴얼로 바꿔 구성합니다. 대상과 회차를 알려 주시면 커리큘럼 초안을 보내 드립니다.</p>
+        <p>날짜와 인원을 알려 주시면 대상에 맞춘 커리큘럼을 보내드립니다.</p>
       </div>
       <div class="btns">
-        <a class="btn btn-light" href="mailto:syseo@uxdbea.com?subject=%5B%EA%B5%90%EC%95%88%20%EB%AC%B8%EC%9D%98%5D%20%EC%82%AC%EB%82%B4%20%EB%AC%B8%EC%84%9C%EB%A1%9C%20%EB%8B%B5%ED%95%98%EB%8A%94%20RAG%20%EC%B1%97%EB%B4%87&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%84%9C%EC%8A%B9%EC%97%B0%20%EA%B0%95%EC%82%AC%EB%8B%98.%0Auxdbea.com%EC%97%90%EC%84%9C%20%E3%80%8C%EC%82%AC%EB%82%B4%20%EB%AC%B8%EC%84%9C%EB%A1%9C%20%EB%8B%B5%ED%95%98%EB%8A%94%20RAG%20%EC%B1%97%EB%B4%87%E3%80%8D%20%EA%B5%90%EC%95%88%EC%9D%84%20%EB%B3%B4%EA%B3%A0%20%EA%B0%95%EC%9D%98%EB%A5%BC%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A-%20%EA%B5%90%EC%95%88%3A%20%EC%82%AC%EB%82%B4%20%EB%AC%B8%EC%84%9C%EB%A1%9C%20%EB%8B%B5%ED%95%98%EB%8A%94%20RAG%20%EC%B1%97%EB%B4%87%20%284%ED%9A%8C%20%EC%8A%A4%ED%84%B0%EB%94%94%20%EC%A4%91%202%ED%9A%8C%EC%B0%A8%20%283%EC%8B%9C%EA%B0%84%29%20%C2%B7%202%EA%B5%90%EC%8B%9C%20%E3%80%8C%EB%AC%B8%EC%84%9C%EB%A5%BC%20%EB%84%A3%EA%B3%A0%20%EA%B2%80%EC%83%89%EB%90%98%EA%B2%8C%20%EB%A7%8C%EB%93%A4%EA%B8%B0%E3%80%8D%2060%EB%B6%84%20%EA%B5%90%EC%95%88%29%0A-%20%EA%B5%90%EC%95%88%20%EB%A7%81%ED%81%AC%3A%20https%3A%2F%2Fuxdbea.com%2Flessons%2Frag-chatbot%2F%0A%0A%5B%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%5D%0A1.%20%EA%B8%B0%EA%B4%80%EB%AA%85%3A%0A2.%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EC%84%B1%ED%95%A8%C2%B7%EC%97%B0%EB%9D%BD%EC%B2%98%3A%0A3.%20%EA%B5%90%EC%9C%A1%20%EB%8C%80%EC%83%81%C2%B7%EC%9D%B8%EC%9B%90%3A%20%28%EA%B5%90%EC%95%88%20%EA%B8%B0%EC%A4%80%20%EB%8C%80%EC%83%81%3A%20%EA%B0%9C%EB%B0%9C%20%EC%9E%85%EB%AC%B8%EC%9E%90%2C%20AI%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EA%B8%B0%ED%9A%8D%EC%9E%90%29%0A4.%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%20%28%EB%82%A0%EC%A7%9C%C2%B7%EC%9A%94%EC%9D%BC%C2%B7%EC%8B%9C%EA%B0%84%EB%8C%80%29%3A%0A5.%20%ED%9D%AC%EB%A7%9D%20%EA%B5%90%EC%9C%A1%20%EC%8B%9C%EA%B0%84%3A%20%28%EA%B5%90%EC%95%88%20%EA%B8%B0%EC%A4%80%3A%20%ED%9A%8C%EC%B0%A8%EB%8B%B9%203%EC%8B%9C%EA%B0%84%20%C2%B7%204%ED%9A%8C%29%0A6.%20%EC%A7%84%ED%96%89%20%EB%B0%A9%EC%8B%9D%3A%20%EB%8C%80%EB%A9%B4%28%EC%A3%BC%EC%86%8C%29%20%2F%20%EC%98%A8%EB%9D%BC%EC%9D%B8%0A7.%20%EC%8B%A4%EC%8A%B5%20%ED%99%98%EA%B2%BD%3A%20%EA%B0%9C%EC%9D%B8%20%EB%85%B8%ED%8A%B8%EB%B6%81%C2%B7PC%20%EC%97%AC%EB%B6%80%2C%20%EC%99%80%EC%9D%B4%ED%8C%8C%EC%9D%B4%0A8.%20%EA%B5%90%EC%95%88%EC%97%90%EC%84%9C%20%EB%B0%94%EA%BE%B8%EA%B1%B0%EB%82%98%20%EB%8D%94%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%82%B4%EC%9A%A9%3A%0A9.%20%EC%98%88%EC%82%B0%20%EB%98%90%EB%8A%94%20%EA%B0%95%EC%82%AC%EB%A3%8C%20%EA%B8%B0%EC%A4%80%20%28%EC%9E%88%EC%9C%BC%EB%A9%B4%29%3A%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4.%0A">이 교안으로 문의하기</a>
-        <a class="btn btn-line" href="/#courses">다른 교육 과정 보기</a>
+        <a class="btn btn-light" href="/?ask=rag#contact">상세 교안·커리큘럼 요청하기</a>
+        <a class="btn btn-line" href="/#library">다른 교육 보기</a>
       </div>
     </div>
   </section>
