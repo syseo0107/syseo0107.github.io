@@ -1326,8 +1326,11 @@
 .hero .opts{margin-top:var(--s-3);max-width:64rem}
 .hero .opts li{display:grid}
 .hero .opt{border:2px solid var(--accent)}
+.hero .opt strong{font-size:1.75rem;line-height:1.25}
+.hero .opt small{font-size:1rem}
+.hero .opt .arr{width:1.5rem;height:1.5rem}
 @media (min-width:48rem){.hero .opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}.hero .opt{padding:var(--s-6) var(--s-5)}}
-@media (max-width:47.99rem){.hero-pick{margin-top:var(--s-6)}.hero .opt{padding:var(--s-3) var(--s-4)}.hero .opt strong{font-size:1.125rem}.hero .opt small{font-size:.875rem}}
+@media (max-width:47.99rem){.hero-pick{margin-top:var(--s-6)}.hero .opt{padding:var(--s-3) var(--s-4)}.hero .opt strong{font-size:1.5rem}.hero .opt small{font-size:.9375rem;margin-top:0}}
 .hero-ask{margin-top:var(--s-4);color:var(--text-muted)}
 .hero-ask a{display:inline-flex;align-items:center;min-height:2.75rem}
 .opt:active{transform:scale(.985)}
@@ -1388,9 +1391,9 @@ gtag('config', 'G-0Q2XYD97K1', {
       <div class="hero-pick" id="pick" role="group" aria-labelledby="pick-h">
         <h2 class="hero-q" id="pick-h" tabindex="-1">어디에서 필요한 교육인가요?</h2>
         <ul class="opts">
-          <li><a class="opt" href="?track=company" data-org="company"><span><strong>기업에 맞는 교육</strong><small>직원 교육, 공공기관도 여기에서</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="opt" href="?track=school" data-org="school"><span><strong>학교에 맞는 교육</strong><small>중·고등학교 특강, 진로·취업 교육</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="opt" href="?track=bootcamp" data-org="bootcamp"><span><strong>부트캠프에 맞는 교육</strong><small>프로젝트로 배우는 장기 과정</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a class="opt" href="?track=company" data-org="company"><span><strong>기업</strong><small>직원 교육, 공공기관도 여기에서</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a class="opt" href="?track=school" data-org="school"><span><strong>학교</strong><small>중·고등학교 특강, 진로·취업 교육</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a class="opt" href="?track=bootcamp" data-org="bootcamp"><span><strong>부트캠프</strong><small>프로젝트로 배우는 장기 과정</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         </ul>
       </div>
       <p class="hero-ask">이미 날짜와 인원이 정해졌다면 <a class="inline-link" href="#contact">바로 문의하기</a></p>
