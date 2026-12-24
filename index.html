@@ -1321,19 +1321,23 @@
 .flow-step h2{font-size:clamp(1.75rem,5vw,2.75rem);font-weight:800;line-height:1.25;outline:none}
 .flow-lead{margin-top:var(--s-3);max-width:40rem;font-size:1.0625rem;color:var(--text-muted)}
 .opts{margin-top:var(--s-8);display:grid;gap:var(--s-3)}
-.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--s-4);width:100%;padding:var(--s-5);border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--text);font:inherit;text-align:left;cursor:pointer;word-break:keep-all;touch-action:manipulation;transition:border-color var(--t-micro) ease-out,background-color var(--t-micro) ease-out,transform var(--t-micro) ease-out}
-.opt>b{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--font-display);font-weight:800}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-4);width:100%;padding:var(--s-5);border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--text);font:inherit;text-align:left;text-decoration:none;cursor:pointer;word-break:keep-all;touch-action:manipulation;transition:border-color var(--t-micro) ease-out,background-color var(--t-micro) ease-out,transform var(--t-micro) ease-out}
 .opt strong{display:block;font-family:var(--font-display);font-size:1.25rem;font-weight:800;line-height:1.35;letter-spacing:-.02em}
 .opt small{display:block;margin-top:var(--s-1);font-size:.9375rem;color:var(--text-muted)}
 .opt .arr{width:1.25rem;height:1.25rem;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-pick{margin-top:var(--s-8)}
+.hero-q{font-size:1.25rem;font-weight:800;line-height:1.4;outline:none}
+.hero .opts{margin-top:var(--s-3);max-width:64rem}
+.hero .opts li{display:grid}
+.hero .opt{border:2px solid var(--accent)}
+@media (min-width:48rem){.hero .opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}.hero .opt{padding:var(--s-6) var(--s-5)}}
+@media (max-width:47.99rem){.hero-pick{margin-top:var(--s-6)}.hero .opt{padding:var(--s-3) var(--s-4)}.hero .opt strong{font-size:1.125rem}.hero .opt small{font-size:.875rem}}
+.hero-ask{margin-top:var(--s-4);color:var(--text-muted)}
+.hero-ask a{display:inline-flex;align-items:center;min-height:2.75rem}
 .opt:active{transform:scale(.985)}
 @media (hover:hover){.opt:hover{border-color:var(--accent);background:var(--accent-soft)}}
-.flow-alt{margin-top:var(--s-5);display:flex;flex-wrap:wrap;gap:0 var(--s-6)}
-.flow-alt a{display:inline-flex;align-items:center;min-height:2.75rem}
-.learn{margin-top:var(--s-6);display:grid;gap:var(--s-2)}
-.learn li{position:relative;padding-left:var(--s-6);font-size:1.0625rem;font-weight:600}
-.learn li::before{content:"";position:absolute;left:.2rem;top:.4em;width:.7rem;height:.4rem;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
 .flow .combos{margin-top:var(--s-8)}
+@media (min-width:48rem){.flow .combos:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .flow-next{margin-top:var(--s-6);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-6)}
 html.flow-on main>:not(.flow):not(.sr-only),html.flow-on .quickbar,html.flow-on .to-top,html.flow-on body>footer{display:none}
 .to-top{position:fixed;right:max(var(--s-4),env(safe-area-inset-right));bottom:calc(var(--s-4) + env(safe-area-inset-bottom));z-index:24;display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--text);box-shadow:0 8px 24px -12px rgb(21 23 28 / .5);visibility:hidden;opacity:0;transition:opacity 200ms ease-out,visibility 0s linear 200ms}
@@ -1342,7 +1346,7 @@ html.flow-on main>:not(.flow):not(.sr-only),html.flow-on .quickbar,html.flow-on 
 .quickbar.is-on~.to-top{bottom:calc(5rem + env(safe-area-inset-bottom))}
 body:has(#ask-form :focus-visible) .to-top{visibility:hidden}
 @media print{.to-top,.flow{display:none!important}}
-/* the headline and its two buttons are there from the first paint */
+/* the headline and its three buttons are there from the first paint */
 .hero .wrap>*{animation:none}
 #back-spot{margin-bottom:var(--s-5)}
 #back-spot[hidden]{display:none}
@@ -1384,14 +1388,16 @@ gtag('config', 'G-0Q2XYD97K1', {
     <div class="wrap">
       <p class="hero-role"><strong>AI 강사 서승연</strong> · PM · 고용노동부 NCS 확인강사</p>
       <h1>기업·학교·부트캠프 AI&nbsp;교육, 원하는 일정과 수준에 맞춰 드립니다</h1>
-      <p class="hero-fit">무엇을 배워야 할지 아직 몰라도 괜찮습니다. 날짜와 인원만 알려 주시면, 교육 내용과 시간표는 제가 짜서 보내 드립니다.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#contact">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          날짜·인원으로 문의하기
-        </a>
-        <a class="btn btn-ghost" href="#courses" data-act="pick">어떤 교육이 맞는지 골라 보기<svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="hero-fit">무엇을 배워야 할지 아직 몰라도 괜찮습니다. 교육 내용과 시간표는 제가 짜서 보내 드립니다.</p>
+      <div class="hero-pick" id="pick" role="group" aria-labelledby="pick-h">
+        <h2 class="hero-q" id="pick-h" tabindex="-1">어디에서 필요한 교육인가요?</h2>
+        <ul class="opts">
+          <li><a class="opt" href="?track=company" data-org="company"><span><strong>기업에 맞는 교육</strong><small>직원 교육, 공공기관도 여기에서</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a class="opt" href="?track=school" data-org="school"><span><strong>학교에 맞는 교육</strong><small>중·고등학교 특강, 진로·취업 교육</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a class="opt" href="?track=bootcamp" data-org="bootcamp"><span><strong>부트캠프에 맞는 교육</strong><small>프로젝트로 배우는 장기 과정</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
       </div>
+      <p class="hero-ask">이미 날짜와 인원이 정해졌다면 <a class="inline-link" href="#contact">바로 문의하기</a></p>
       <ul class="badges" aria-label="경력 요약">
         <li>기획 실무<b class="num">10</b>년</li>
         <li>함께한 기관<b class="num">18</b>곳</li>
@@ -1399,22 +1405,12 @@ gtag('config', 'G-0Q2XYD97K1', {
     </div>
   </div>
 
-  <!-- One question per screen: while this is open the rest of the page is hidden. -->
-  <div class="flow" id="flow" role="region" aria-label="교육 고르기" hidden>
+  <!-- The screen each hero button opens: while it is open the rest of the page is hidden. -->
+  <div class="flow" id="flow" role="region" aria-label="맞는 교육" hidden>
     <div class="wrap">
       <div class="flow-top">
         <button type="button" class="btn btn-ghost btn-sm" id="flow-back"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>이전</button>
         <nav class="crumb" aria-label="현재 위치"><ol id="flow-crumb"></ol></nav>
-      </div>
-      <div class="flow-step" id="flow-pick" hidden>
-        <h2 id="flow-pick-h" role="heading" aria-level="1" tabindex="-1">어떤 교육을 찾으세요?</h2>
-        <p class="flow-lead">가장 가까운 것 하나만 눌러 주세요.</p>
-        <div class="opts">
-          <button type="button" class="opt" data-org="basic"><b class="num" aria-hidden="true">1</b><span><strong>AI를 처음 배워요</strong><small>AI로 무엇을 할 수 있는지부터 알고 싶어요</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <button type="button" class="opt" data-org="work"><b class="num" aria-hidden="true">2</b><span><strong>반복 업무를 줄이고 싶어요</strong><small>보고서, 회의록, 엑셀 정리를 AI로 빠르게</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <button type="button" class="opt" data-org="make"><b class="num" aria-hidden="true">3</b><span><strong>직접 만들어 보고 싶어요</strong><small>기획서, 간단한 웹 서비스, 회사 문서로 답하는 챗봇</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
-        <p class="flow-alt"><button type="button" class="link-btn" data-org="school">학교 교육을 찾고 있어요</button><a class="inline-link" href="#contact">잘 모르겠어요, 추천받을게요</a></p>
       </div>
       <div class="flow-step" id="flow-result" hidden></div>
     </div>
@@ -2062,7 +2058,7 @@ gtag('config', 'G-0Q2XYD97K1', {
 
 <div class="quickbar" id="quickbar" role="region" aria-label="빠른 메뉴">
   <div class="qb-inner">
-    <a class="btn btn-ghost qb-pick" href="#courses" data-act="pick">교육 골라 보기</a>
+    <a class="btn btn-ghost qb-pick" href="#top" data-act="pick">맞는 교육 찾기</a>
     <a class="btn btn-primary qb-ask" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="qb-ask-t">문의하기</span></a>
   </div>
 </div>
@@ -2105,30 +2101,31 @@ gtag('config', 'G-0Q2XYD97K1', {
     ['courses', 'lessons', 'teaching', 'about', 'faq', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   })();
 
-  // Org-first explore: one choice updates the panel, the time plan, the filters, the quick bar and the inquiry.
+  // Org-first explore: one choice opens its own screen and carries over to the filters and the inquiry.
   (function () {
-    var ORGS = ['basic', 'work', 'make', 'school'];
-    var LABEL = { basic: 'AI를 처음 배워요', work: '반복 업무를 줄이고 싶어요', make: '직접 만들어 보고 싶어요', school: '학교 교육' };
+    var ORGS = ['company', 'school', 'bootcamp'];
+    var LABEL = { company: '기업 교육', school: '학교 교육', bootcamp: '부트캠프 교육' };
     var FILTER = { work: '업무에 쓰기', make: '직접 만들기', group: '학교·기관',
       company: '기업', public: '공공·지역·커뮤니티', bootcamp: '부트캠프·교육기관', school: '학교' };
     var ORG_TYPE = { company: '기업', public: '공공기관', bootcamp: '부트캠프·교육기관', school: '학교' };
     // What each answer opens. The heading repeats the visitor's own words, so the next screen reads as its result.
     var AUTO = '/lessons/ai-automation/';
     var RESULT = {
-      basic: { h: 'AI를 처음 배우는 분들께 맞는 교육입니다', lead: 'AI를 쓰면 지금 하는 일이 어떻게 달라지는지, 직접 해 보면서 익힙니다.',
-        learn: ['AI에게 알아듣게 요청하는 법', '메일과 보고서 초안을 AI와 함께 쓰기', '틀린 답을 가려내고 개인정보를 지키는 법'],
-        items: [{ ask: 'automation', title: '처음 쓰는 생성형 AI', time: '120분·180분 특강', who: 'AI를 거의 써 보지 않은 직원', desc: '업무자동화 과정을 입문 수준으로 맞춰 진행합니다.', url: AUTO }] },
-      work: { h: '반복 업무를 AI로 줄이는 교육입니다', lead: '어떤 업무에 쓸 수 있는지 모르셔도 됩니다. 부서마다 하는 일을 알려 주시면 거기에 맞는 실습 예제를 준비합니다.',
-        learn: ['회의록을 보고서 한 장으로 정리하기', '엑셀·PPT 반복 작업 줄이기', '우리 부서가 계속 쓸 요청문 만들기'],
-        items: [{ ask: 'automation', title: '생성형 AI 업무자동화', time: '120분·180분 특강, 12~24시간 과정', who: '전 직원, 현업 부서, 공공기관', desc: '매일 하는 일을 예제로 실습합니다.', url: AUTO }] },
-      make: { h: '직접 만들어 보는 교육입니다', lead: '무엇을 만들고 싶은지에 따라 골라 보세요.',
+      company: { h: '기업에 맞는 교육입니다', lead: 'AI를 처음 쓰는 직원부터 현업 부서까지, 하는 일과 수준에 맞춰 진행합니다.',
         items: [
-          { ask: 'vibe', title: '웹 서비스 만들기', time: '24~40시간, 80시간 이상', who: '코딩을 모르는 분도 가능', desc: 'AI에게 말로 요청해 웹 서비스나 업무 도구를 만듭니다.', url: '/lessons/vibe-coding/' },
-          { ask: 'pm', title: '기획서 쓰기', time: '4시간 단위부터', who: '기획자, PM 팀', desc: '데이터로 근거를 찾고 서비스 기획서를 완성합니다.', url: '/lessons/pm-prd/' },
-          { ask: 'rag', title: '사내 문서로 답하는 챗봇 만들기', time: '16~24시간', who: '개발·IT팀, AI 서비스 기획자', desc: '회사 문서를 넣어 직원 질문에 답하는 챗봇을 만듭니다.', url: '/lessons/rag-chatbot/' }] },
-      school: { h: '중·고등학생을 위한 AI 교육입니다', lead: '교시를 이어서 최소 2시간부터 진행합니다. 학년과 학급 수에 맞춰 구성합니다.',
-        learn: ['AI로 영상 기획하고 만들기', '우리 학교 문제를 찾아 해결 아이디어 내기', 'AI를 안전하게 쓰는 법'],
-        items: [{ ask: 'youth', title: '청소년 AI 콘텐츠 특강', time: '120분·180분 특강, 8~16시간', who: '중·고등학교, 특성화고', desc: '결과물을 만들고 발표까지 합니다.', url: '/lessons/youth-ai-video/' }] }
+          { ask: 'automation', title: '처음 쓰는 생성형 AI', time: '120분·180분 특강', who: 'AI를 거의 써 보지 않은 직원', desc: '메일과 보고서 초안을 AI와 함께 쓰고, 틀린 답을 가려내는 법을 익힙니다.', url: AUTO },
+          { ask: 'automation', title: '반복 업무 줄이기', time: '120분·180분 특강, 12~24시간 과정', who: '전 직원, 현업 부서, 공공기관', desc: '회의록 정리, 엑셀·PPT처럼 매일 하는 일을 AI로 줄입니다.', url: AUTO },
+          { ask: 'vibe', title: '업무 도구 직접 만들기', time: '24~40시간 과정', who: '코딩을 모르는 직원도 가능', desc: 'AI에게 말로 요청해 우리 팀에 필요한 도구나 웹 서비스를 만듭니다.', url: '/lessons/vibe-coding/' },
+          { ask: 'rag', title: '사내 문서로 답하는 챗봇 만들기', time: '16~24시간 과정', who: '개발·IT팀, AI 서비스 기획자', desc: '회사 문서를 넣어 직원 질문에 답하는 챗봇을 만듭니다.', url: '/lessons/rag-chatbot/' }] },
+      school: { h: '학교에 맞는 교육입니다', lead: '교시를 이어서 최소 2시간부터 진행합니다. 학년과 학급 수에 맞춰 구성합니다.',
+        items: [
+          { ask: 'youth', title: 'AI 활용 진로·취업 특강', time: '최소 2시간, 교시를 이어서', who: '중·고등학교, 특성화고', desc: '진로와 취업 준비에 AI를 쓰는 법을 실습합니다.', url: '/ai-career-education/', see: '특강 안내 보기' },
+          { ask: 'youth', title: 'AI 영상·아이디어 만들기 특강', time: '120분·180분 특강, 8~16시간 과정', who: '중·고등학교, 특성화고', desc: 'AI로 영상을 만들거나 학교 문제의 해결 아이디어를 내고 발표합니다.', url: '/lessons/youth-ai-video/' }] },
+      bootcamp: { h: '부트캠프에 맞는 교육입니다', lead: '수강생이 프로젝트 결과물을 완성하는 과정입니다. 전체 시간과 맡을 회차는 협의해 맞춥니다.',
+        items: [
+          { ask: 'vibe', title: 'AI로 웹 서비스 만들기', time: '24~40시간, 80시간 이상', who: '비전공자도 가능', desc: '바이브코딩으로 기획부터 배포까지 팀 서비스를 완성합니다.', url: '/lessons/vibe-coding/' },
+          { ask: 'pm', title: 'PM·서비스 기획 실무', time: '4시간 단위부터, 160시간 이상', who: '주니어 기획자, PM 취업 준비생', desc: '데이터로 근거를 찾고 기획서와 포트폴리오를 완성합니다.', url: '/lessons/pm-prd/' },
+          { ask: 'rag', title: 'AI 챗봇 개발', time: '16~24시간', who: '개발 입문자, AI 서비스 기획자', desc: '문서를 검색해 답하는 챗봇을 직접 구현하고 발표합니다.', url: '/lessons/rag-chatbot/' }] }
     };
     // Courses for the inquiry. Times come from each card: 120·180-minute talks (2-hour minimum) where the card lists them,
     // otherwise the length of its sample lesson; 'long' is a multi-day course arranged case by case.
@@ -2164,9 +2161,8 @@ gtag('config', 'G-0Q2XYD97K1', {
       h.id = 'flow-result-h'; h.tabIndex = -1; h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '1');
       result.textContent = '';
       result.appendChild(h); result.appendChild(el('p', 'flow-lead', r.lead));
-      if (r.learn) { var ul = el('ul', 'learn'); r.learn.forEach(function (x) { ul.appendChild(el('li', null, x)); }); result.appendChild(ul); }
       r.items.forEach(function (it) {
-        var li = el('li', 'combo'), acts = el('div', 'combo-acts'), see = el('a', 'btn btn-ghost btn-sm', '수업 자료 보기');
+        var li = el('li', 'combo'), acts = el('div', 'combo-acts'), see = el('a', 'btn btn-ghost btn-sm', it.see || '수업 자료 보기');
         var ct = el('h3', 'combo-title', it.title); ct.setAttribute('role', 'heading'); ct.setAttribute('aria-level', '2'); li.appendChild(ct); li.appendChild(el('p', 'combo-unit', it.desc));
         li.appendChild(el('p', 'combo-meta', '대상: ' + it.who)); li.appendChild(el('p', 'combo-meta', '시간: ' + it.time));
         see.href = it.url; see.appendChild(el('span', 'sr-only', ': ' + it.title));
@@ -2174,9 +2170,9 @@ gtag('config', 'G-0Q2XYD97K1', {
         li.appendChild(acts); ol.appendChild(li);
       });
       result.appendChild(ol);
-      var re = el('button', 'link-btn', '다시 고르기'), all = el('a', 'inline-link', '전체 과정 보기');
-      re.type = 'button'; re.setAttribute('data-act', 'pick'); all.href = '#courses';
-      next.appendChild(re); next.appendChild(all); result.appendChild(next);
+      var rec = el('a', 'inline-link', '잘 모르겠어요, 추천받을게요'), all = el('a', 'inline-link', '전체 과정 보기');
+      rec.href = '#contact'; all.href = '#courses';
+      next.appendChild(rec); next.appendChild(all); result.appendChild(next);
     }
 
     // Library and history filters. The page's org sets their default; changing them never changes the org.
@@ -2276,16 +2272,15 @@ gtag('config', 'G-0Q2XYD97K1', {
 
     selOrg.addEventListener('change', function () { ask.org = selOrg.value; renderAskOut(); });
 
-    // Steps: home -> pick -> result. Each one is a history entry, so 이전, the path links and the browser's back all agree.
-    var root = document.documentElement, flow = document.getElementById('flow'), pick = document.getElementById('flow-pick'), crumb = document.getElementById('flow-crumb');
+    // Steps: home (three buttons) -> result. Each one is a history entry, so 이전, the path links and the browser's back all agree.
+    var root = document.documentElement, flow = document.getElementById('flow'), crumb = document.getElementById('flow-crumb');
     var backSpot = document.getElementById('back-spot'), say = document.getElementById('org-status'), depth = 0;
     try { history.scrollRestoration = 'manual'; } catch (e) {}
     function route() {
       var q = new URLSearchParams(location.search), t = q.get('track');
-      if (!t && q.get('org')) t = { company: 'work', public: 'work', bootcamp: 'make', school: 'school' }[q.get('org')];
-      t = { plan: 'make', dev: 'make' }[t] || t;
-      if (ORGS.indexOf(t) > -1) return { step: 'result', org: t };
-      return { step: q.get('step') === 'pick' ? 'pick' : 'home' };
+      t = t || q.get('org');
+      t = { basic: 'company', work: 'company', make: 'company', dev: 'company', public: 'company', plan: 'bootcamp' }[t] || t; // links shared before
+      return ORGS.indexOf(t) > -1 ? { step: 'result', org: t } : { step: 'home' };
     }
     function crumbs(items) {
       crumb.textContent = '';
@@ -2298,17 +2293,17 @@ gtag('config', 'G-0Q2XYD97K1', {
     }
     function render(focus) {
       var r = route(), on = r.step !== 'home';
-      root.classList.toggle('flow-on', on); flow.hidden = !on; pick.hidden = r.step !== 'pick'; result.hidden = r.step !== 'result';
-      if (r.step === 'pick') crumbs([['처음', ''], ['교육 고르기']]);
+      root.classList.toggle('flow-on', on); flow.hidden = !on; result.hidden = r.step !== 'result';
       if (r.step === 'result') {
-        crumbs([['처음', ''], ['교육 고르기', '?step=pick'], [LABEL[r.org]]]);
-        renderResult(r.org); ask.track = r.org; renderAskOut();
-        if (filters.library) filters.library({ basic: 'work', school: 'group' }[r.org] || r.org, true);
+        crumbs([['처음', ''], [LABEL[r.org]]]);
+        renderResult(r.org);
+        if (ask.track !== r.org) { ask.track = r.org; setCourse(''); } // another place: drop the course picked for the last one
+        if (filters.library) filters.library({ company: 'all', bootcamp: 'make', school: 'group' }[r.org], true);
       }
       backSpot.hidden = !(!on && history.state && history.state.back);
       if (on) {
         window.scrollTo({ top: 0, behavior: 'instant' });
-        if (focus) { var h = document.getElementById(r.step === 'pick' ? 'flow-pick-h' : 'flow-result-h'); h.focus({ preventScroll: true }); say.textContent = h.textContent; }
+        if (focus) { var h = document.getElementById('flow-result-h'); h.focus({ preventScroll: true }); say.textContent = h.textContent; }
       }
     }
     function keepY() { history.replaceState(Object.assign({}, history.state, { y: window.scrollY }), ''); }
@@ -2329,16 +2324,17 @@ gtag('config', 'G-0Q2XYD97K1', {
     document.getElementById('flow-back').addEventListener('click', function () {
       if (history.state && history.state.d) history.back(); // opened from this page
       else { // opened from a shared link: replace, so 'back' never returns to the same step
-        history.replaceState({}, '', location.pathname + (route().step === 'result' ? '?step=pick' : '')); render(true);
-        if (route().step === 'home') window.scrollTo({ top: 0, behavior: 'instant' });
+        history.replaceState({}, '', location.pathname); render(true); toPick();
       }
     });
+    // Back to the three buttons on the first screen.
+    function toPick() { window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('pick-h').focus({ preventScroll: true }); }
     backSpot.addEventListener('click', function () { history.back(); });
     document.addEventListener('click', function (e) {
       if (!e.target.closest || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var p = e.target.closest('[data-act="pick"]'), o = e.target.closest('#flow-pick [data-org]'), a = e.target.closest('a[href^="#"]');
-      if (p) { e.preventDefault(); go('?step=pick'); }
-      else if (o) go('?track=' + o.getAttribute('data-org'));
+      var p = e.target.closest('[data-act="pick"]'), o = e.target.closest('#pick [data-org]'), a = e.target.closest('a[href^="#"]');
+      if (p) { e.preventDefault(); if (root.classList.contains('flow-on')) go(''); toPick(); }
+      else if (o) { e.preventDefault(); go('?track=' + o.getAttribute('data-org')); }
       else if (a && a.getAttribute('href') !== '#main') { // section links, also from inside the steps
         var id = a.getAttribute('href').slice(1);
         if (id === 'contact') return; // the inquiry handler above
@@ -2438,7 +2434,7 @@ gtag('config', 'G-0Q2XYD97K1', {
     // Without the script the form posts to FormSubmit, which sends the visitor back here with ?sent=1.
     try { if (new URLSearchParams(location.search).get('sent') === '1') { form.hidden = true; done.hidden = false; } } catch (e) {}
 
-    // Start from the address: ?step=pick, ?track=, older ?org= links, or a section.
+    // Start from the address: ?track=, older ?org= links, or a section.
     renderAskOut(); render(false);
     if (!root.classList.contains('flow-on')) {
       if (history.state && typeof history.state.y === 'number') window.scrollTo({ top: history.state.y, behavior: 'instant' });
