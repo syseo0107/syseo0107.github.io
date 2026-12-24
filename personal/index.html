@@ -32,6 +32,17 @@
 <link rel="stylesheet" href="/assets/lesson.css?v=12">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0Q2XYD97K1"></script>
 <script>
+// Leave test visits out of Analytics: local servers, automated browsers, and devices opened once with ?me=1 (?me=0 undoes it).
+(function () {
+  var off = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || navigator.webdriver;
+  try {
+    var me = new URLSearchParams(location.search).get('me');
+    if (me === '1') localStorage.setItem('no-ga', '1');
+    if (me === '0') localStorage.removeItem('no-ga');
+    off = off || localStorage.getItem('no-ga') === '1';
+  } catch (e) {}
+  if (off) window['ga-disable-G-0Q2XYD97K1'] = true;
+})();
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
