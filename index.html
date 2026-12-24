@@ -1201,13 +1201,8 @@
 .flow{padding-block:var(--s-6) var(--s-16);min-height:calc(100svh - 3.5rem);background:var(--bg)}
 .flow[hidden],.flow-step[hidden]{display:none}
 .flow-top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}
-.crumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-2);font-size:.9375rem;color:var(--text-muted)}
-.crumb li{display:inline-flex;align-items:center;min-height:2.75rem}
-.crumb li+li::before{content:"";width:.4rem;height:.4rem;margin-right:var(--s-3);border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg)}
-.crumb [aria-current]{font-weight:700;color:var(--text)}
 .link-btn{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.crumb .link-btn{color:var(--text-muted);font-weight:500}
-.flow-step{margin-top:var(--s-8);max-width:52rem;animation:rise 240ms var(--ease-out) both}
+.flow-step{margin-top:var(--s-6);max-width:64rem;animation:rise 240ms var(--ease-out) both}
 @media (prefers-reduced-motion:reduce){.flow-step{animation:none}}
 .flow-step h2{font-size:clamp(1.75rem,5vw,2.75rem);font-weight:800;line-height:1.25;outline:none}
 .flow-lead{margin-top:var(--s-3);max-width:40rem;font-size:1.0625rem;color:var(--text-muted)}
@@ -1219,6 +1214,7 @@
 @media (min-width:48rem){.hero-fit .ln{display:block}}
 .hero-pick{margin-top:var(--s-8)}
 .hero-q{font-size:1.25rem;font-weight:800;line-height:1.4;outline:none}
+.hero-q-sub{margin-top:var(--s-1);color:var(--text-muted)}
 .hero .opts{margin-top:var(--s-3);max-width:64rem}
 .hero .opts li{display:grid}
 .hero .opt{border:2px solid var(--accent)}
@@ -1233,6 +1229,44 @@
 @media (hover:hover){.opt:hover{border-color:var(--accent);background:var(--accent-soft)}}
 .flow .combos{margin-top:var(--s-8)}
 @media (min-width:48rem){.flow .combos:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Finder ladder */
+.lad{position:relative;margin-top:var(--s-6);display:grid;gap:var(--s-8)}
+.lad-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lad-lines path{fill:none;stroke:#8A90A0;stroke-width:2;stroke-linejoin:round}
+.lad-lines .on{stroke:var(--accent);stroke-width:4}
+.lad-q{font-size:.9375rem;font-weight:700;color:var(--text)}
+.lad-orgs{display:grid;grid-template-columns:1.5fr 1fr 1.15fr;gap:var(--s-2)}
+.lad-orgs .lad-q{grid-column:1/-1}
+.lad-rows{display:grid;gap:var(--s-3);padding-left:1.25rem}
+.lad-q3{display:none}
+.lad-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:stretch}
+.lad-opt{position:relative;display:flex;align-items:center;gap:var(--s-2);min-height:3rem;padding:var(--s-2) var(--s-3);border:2px solid var(--line);border-radius:var(--radius-sm);background:var(--bg);font-size:.9375rem;font-weight:700;line-height:1.4;word-break:keep-all;cursor:pointer;transition:border-color var(--t-micro) ease-out,background-color var(--t-micro) ease-out}
+.lad-row .lad-opt{border-color:var(--text-muted)}
+.lad-opt input{flex:none;width:1.125rem;height:1.125rem;margin:0;accent-color:var(--accent)}
+.lad-orgs .lad-opt{justify-content:center;padding-inline:var(--s-1);text-align:center}
+.lad-orgs .lad-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.lad-opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.lad-orgs .lad-opt:has(input:checked){background:var(--accent);color:var(--on-accent)}
+.lad-opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.lad-opt:active{transform:scale(.985)}
+@media (hover:hover){.lad-opt:hover{border-color:var(--accent)}}
+.lad-out{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:var(--s-2) var(--s-3);border:2px dashed var(--line);border-radius:var(--radius-sm);background:var(--band);word-break:keep-all}
+.lad-out strong{font-family:var(--font-display);font-size:1rem;font-weight:800;line-height:1.35}
+.lad-out span{font-size:.8125rem;line-height:1.45;color:var(--text-muted)}
+.lad-row.is-on .lad-out{border:2px solid var(--accent);background:var(--accent-soft)}
+.lad-done{margin-top:var(--s-6);padding:var(--s-5);border:2px dashed var(--line);border-radius:var(--radius)}
+.lad-done.is-on{border:2px solid var(--accent)}
+.lad-wait{color:var(--text-muted)}
+.lad-path{font-size:.9375rem;font-weight:600;color:var(--text-muted)}
+.lad-title{margin-top:var(--s-1);font-family:var(--font-display);font-size:clamp(1.375rem,4vw,1.875rem);font-weight:800;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.lad-title b{color:var(--accent);font-weight:800}
+.lad-desc{margin-top:var(--s-2)}
+.lad-dl{margin-top:var(--s-4);display:grid;gap:var(--s-2)}
+.lad-dl div{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:var(--s-3)}
+.lad-dl dt{font-weight:700}
+.lad-dl dd{margin:0;color:var(--text-muted)}
+.lad-done .combo-acts{margin-top:var(--s-5)}
+@media (min-width:56rem){.lad{grid-template-columns:12rem minmax(0,1fr);gap:4rem}.lad-orgs{grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--s-3)}.lad-orgs .lad-opt{min-height:3.5rem;font-size:1.0625rem}.lad-rows{padding-left:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4rem}.lad-q3{display:block}.lad-row{grid-column:1/-1;gap:4rem}.lad-row .lad-opt{font-size:1.0625rem;padding:var(--s-4)}.lad-out{padding:var(--s-3) var(--s-4)}.lad-out strong{font-size:1.125rem}.lad-out span{font-size:.875rem}.lad-done{padding:var(--s-6)}}
 .flow-next{margin-top:var(--s-6);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-6)}
 html.flow-on main>:not(.flow):not(.sr-only),html.flow-on .quickbar,html.flow-on .to-top,html.flow-on body>footer{display:none}
 .to-top{position:fixed;right:max(var(--s-4),env(safe-area-inset-right));bottom:calc(var(--s-4) + env(safe-area-inset-bottom));z-index:24;display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--text);box-shadow:0 8px 24px -12px rgb(21 23 28 / .5);visibility:hidden;opacity:0;transition:opacity 200ms ease-out,visibility 0s linear 200ms}
@@ -1284,7 +1318,8 @@ gtag('config', 'G-0Q2XYD97K1', {
       <h1>무엇을 배워야 할지 아직&nbsp;몰라도 괜찮습니다</h1>
       <p class="hero-fit">기업·공공기관·학교·부트캠프 AI&nbsp;교육, 원하는 일정과 수준에 맞춰 드립니다. <span class="ln">교육 내용과 시간표는 제가 짜서 보내 드립니다.</span></p>
       <div class="hero-pick" id="pick" role="group" aria-labelledby="pick-h">
-        <h2 class="hero-q" id="pick-h" tabindex="-1">어디에서 필요한 교육인가요?</h2>
+        <h2 class="hero-q" id="pick-h" tabindex="-1">어떤 교육이 나에게 맞을까요?</h2>
+        <p class="hero-q-sub">어디에서 필요한 교육인지 먼저 골라 주세요.</p>
         <ul class="opts">
           <li><a class="opt" href="?track=company" data-org="company"><span><strong>기업/공공기관</strong><small>직원 교육, AI 업무 활용</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
           <li><a class="opt" href="?track=school" data-org="school"><span><strong>학교</strong><small>중·고등학교 특강, 진로·취업 교육</small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
@@ -1299,8 +1334,7 @@ gtag('config', 'G-0Q2XYD97K1', {
   <div class="flow" id="flow" role="region" aria-label="맞는 교육" hidden>
     <div class="wrap">
       <div class="flow-top">
-        <button type="button" class="btn btn-ghost btn-sm" id="flow-back"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>기관 다시 고르기</button>
-        <nav class="crumb" aria-label="현재 위치"><ol id="flow-crumb"></ol></nav>
+        <button type="button" class="btn btn-ghost btn-sm" id="flow-back"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>첫 화면으로</button>
       </div>
       <div class="flow-step" id="flow-result" hidden></div>
     </div>
@@ -1792,7 +1826,7 @@ gtag('config', 'G-0Q2XYD97K1', {
               <div class="f-field"><label for="f-email">이메일<b class="req" aria-hidden="true">*</b></label><input id="f-email" name="이메일" type="email" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="f-email-err f-email-hint"><p class="f-hint" id="f-email-hint">회신을 받으실 주소입니다.</p><p class="f-err" id="f-email-err"></p></div>
             </div>
             <div class="f-field"><label for="f-msg">상담하실 내용</label><textarea id="f-msg" name="상담하실 내용" rows="4" placeholder="예: 1월 둘째 주, 신입사원 25명, 2시간. AI는 거의 처음입니다." aria-describedby="f-msg-hint f-msg-err"></textarea><p class="f-hint" id="f-msg-hint">날짜와 인원을 먼저 적어 주세요. 미정이면 미정이라고 적으셔도 됩니다.</p><p class="f-err" id="f-msg-err"></p></div>
-            <div class="f-field ask-course"><input type="hidden" id="ask-course" name="과정" value=""><p class="ask-picked" id="ask-picked" hidden><span id="ask-picked-t"></span><button type="button" class="f-fix" id="ask-picked-x" aria-label="함께 보내는 과정 빼기">빼기</button></p><p class="ask-note" id="ask-note" role="status" aria-live="polite"></p><label class="ask-check ask-check-sm"><input type="checkbox" id="ask-lesson" name="상세 수업 자료 요청" value="예" checked><span>상세 수업 자료도 받기</span></label></div>
+            <div class="f-field ask-course"><input type="hidden" id="ask-course" name="과정" value=""><p class="ask-picked" id="ask-picked" hidden><span id="ask-picked-t"></span><button type="button" class="f-fix" id="ask-picked-x" aria-label="함께 보내는 교육 빼기">빼기</button></p><p class="ask-note" id="ask-note" role="status" aria-live="polite"></p><label class="ask-check ask-check-sm"><input type="checkbox" id="ask-lesson" name="상세 수업 자료 요청" value="예" checked><span>상세 수업 자료도 받기</span></label></div>
           </div>
 
           <details class="f-side f-more" id="f-more">
@@ -1888,21 +1922,21 @@ gtag('config', 'G-0Q2XYD97K1', {
     // What each answer opens. The heading repeats the visitor's own words, so the next screen reads as its result.
     var AUTO = '/lessons/ai-automation/';
     var RESULT = {
-      company: { h: '기업/공공기관에 맞는 교육입니다', lead: 'AI를 처음 쓰는 직원부터 현업 부서까지, 하는 일과 수준에 맞춰 진행합니다.',
+      company: { lead: 'AI를 처음 쓰는 직원부터 현업 부서까지, 하는 일과 수준에 맞춰 진행합니다.',
         items: [
-          { ask: 'automation', title: '처음 쓰는 생성형 AI', time: '120분·180분 특강', who: 'AI를 거의 써 보지 않은 직원', desc: '메일과 보고서 초안을 AI와 함께 쓰고, 틀린 답을 가려내는 법을 익힙니다.', url: AUTO },
-          { ask: 'automation', title: '반복 업무 줄이기', time: '120분·180분 특강, 12~24시간 과정', who: '전 직원, 현업 부서, 공공기관', desc: '회의록 정리, 엑셀·PPT처럼 매일 하는 일을 AI로 줄입니다.', url: AUTO },
-          { ask: 'vibe', title: '업무 도구 직접 만들기', time: '24~40시간 과정', who: '코딩을 모르는 직원도 가능', desc: 'AI에게 말로 요청해 우리 팀에 필요한 도구나 웹 서비스를 만듭니다.', url: '/lessons/vibe-coding/' },
-          { ask: 'rag', title: '사내 문서로 답하는 챗봇 만들기', time: '16~24시간 과정', who: '개발·IT팀, AI 서비스 기획자', desc: '회사 문서를 넣어 직원 질문에 답하는 챗봇을 만듭니다.', url: '/lessons/rag-chatbot/' }] },
-      school: { h: '학교에 맞는 교육입니다', lead: '교시를 이어서 최소 2시간부터 진행합니다. 학년과 학급 수에 맞춰 구성합니다.',
+          { ask: 'automation', want: 'AI를 처음 써 봐요', title: '처음 쓰는 생성형 AI', doc: '생성형 AI 업무자동화', docDesc: '회의록을 보고서로 바꾸는 50분 수업 자료', time: '120분·180분 특강', who: 'AI를 거의 써 보지 않은 직원', desc: '메일과 보고서 초안을 AI와 함께 쓰고, 틀린 답을 가려내는 법을 익힙니다.', url: AUTO },
+          { ask: 'automation', want: '매일 하는 업무를 줄이고 싶어요', title: '반복 업무 줄이기', doc: '생성형 AI 업무자동화', docDesc: '회의록을 보고서로 바꾸는 50분 수업 자료', time: '120분·180분 특강, 12~24시간 과정', who: '전 직원, 현업 부서, 공공기관', desc: '회의록 정리, 엑셀·PPT처럼 매일 하는 일을 AI로 줄입니다.', url: AUTO },
+          { ask: 'vibe', want: '우리 팀이 쓸 도구를 만들고 싶어요', title: '업무 도구 직접 만들기', doc: '바이브코딩 활용', docDesc: '요청하고 확인하고 고치며 도구를 만드는 50분 수업 자료', time: '24~40시간 과정', who: '코딩을 모르는 직원도 가능', desc: 'AI에게 말로 요청해 우리 팀에 필요한 도구나 웹 서비스를 만듭니다.', url: '/lessons/vibe-coding/' },
+          { ask: 'rag', want: '회사 문서로 답하는 챗봇이 필요해요', title: '사내 문서로 답하는 챗봇 만들기', doc: '사내 문서로 답하는 RAG 챗봇', docDesc: '문서를 넣고 검색되게 만드는 60분 수업 자료', time: '16~24시간 과정', who: '개발·IT팀, AI 서비스 기획자', desc: '회사 문서를 넣어 직원 질문에 답하는 챗봇을 만듭니다.', url: '/lessons/rag-chatbot/' }] },
+      school: { lead: '교시를 이어서 최소 2시간부터 진행합니다. 학년과 학급 수에 맞춰 구성합니다.',
         items: [
-          { ask: 'youth', title: 'AI 활용 진로·취업 특강', time: '최소 2시간, 교시를 이어서', who: '중·고등학교, 특성화고', desc: '진로와 취업 준비에 AI를 쓰는 법을 실습합니다.', url: '/ai-career-education/', see: '특강 안내 보기' },
-          { ask: 'youth', title: 'AI 영상·아이디어 만들기 특강', time: '120분·180분 특강, 8~16시간 과정', who: '중·고등학교, 특성화고', desc: 'AI로 영상을 만들거나 학교 문제의 해결 아이디어를 내고 발표합니다.', url: '/lessons/youth-ai-video/' }] },
-      bootcamp: { h: '부트캠프에 맞는 교육입니다', lead: '수강생이 프로젝트 결과물을 완성하는 과정입니다. 전체 시간과 맡을 회차는 협의해 맞춥니다.',
+          { ask: 'youth', want: '진로·취업 준비를 도와주고 싶어요', title: 'AI 활용 진로·취업 특강', doc: 'AI 활용 진로교육 안내', docDesc: '학년별 프로그램, 출강 이력, 수업 운영 방식', time: '최소 2시간, 교시를 이어서', who: '중·고등학교, 특성화고', desc: '진로와 취업 준비에 AI를 쓰는 법을 실습합니다.', url: '/ai-career-education/', see: '특강 안내 보기' },
+          { ask: 'youth', want: '직접 만들고 발표하게 하고 싶어요', title: 'AI 영상·아이디어 만들기 특강', doc: '우리 학교 문제를 AI 영상으로', docDesc: '30초 캠페인 영상을 기획하는 120분 수업 자료', time: '120분·180분 특강, 8~16시간 과정', who: '중·고등학교, 특성화고', desc: 'AI로 영상을 만들거나 학교 문제의 해결 아이디어를 내고 발표합니다.', url: '/lessons/youth-ai-video/' }] },
+      bootcamp: { lead: '수강생이 프로젝트 결과물을 완성하는 과정입니다. 전체 시간과 맡을 회차는 협의해 맞춥니다.',
         items: [
-          { ask: 'vibe', title: 'AI로 웹 서비스 만들기', time: '24~40시간, 80시간 이상', who: '비전공자도 가능', desc: '바이브코딩으로 기획부터 배포까지 팀 서비스를 완성합니다.', url: '/lessons/vibe-coding/' },
-          { ask: 'pm', title: 'PM·서비스 기획 실무', time: '4시간 단위부터, 160시간 이상', who: '주니어 기획자, PM 취업 준비생', desc: '데이터로 근거를 찾고 기획서와 포트폴리오를 완성합니다.', url: '/lessons/pm-prd/' },
-          { ask: 'rag', title: 'AI 챗봇 개발', time: '16~24시간', who: '개발 입문자, AI 서비스 기획자', desc: '문서를 검색해 답하는 챗봇을 직접 구현하고 발표합니다.', url: '/lessons/rag-chatbot/' }] }
+          { ask: 'vibe', want: '웹 서비스를 완성하게 하고 싶어요', title: 'AI로 웹 서비스 만들기', doc: '바이브코딩 활용', docDesc: '요청하고 확인하고 고치며 도구를 만드는 50분 수업 자료', time: '24~40시간, 80시간 이상', who: '비전공자도 가능', desc: '바이브코딩으로 기획부터 배포까지 팀 서비스를 완성합니다.', url: '/lessons/vibe-coding/' },
+          { ask: 'pm', want: '기획서와 포트폴리오를 완성하게 하고 싶어요', title: 'PM·서비스 기획 실무', doc: '데이터로 근거를 대는 PRD 쓰기', docDesc: 'SQL로 근거를 찾아 PRD를 완성하는 60분 수업 자료', time: '4시간 단위부터, 160시간 이상', who: '주니어 기획자, PM 취업 준비생', desc: '데이터로 근거를 찾고 기획서와 포트폴리오를 완성합니다.', url: '/lessons/pm-prd/' },
+          { ask: 'rag', want: '챗봇을 직접 개발하게 하고 싶어요', title: 'AI 챗봇 개발', doc: '사내 문서로 답하는 RAG 챗봇', docDesc: '문서를 넣고 검색되게 만드는 60분 수업 자료', time: '16~24시간', who: '개발 입문자, AI 서비스 기획자', desc: '문서를 검색해 답하는 챗봇을 직접 구현하고 발표합니다.', url: '/lessons/rag-chatbot/' }] }
     };
     // Courses for the inquiry. Times come from each card: 120·180-minute talks (2-hour minimum) where the card lists them,
     // otherwise the length of its sample lesson; 'long' is a multi-day course arranged case by case.
@@ -1933,23 +1967,95 @@ gtag('config', 'G-0Q2XYD97K1', {
     }
 
     var result = document.getElementById('flow-result');
+    // The finder: institution -> need -> training and its material, drawn as a ladder so every choice shows where it leads.
+    var PICKED = {}, SVGNS = 'http://www.w3.org/2000/svg', ORG_NAME = { company: '기업/공공기관', school: '학교', bootcamp: '부트캠프' };
+    function radio(name, text, on, fn) {
+      var l = el('label', 'lad-opt'), i = el('input'); i.type = 'radio'; i.name = name; i.checked = on;
+      i.addEventListener('change', function () { if (i.checked) fn(); });
+      l.appendChild(i); l.appendChild(el('span', null, text)); return l;
+    }
+    function group(cls, id, text) {
+      var g = el('div', cls), t = el('p', 'lad-q', text); t.id = id; g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-labelledby', id); g.appendChild(t); return g;
+    }
     function renderResult(org) {
-      var r = RESULT[org], h = el('h2', null, r.h), ol = el('ol', 'combos'), next = el('div', 'flow-next');
+      var r = RESULT[org], h = el('h2', null, '어떤 교육이 나에게 맞을까요?'), lad = el('div', 'lad'), next = el('div', 'flow-next');
       h.id = 'flow-result-h'; h.tabIndex = -1; h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '1');
       result.textContent = '';
-      result.appendChild(h); result.appendChild(el('p', 'flow-lead', r.lead));
-      r.items.forEach(function (it) {
-        var li = el('li', 'combo'), acts = el('div', 'combo-acts'), see = el('a', 'btn btn-ghost btn-sm', it.see || '수업 자료 보기');
-        var ct = el('h3', 'combo-title', it.title); ct.setAttribute('role', 'heading'); ct.setAttribute('aria-level', '2'); li.appendChild(ct); li.appendChild(el('p', 'combo-unit', it.desc));
-        li.appendChild(el('p', 'combo-meta', '대상: ' + it.who)); li.appendChild(el('p', 'combo-meta', '시간: ' + it.time));
-        see.href = it.url; see.appendChild(el('span', 'sr-only', ': ' + it.title));
-        acts.appendChild(askBtn('이 과정 문의하기', '이 과정 문의하기: ' + it.title, { course: it.ask })); acts.appendChild(see);
-        li.appendChild(acts); ol.appendChild(li);
+      result.appendChild(h); result.appendChild(el('p', 'flow-lead', '하나씩 고르시면 선을 따라 맞는 교육과 받으실 자료가 정해집니다.'));
+      var svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('class', 'lad-lines'); svg.setAttribute('aria-hidden', 'true'); lad.appendChild(svg);
+      var g1 = group('lad-orgs', 'lad-q1', '1. 어디에서 필요한가요?');
+      ORGS.forEach(function (o) {
+        g1.appendChild(radio('lad-org', ORG_NAME[o], o === org, function () {
+          history.replaceState(history.state, '', location.pathname + '?track=' + o); render(false, true);
+          var c = result.querySelector('.lad-orgs input:checked'); if (c) c.focus({ preventScroll: true });
+        }));
       });
-      result.appendChild(ol);
+      var g2 = group('lad-rows', 'lad-q2', '2. 무엇이 필요한가요?'), q3 = el('p', 'lad-q lad-q3', '3. 맞는 교육과 받는 자료');
+      g2.appendChild(q3);
+      r.items.forEach(function (it, n) {
+        var row = el('div', 'lad-row'), out = el('div', 'lad-out');
+        row.appendChild(radio('lad-want', it.want, PICKED[org] === n, function () { PICKED[org] = n; decide(org, true); }));
+        out.appendChild(el('strong', null, it.title)); out.appendChild(el('span', null, '자료: ' + it.doc));
+        row.appendChild(out); g2.appendChild(row);
+      });
+      lad.appendChild(g1); lad.appendChild(g2); result.appendChild(lad);
+      var done = el('div', 'lad-done'); done.id = 'lad-done'; result.appendChild(done);
       var rec = el('a', 'inline-link', '잘 모르겠어요, 추천해 주세요'), all = el('a', 'inline-link', '전체 과정 보기');
       rec.href = '#contact'; all.href = '#courses';
       next.appendChild(rec); next.appendChild(all); result.appendChild(next);
+      decide(org, false);
+      if (window.ResizeObserver) new ResizeObserver(function () { if (lad.isConnected) drawLines(false); }).observe(lad);
+    }
+    // The answer under the ladder. 'live' is a visitor's own choice: it draws the path and is read aloud.
+    function decide(org, live) {
+      var n = PICKED[org], it = RESULT[org].items[n], done = document.getElementById('lad-done'), decided = it && /특강$/.test(it.title) ? '으로 결정되었습니다' : ' 교육으로 결정되었습니다';
+      result.querySelector('.lad').classList.toggle('is-picked', !!it);
+      Array.prototype.forEach.call(result.querySelectorAll('.lad-row'), function (row, i) { row.classList.toggle('is-on', i === n); });
+      drawLines(live);
+      done.textContent = ''; done.classList.toggle('is-on', !!it);
+      if (!it) { done.appendChild(el('p', 'lad-wait', '2번에서 하나를 고르시면 여기에 결정된 교육이 나옵니다.')); return; }
+      done.appendChild(el('p', 'lad-path', ORG_NAME[org] + ' → ' + it.want));
+      var t = el('h3', 'lad-title'); t.setAttribute('role', 'heading'); t.setAttribute('aria-level', '2');
+      t.appendChild(el('b', null, it.title)); t.appendChild(document.createTextNode(decided)); done.appendChild(t);
+      done.appendChild(el('p', 'lad-desc', it.desc));
+      var dl = el('dl', 'lad-dl');
+      [['대상', it.who], ['시간', it.time], ['받는 자료', it.doc + ' (' + it.docDesc + ')']].forEach(function (x) {
+        var d = el('div'); d.appendChild(el('dt', null, x[0])); d.appendChild(el('dd', null, x[1])); dl.appendChild(d);
+      });
+      done.appendChild(dl);
+      var acts = el('div', 'combo-acts'), see = el('a', 'btn btn-ghost', '받는 자료 미리 보기'), ask1 = askBtn('이 과정 문의하기', '이 과정 문의하기: ' + it.title, { course: it.ask, title: it.title });
+      ask1.classList.remove('btn-sm'); see.href = it.url; see.appendChild(el('span', 'sr-only', ': ' + it.doc));
+      acts.appendChild(ask1); acts.appendChild(see); done.appendChild(acts);
+      if (live) {
+        say.textContent = it.title + decided + '. 받는 자료: ' + it.doc;
+        setTimeout(function () {
+          if (!done.isConnected) return;
+          var b = done.getBoundingClientRect();
+          if (b.top > window.innerHeight - 160) done.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        }, reduceMotion.matches ? 0 : 750);
+      }
+    }
+    function drawLines(animate) {
+      var lad = result.querySelector('.lad'); if (!lad) return;
+      var svg = lad.querySelector('.lad-lines'), o = lad.getBoundingClientRect(), from = lad.querySelector('.lad-orgs input:checked').parentNode.getBoundingClientRect(), on = null;
+      if (!o.width) return;
+      svg.setAttribute('viewBox', '0 0 ' + o.width + ' ' + o.height); svg.textContent = '';
+      Array.prototype.forEach.call(lad.querySelectorAll('.lad-row'), function (row) {
+        var a = row.children[0].getBoundingClientRect(), b = row.children[1].getBoundingClientRect(), y = a.top + a.height / 2 - o.top, x = a.left - o.left, d;
+        if (from.right < a.left) { var fy = from.top + from.height / 2 - o.top, fx = from.right - o.left, mid = (fx + x) / 2; d = 'M' + fx + ' ' + fy + 'H' + mid + 'V' + y + 'H' + x; }
+        else { var cx = from.left + from.width / 2 - o.left, by = from.bottom - o.top; d = 'M' + cx + ' ' + by + 'V' + (by + 14) + 'H6V' + y + 'H' + x; } // phones: down the left rail
+        [d, 'M' + (a.right - o.left) + ' ' + y + 'H' + (b.left - o.left)].forEach(function (d, i) {
+          var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', d);
+          if (row.classList.contains('is-on')) { p.setAttribute('class', 'on'); (on = on || [])[i] = p; } else svg.insertBefore(p, svg.firstChild);
+        });
+      });
+      if (!on) return;
+      on.forEach(function (p) { svg.appendChild(p); });
+      if (!animate || reduceMotion.matches || !on[0].animate) return;
+      on.forEach(function (p, i) {
+        var L = p.getTotalLength(); p.style.strokeDasharray = L;
+        p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: i ? 220 : 420, delay: i ? 420 : 0, fill: 'backwards', easing: 'ease-in-out' }).onfinish = function () { p.style.strokeDasharray = ''; };
+      });
     }
 
     // Library and history filters. The page's org sets their default; changing them never changes the org.
@@ -1987,7 +2093,7 @@ gtag('config', 'G-0Q2XYD97K1', {
     }
 
     // Inquiry (section 7): one state - course, org, time, lesson request - feeds the selects, the mail and the copy text.
-    var ask = { course: '', org: '', track: '', time: '', lesson: true, autoTime: false };
+    var ask = { course: '', org: '', track: '', time: '', lesson: true, autoTime: false, title: '' };
     var selCourse = document.getElementById('ask-course'), orgRadios = Array.prototype.slice.call(document.querySelectorAll('#ask-sel input')), selTime = document.getElementById('ask-time');
     var chkLesson = document.getElementById('ask-lesson'), askNote = document.getElementById('ask-note'), fSubject = document.getElementById('f-subject');
     function fits(c, t) { return !c || !t || COURSE[c].times.indexOf(t) > -1; }
@@ -2003,17 +2109,17 @@ gtag('config', 'G-0Q2XYD97K1', {
       });
       timeHint.textContent = ok && ok.length < TIME_OPTS.length ? '고르신 과정은 ' + ok.map(function (t) { return TIME_LABEL[t]; }).join(', ') + '으로 진행합니다.' : '';
       // Only when the visitor came from a course's own button: say which one goes with the inquiry.
-      document.getElementById('ask-picked').hidden = !ask.course; document.getElementById('ask-picked-t').textContent = ask.course ? '함께 보내는 과정: ' + COURSE[ask.course].name : '';
+      document.getElementById('ask-picked').hidden = !ask.course; document.getElementById('ask-picked-t').textContent = ask.course ? '함께 보내는 교육: ' + (ask.title || COURSE[ask.course].name) : '';
       selCourse.value = ask.course; orgRadios.forEach(function (r) { r.checked = r.getAttribute('data-org') === ask.org; }); selTime.value = ask.time; chkLesson.checked = ask.lesson;
       var meta = ask.time ? '교육 시간: ' + TIME_LABEL[ask.time] : '';
       document.getElementById('f-more-meta').textContent = meta ? '입력됨 · ' + meta : '';
-      var subject = (ask.lesson ? '[출강·수업 자료 요청] ' : '[출강 문의] ') + courseName(ask.course);
+      var subject = (ask.lesson ? '[출강·수업 자료 요청] ' : '[출강 문의] ') + (ask.title || courseName(ask.course));
       fSubject.value = subject;
     }
     // Newer choice wins: a course drops a time it does not run; a time drops a course that does not run it.
     function setCourse(c) {
       if (ask.autoTime) { ask.time = ''; ask.autoTime = false; } // a time the page filled in goes with its course
-      ask.course = c || ''; askNote.textContent = '';
+      ask.course = c || ''; ask.title = ''; askNote.textContent = '';
       if (!fits(ask.course, ask.time)) { askNote.textContent = '선택하신 과정은 ' + TIME_LABEL[ask.time] + '으로 운영하지 않아 시간을 \'미정\'으로 바꿨습니다.'; ask.time = ''; }
       // A course that runs in only one way fills it in.
       if (ask.course && !ask.time && COURSE[ask.course].times.length === 1) { ask.time = COURSE[ask.course].times[0]; ask.autoTime = true; }
@@ -2042,7 +2148,7 @@ gtag('config', 'G-0Q2XYD97K1', {
       leaveTo('contact');
       var c = a.getAttribute('data-ask-course'), t = a.getAttribute('data-ask-time');
       if (c && t) { ask.course = c; ask.time = t; ask.autoTime = false; askNote.textContent = ''; renderAskOut(); }
-      else if (c) setCourse(c);
+      else if (c) { setCourse(c); ask.title = a.getAttribute('data-ask-title') || ''; renderAskOut(); }
       else if (t) setTime(t);
       if (a.hasAttribute('data-ask-lesson')) { ask.lesson = true; renderAskOut(); }
       goAsk();
@@ -2050,8 +2156,8 @@ gtag('config', 'G-0Q2XYD97K1', {
 
     orgRadios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) ask.org = r.getAttribute('data-org'); }); });
 
-    // Steps: home (three buttons) -> result. Each one is a history entry, so the back button, the path links and the browser's back all agree.
-    var root = document.documentElement, flow = document.getElementById('flow'), crumb = document.getElementById('flow-crumb');
+    // Steps: home (three buttons) -> result. Each one is a history entry, so the back button and the browser's back all agree.
+    var root = document.documentElement, flow = document.getElementById('flow');
     var backSpot = document.getElementById('back-spot'), say = document.getElementById('org-status'), depth = 0;
     try { history.scrollRestoration = 'manual'; } catch (e) {}
     function route() {
@@ -2060,26 +2166,16 @@ gtag('config', 'G-0Q2XYD97K1', {
       t = { basic: 'company', work: 'company', make: 'company', dev: 'company', public: 'company', plan: 'bootcamp' }[t] || t; // links shared before
       return ORGS.indexOf(t) > -1 ? { step: 'result', org: t } : { step: 'home' };
     }
-    function crumbs(items) {
-      crumb.textContent = '';
-      items.forEach(function (it, i) {
-        var li = el('li');
-        if (i === items.length - 1) { li.textContent = it[0]; li.setAttribute('aria-current', 'step'); }
-        else { var b = el('button', 'link-btn', it[0]); b.type = 'button'; b.addEventListener('click', function () { go(it[1]); }); li.appendChild(b); }
-        crumb.appendChild(li);
-      });
-    }
-    function render(focus) {
+    function render(focus, stay) {
       var r = route(), on = r.step !== 'home';
       root.classList.toggle('flow-on', on); flow.hidden = !on; result.hidden = r.step !== 'result';
       if (r.step === 'result') {
-        crumbs([['첫 화면', ''], [LABEL[r.org]]]);
         renderResult(r.org);
         if (ask.track !== r.org) { ask.track = ask.org = r.org; setCourse(''); } // another place: drop the course picked for the last one
         if (filters.library) filters.library(r.org, true);
       }
       backSpot.hidden = !(!on && history.state && history.state.back);
-      if (on) {
+      if (on && !stay) {
         window.scrollTo({ top: 0, behavior: 'instant' });
         if (focus) { var h = document.getElementById('flow-result-h'); h.focus({ preventScroll: true }); say.textContent = h.textContent; }
       }
@@ -2168,7 +2264,7 @@ gtag('config', 'G-0Q2XYD97K1', {
         if (el.tagName === 'SELECT') { data[el.name] = el.value ? el.options[el.selectedIndex].text.replace(/ · 이 과정은 미운영$/, '') : '미정'; return; }
         data[el.name] = el.value.trim();
       });
-      data['과정'] = ask.course ? COURSE[ask.course].name : '미정';
+      data['과정'] = ask.course ? (ask.title ? ask.title + ' (' + COURSE[ask.course].name + ')' : COURSE[ask.course].name) : '미정';
       data._subject = fSubject.value + ' · ' + (document.getElementById('f-orgname').value.trim() || '기관 미기재');
       data._replyto = email;
       delete data._next;
