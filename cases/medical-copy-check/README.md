@@ -3,6 +3,7 @@
 병원, 의료기기, 건강관리 앱의 홍보 문구에서 문제가 될 수 있는 표현과 관련 조항을 찾아 주는 시제품입니다. 위법 여부를 판정하지 않으며 법률 자문이 아닙니다.
 
 - 소개 페이지와 영상: https://uxdbea.com/cases/medical-copy-check/
+- 유튜브: https://youtu.be/c1-Ru-psXGw
 - 직접 써 보기: https://uxdbea.com/cases/medical-copy-check/app/
 
 ## 구성
@@ -11,7 +12,7 @@
 | `app/engine.js` | 조항 요지, 찾는 규칙, AI 요청 글, AI 답 검사 |
 | `app/app.js`, `app/index.html` | 화면. 빌드 없이 열립니다. |
 | `app/eval/` | 시험 문장 123개. `node app/eval/run.js` |
-| `intro.mp4`, `og.png` | 소개 영상과 썸네일 |
+| `og.png` | 썸네일 |
 
 ## 흐름
 1. 문장을 나누고 규칙으로 표현을 찾습니다.
