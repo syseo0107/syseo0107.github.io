@@ -11,18 +11,11 @@
 
 ```mermaid
 flowchart TB
-  subgraph browser["사용자의 브라우저"]
-    intro["소개 페이지<br/>index.html"] -->|직접 써 보기| ui
-    ui["화면<br/>app/index.html, app/app.js"] <-->|문장과 점검 결과| engine["점검 엔진<br/>app/engine.js"]
-    ui <-->|쓰던 글과 결정| store[("브라우저 저장소")]
-  end
-
-  subgraph test["개발할 때 시험"]
-    run["시험 실행<br/>app/eval/run.js"] --> cases["시험 문장 123개<br/>app/eval/cases.json"]
-  end
-
-  intro -->|영상 재생| yt["유튜브 영상"]
-  run -->|같은 규칙 사용| engine
+  intro["소개 페이지와 유튜브 영상<br/>index.html"] -->|직접 써 보기| ui["점검 화면<br/>app/index.html, app/app.js"]
+  ui <-->|쓰던 글과 결정 저장| store[("브라우저 저장소")]
+  ui <-->|문장과 점검 결과| engine["점검 엔진<br/>app/engine.js"]
+  engine -->|같은 규칙으로 시험| run["시험 실행<br/>app/eval/run.js"]
+  cases["시험 문장 123개<br/>app/eval/cases.json"] --> run
 ```
 
 ## 점검 흐름
