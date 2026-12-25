@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>의료 문구 점검</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="description" content="병원, 의료기기, 건강관리 앱의 홍보 문구에서 문제가 될 수 있는 표현과 관련 조항을 찾아 주는 시제품입니다. 위법 여부를 판정하지 않습니다.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+@font-face{font-family:Paperlogy;font-weight:700;src:url(../fonts/Paperlogy-7Bold.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--desk:light-dark(#d9d9d4,#161615);--bg:light-dark(#fff,#232321);--ink:light-dark(#161616,#f2f2ee);--mut:light-dark(#595954,#b0b0a9);--line:light-dark(#cfcfc9,#454541);--soft:light-dark(#f1f1ed,#2e2e2b);--red:light-dark(#cf1f1a,#ff7a70);--redbg:light-dark(#ffe3e0,#4d211e);--chk:light-dark(#7a4b00,#f0c25e);--chkbg:light-dark(#fff0c2,#453611);--ok:light-dark(#1d5c36,#8fd3a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.6 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Paperlogy,Pretendard,sans-serif;font-weight:700;line-height:1.25;margin:0;word-break:keep-all;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,42px)}h2{font-size:24px}h3{font-size:17px}
+p{margin:0;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+header{padding:28px 0 18px}
+header p{margin-top:8px;max-width:62ch}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+button{font:600 16px/1.3 Pretendard,sans-serif;min-height:44px;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1b0a09)}
+button:disabled{opacity:.55;cursor:default}
+@media(hover:hover){button:not(:disabled):hover{border-color:var(--ink)}}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible,mark:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.grid:has(#res[hidden]){grid-template-columns:minmax(0,1fr)!important}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.sheet{background:var(--bg);padding:clamp(18px,2.6vw,32px)}
+@media(min-width:861px){.paper{position:sticky;top:0;max-height:100vh;overflow:auto}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+.copy{margin-top:18px;font-size:19px;line-height:2;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+mark{color:inherit;background:var(--redbg);border-bottom:3px solid var(--red);cursor:pointer;padding:1px 0}
+mark.check{background:var(--chkbg);border-bottom:3px dashed var(--chk)}
+.cut{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--mut)}
+.cut mark{background:none;border:0}
+.new{color:var(--red);font-weight:600}
+textarea,input[type=text]{width:100%;font:16px/1.6 Pretendard,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical}#src{min-height:300px;margin-top:16px;font-size:17px;line-height:1.8}
+.mut{color:var(--mut);font-size:15px}
+.item{border-top:1px solid var(--line);padding:20px 0}
+.item:first-child{border-top:0;padding-top:4px}
+.orig{font-weight:600;font-size:17px}
+.f{margin-top:12px}
+.f b{font-weight:700}
+.tag{display:inline-block;font-weight:700;font-size:14px;padding:2px 8px;border-radius:4px;background:var(--redbg);color:var(--red);margin-right:6px;white-space:nowrap}
+.tag.check{background:var(--chkbg);color:var(--chk)}
+.f a{color:inherit;text-underline-offset:3px}
+details{font-size:15px;color:var(--mut)}summary{cursor:pointer;padding:10px 0;min-height:44px}
+.fixbox{margin-top:14px;display:grid;gap:8px}
+.fixbox label{font-weight:600;font-size:15px}
+.left{color:var(--red);font-size:15px;font-weight:600}
+.done{padding:clamp(18px,2.6vw,32px);background:var(--bg);margin:20px 0}
+.out{white-space:pre-wrap;background:var(--soft);padding:16px 18px;border-radius:8px;margin-top:14px;font-size:17px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+article:focus,#fin:focus{outline:none}.ok{padding:14px 0;display:grid;gap:6px;justify-items:start}.ok b{color:var(--ok)}.keep{display:grid;gap:8px}.item{scroll-margin-top:12px}
+#prog{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));font-weight:600}
+#prog[hidden]{display:none}
+.law>details>summary{font:700 20px/1.3 Paperlogy,Pretendard,sans-serif;color:var(--ink);min-height:44px;padding:9px 0}.law details{color:inherit}
+.law{margin:0 0 48px;padding:clamp(18px,2.6vw,32px);background:var(--bg)}
+.law ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.law li{word-break:keep-all;font-size:15px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.copy{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p style="margin:0 0 6px"><a href="../" style="color:inherit;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px">소개 영상과 설명</a></p>
+<h1>의료 문구 점검</h1>
+<p>홍보 문구를 올리기 전에 문제가 될 수 있는 표현과 관련 조항을 찾습니다. 위법 여부를 판정하지 않으며, 최종 판단은 담당자가 합니다.</p>
+<div class="modes" id="modes" role="group" aria-label="문구 종류"></div>
+</header>
+<main>
+<div class="grid">
+<section class="sheet paper" aria-label="문구">
+<h2 id="pt">교정지</h2>
+<p class="mut" id="base"></p>
+<div id="edit" hidden>
+<textarea id="src" aria-label="점검할 문구" placeholder="점검할 문구를 붙여 넣으세요."></textarea>
+<p class="mut">환자 이름이나 진료 정보, 회사 비공개 자료는 넣지 마세요. 쓰던 글은 이 브라우저에만 저장되고, 비우면 지워집니다. <span id="where"></span></p>
+<div class="bar"><button class="go" id="run">점검하기</button><button id="sample">예시 넣기</button><button id="clear">비우기</button><button id="undo" hidden>지운 글 되돌리기</button></div>
+</div>
+<div id="proof">
+<div class="copy" id="copy"></div>
+<div class="bar"><button class="go" id="ai" disabled>AI로 문맥까지 점검</button><button id="back">원문 고치기</button></div>
+<p class="mut" id="aimsg" role="status" style="margin-top:10px"></p>
+</div>
+</section>
+<section class="sheet" id="res" aria-label="점검 결과">
+<h2 id="sum"></h2>
+<div id="list" style="margin-top:14px"></div>
+</section>
+</div>
+<div id="prog"><span id="ptext" role="status"></span><button id="next">다음 항목</button></div>
+<section class="done" id="fin" tabindex="-1">
+<h2 id="ft">최종 문구</h2>
+<p class="mut" id="left" style="margin-top:6px"></p>
+<div class="out" id="out"></div>
+<div class="bar"><button id="c1">최종 문구 복사</button><button id="c2">점검 기록 복사(표)</button><span class="mut" id="cmsg" role="status"></span></div>
+</section>
+<section class="law">
+<details><summary id="lt">이 문구에 적용하는 조항</summary>
+<p class="mut" id="lawnote" style="margin-top:6px"></p>
+<ul id="laws"></ul></details>
+</section>
+</main>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
