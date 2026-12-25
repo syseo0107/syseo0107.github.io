@@ -44,6 +44,8 @@
 
 ## 기업/공공기관 교육 단계
 
+- 안내 페이지: https://uxdbea.com/ai-company-education/
+
 상황을 고르면 단계와 교육이 정해집니다. 여러 교육을 한 번에 요청할 수 있습니다: https://uxdbea.com/?track=company
 
 - 초급: 처음 쓰는 생성형 AI (AI를 거의 써 보지 않은 직원, 120분·180분 특강)
