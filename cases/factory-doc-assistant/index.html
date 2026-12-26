@@ -37,20 +37,11 @@ a{color:var(--green);font-weight:600;text-underline-offset:4px}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:24px}
 .go a{display:inline-flex;align-items:center;min-height:48px}
 .go .main{padding:0 24px;border-radius:4px;background:var(--ink);color:#fff;text-decoration:none}
-.chat{display:flex;flex-direction:column;gap:20px;margin-top:40px}
-.chat>div{max-width:min(88%,600px)}
-.chat .q{align-self:flex-end}.chat .a{align-self:flex-start}
-.chat .who{margin:0 4px 4px;color:var(--sub);font-size:15px}
-.q .who{text-align:right}
-.say{position:relative;padding:14px 20px;border-radius:18px}
-.say::after{content:"";position:absolute;bottom:0;width:18px;height:18px}
-.q .say{background:var(--ink);color:#fff;border-bottom-right-radius:0}
-.q .say::after{right:-10px;background:var(--ink);clip-path:polygon(0 0,0 100%,100% 100%)}
-.a .say{background:#edf1f3;border-bottom-left-radius:0}
-.a .say::after{left:-10px;background:#edf1f3;clip-path:polygon(100% 0,100% 100%,0 100%)}
-.a .say>p{font-size:clamp(18px,3vw,21px);line-height:1.5;font-weight:700}
-.say dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;padding-top:12px;border-top:1px solid #b9c4ca}
-.say dt{font-size:14px}.say dd{font-size:16px}
+.ex{margin-top:40px;border:1px solid var(--ink)}
+.ex>div{padding:20px clamp(18px,4vw,32px)}
+.ex>div+div{border-top:1px solid var(--line)}
+.ex .a{font-size:clamp(20px,3.6vw,26px);line-height:1.45;font-weight:700}
+.ex dl{display:flex;flex-wrap:wrap;gap:12px 36px}
 dt{color:var(--sub);font-size:15px}dd{font-weight:600}
 .n{white-space:nowrap}
 table{width:100%;border-collapse:collapse;border-bottom:1px solid var(--line)}
@@ -77,12 +68,12 @@ footer p{border-top:1px solid var(--line);padding-top:20px}
 <p class="sub">개인 프로젝트입니다.</p>
 <div class="go"><a class="main" href="https://uxdbea.com/factory-doc-assistant/">체험판 열기</a><a href="https://github.com/syseo0107/factory-doc-assistant">코드 보기</a></div>
 
-<div class="chat" role="group" aria-label="질문과 답의 예">
-<div class="q"><p class="who">직원</p><div class="say"><p>볼트 토크 <span class="n">25 N·m로</span> 조이면 되는 거 맞지?</p></div></div>
-<div class="a"><p class="who">문서 도우미</p><div class="say"><p>아닙니다. M10 볼트의 체결 토크는 <span class="n">32 N·m이며,</span> 허용 범위는 <span class="n">30-34 N·m입니다.</span></p>
-<dl><div><dt>근거 문서</dt><dd>WS-102 볼트 체결</dd></div><div><dt>조항</dt><dd>3.2 체결 토크</dd></div><div><dt>개정</dt><dd>2</dd></div><div><dt>시행일</dt><dd>2026-09-01</dd></div></dl></div></div>
+<div class="ex" role="group" aria-label="질문과 답의 예">
+<div><p class="sub">질문</p><p>볼트 토크 <span class="n">25 N·m로</span> 조이면 되는 거 맞지?</p></div>
+<div><p class="sub">답</p><p class="a">아닙니다. M10 볼트의 체결 토크는 <span class="n">32 N·m이며,</span> 허용 범위는 <span class="n">30-34 N·m입니다.</span></p></div>
+<div><dl><div><dt>근거 문서</dt><dd>WS-102 볼트 체결</dd></div><div><dt>조항</dt><dd>3.2 체결 토크</dd></div><div><dt>개정</dt><dd>2</dd></div><div><dt>시행일</dt><dd>2026-09-01</dd></div></dl></div>
 </div>
-<p class="sub" style="margin-top:20px">25 N·m는 개정 전 값입니다. 토크는 볼트를 조이는 힘입니다.</p>
+<p class="sub" style="margin-top:12px">25 N·m는 개정 전 값입니다. 토크는 볼트를 조이는 힘입니다.</p>
 
 <section>
 <h2>질문별 답</h2>
