@@ -244,6 +244,7 @@ figure.fig figcaption { padding: var(--s-3) var(--s-4); font-size: .875rem; colo
 .next :focus-visible { outline-color: var(--on-ink); }
 footer { padding-block: var(--s-8); color: var(--text-muted); font-size: .875rem; border-top: 1px solid var(--line); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-6); }
+@media (max-width: 700px) { footer .wrap { justify-content: flex-start; } }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
 @media print {
