@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제조 현장 문서 도우미 소개</title>
+<meta name="description" content="공장 작업 문서에서 질문의 답과 근거 조항을 찾는 도구입니다. 가상 회사의 문서로 만든 개인 프로젝트입니다.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://uxdbea.com/cases/factory-doc-assistant/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="uxdbea">
+<meta property="og:url" content="https://uxdbea.com/cases/factory-doc-assistant/">
+<meta property="og:title" content="제조 현장 문서 도우미">
+<meta property="og:description" content="공장 작업 문서에서 질문의 답과 근거 조항을 찾는 도구입니다. 가상 회사의 문서로 만든 개인 프로젝트입니다.">
+<meta property="og:image" content="https://uxdbea.com/cases/factory-doc-assistant/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="제조 현장 문서 도우미. 볼트 토크를 묻는 질문과 32 N·m라는 답, 근거 문서 WS-102">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--ink:#1c2b33;--sub:#53636b;--line:#c9d1d5;--green:#14734a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,footer{max-width:880px;margin:0 auto;padding:0 24px}
+h1,h2,h3,p,ol,ul,dl,dd,table{margin:0}
+h1{padding-top:clamp(48px,9vw,88px);font-size:clamp(32px,6vw,46px);line-height:1.2;letter-spacing:-.02em}
+h2{font-size:22px;line-height:1.4;margin-bottom:16px}
+section{margin-top:clamp(52px,8vw,76px)}
+a{color:var(--green);font-weight:600;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.lead{margin-top:16px;font-size:clamp(18px,2.6vw,20px)}
+.sub{color:var(--sub);font-size:16px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:24px}
+.go a{display:inline-flex;align-items:center;min-height:48px}
+.go .main{padding:0 24px;border-radius:4px;background:var(--ink);color:#fff;text-decoration:none}
+.ex{margin-top:40px;border:1px solid var(--ink)}
+.ex>div{padding:20px clamp(18px,4vw,32px)}
+.ex>div+div{border-top:1px solid var(--line)}
+.ex .a{font-size:clamp(20px,3.6vw,26px);line-height:1.45;font-weight:700}
+.ex dl{display:flex;flex-wrap:wrap;gap:12px 36px}
+dt{color:var(--sub);font-size:15px}dd{font-weight:600}
+.n{white-space:nowrap}
+table{width:100%;border-collapse:collapse;border-bottom:1px solid var(--line)}
+th,td{padding:14px 20px 14px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
+th[scope=row]{font-weight:600}
+thead th{color:var(--sub);font-size:15px;border-top:0;padding-top:0}
+.num{width:22%;padding-right:0;text-align:right;font-variant-numeric:tabular-nums}
+tfoot *{font-weight:700}
+ol,ul{padding-left:1.4em}li+li{margin-top:8px}
+section>p+p,table+p,ul+p,ol+p{margin-top:14px}
+.kv th{width:24%}
+footer{margin-top:72px;padding-top:20px;padding-bottom:48px}
+footer p{border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:600px){
+.qa thead{display:none}.qa th,.qa td{display:block;padding-right:0}.qa th{padding-bottom:2px}.qa td{border:0;padding-top:0}
+.kv th{width:30%}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>제조 현장 문서 도우미</h1>
+<p class="lead">공장 작업 문서에서 질문의 답과 근거 조항을 찾습니다.</p>
+<p class="sub">개인 프로젝트입니다. 회사와 문서는 가상이며, 실제 공장에서 쓴 적은 없습니다.</p>
+<div class="go"><a class="main" href="https://uxdbea.com/factory-doc-assistant/">체험판 열기</a><a href="https://github.com/syseo0107/factory-doc-assistant">코드 보기</a></div>
+
+<div class="ex" role="group" aria-label="질문과 답의 예">
+<div><p class="sub">질문</p><p>볼트 토크 <span class="n">25 N·m로</span> 조이면 되는 거 맞지?</p></div>
+<div><p class="sub">답</p><p class="a">아닙니다. M10 볼트의 체결 토크는 <span class="n">32 N·m이며,</span> 허용 범위는 <span class="n">30-34 N·m입니다.</span></p></div>
+<div><dl><div><dt>근거 문서</dt><dd>WS-102 볼트 체결</dd></div><div><dt>조항</dt><dd>3.2 체결 토크</dd></div><div><dt>개정</dt><dd>2</dd></div><div><dt>시행일</dt><dd>2026-09-01</dd></div></dl></div>
+</div>
+<p class="sub" style="margin-top:12px">25 N·m는 개정 전 값입니다. 토크는 볼트를 조이는 힘입니다.</p>
+
+<section>
+<h2>질문별 답</h2>
+<table class="qa">
+<thead><tr><th scope="col">질문</th><th scope="col">답</th></tr></thead>
+<tbody>
+<tr><th scope="row">작업 기준</th><td>최신 개정 문서에서 찾아 근거 조항과 함께 답합니다.</td></tr>
+<tr><th scope="row">불량 건수</th><td>불량 기록을 집계합니다. 계산은 AI가 아니라 프로그램이 합니다.</td></tr>
+<tr><th scope="row">문서에 없는 내용</th><td>찾지 못했다고 답합니다.</td></tr>
+<tr><th scope="row">설비 조작, 안전 판단</th><td>답하지 않고 담당자에게 확인하라고 안내합니다.</td></tr>
+</tbody></table>
+</section>
+
+<section>
+<h2>답하는 순서</h2>
+<ol>
+<li>AI가 질문을 문서 용어로 바꿉니다. <span class="n">예: 씻는 물 → 세척액</span></li>
+<li>프로그램이 최신 개정 문서에서 조항을 찾습니다.</li>
+<li>AI가 찾은 조항만 보고 답을 씁니다.</li>
+<li>프로그램이 답의 숫자가 조항에 있는지 확인합니다. 없으면 AI의 답 대신 조항 원문을 보여 줍니다.</li>
+</ol>
+</section>
+
+<section>
+<h2>시험 결과</h2>
+<table>
+<thead><tr><th scope="col">평소 말로 쓴 질문 16개</th><th scope="col" class="num">AI 없이 검색</th><th scope="col" class="num">AI 연결</th></tr></thead>
+<tbody>
+<tr><th scope="row">문서에 답이 있는 질문 12개</th><td class="num">0개 정답</td><td class="num">12개 정답</td></tr>
+<tr><th scope="row">문서에 답이 없는 질문 4개</th><td class="num">4개 정답</td><td class="num">4개 정답</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">합계</th><td class="num">4개</td><td class="num">16개</td></tr></tfoot>
+</table>
+<p>답이 없는 질문은 찾지 못했다고 답해야 정답입니다.</p>
+<p>한 번 시험한 결과입니다. 문서와 질문은 AI로 만들었습니다. 실제 현장에서는 점수가 더 낮을 수 있습니다. <a href="https://github.com/syseo0107/factory-doc-assistant/blob/main/eval/results/holdout-03.md">시험 기록</a></p>
+</section>
+
+<section>
+<h2>한계</h2>
+<ul>
+<li>hwp, pdf, 스캔 문서를 읽지 못합니다.</li>
+<li>로그인과 권한 구분이 없습니다.</li>
+<li>Linux 서버에서는 확인하지 않았습니다.</li>
+<li>체험판의 예시 답은 AI를 실행해 저장한 결과입니다. 직접 찾기는 AI 없이 검색합니다.</li>
+</ul>
+</section>
+
+<section>
+<h2>만든 방법</h2>
+<table class="kv"><tbody>
+<tr><th scope="row">만든 사람</th><td>서승연. 기획부터 배포까지 혼자 했습니다.</td></tr>
+<tr><th scope="row">코드 작성</th><td>Claude Code</td></tr>
+<tr><th scope="row">서버, 검색</th><td>Python, FastAPI, PostgreSQL</td></tr>
+<tr><th scope="row">화면</th><td>TypeScript, React</td></tr>
+<tr><th scope="row">AI 연결</th><td>Gemini, n8n</td></tr>
+<tr><th scope="row">실행, 배포</th><td>Docker, GitHub Actions</td></tr>
+</tbody></table>
+</section>
+</main>
+<footer><p class="sub">문서의 값은 지어낸 것입니다. 실제 작업에 쓰지 마세요.</p></footer>
+</body>
+</html>
