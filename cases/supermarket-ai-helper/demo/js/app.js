@@ -185,19 +185,23 @@
 
   }
 
-  // 공급처마다 주문 방법이 달라서(문자 / 직접 구매 / 앱 주문) 방법에 맞는 글을 따로 만듭니다.
-  function supplierText(sup, list, sum) {
-    const info = SUP_INFO[sup] || {};
-    const lines = list.map((r) => {
-      const box = r.item.주문묶음 > 1 && r.qty % r.item.주문묶음 === 0 ? ` (${r.qty / r.item.주문묶음}박스)` : "";
-      return `- ${r.item.품목명} ${r.qty}${r.item.단위}${box}`;
-    });
-    const method = info["주문 방법"] || "";
-    if (method.includes("문자")) return [`안녕하세요. 내일 받을 물건 주문드립니다.`, ...lines, `확인 부탁드립니다.`].join("\n");
-    if (method.includes("현장")) return [`[${sup} 장보기 목록]`, ...lines].join("\n");
-    const ship = sup === "C 온라인도매몰" && sum.mixShip ? `\n(5만 원 미만이라 배송비 3,000원이 붙어요)` : "";
-    return [`[${sup} 주문 목록]`, ...lines].join("\n") + ship;
+  // 공급처마다 주문 방법이 다릅니다. A = 메일과 문자, B = 전화, C = 온라인 주문(API)
+  const itemLines = (list) => list.map((r) => {
+    const box = r.item.주문묶음 > 1 && r.qty % r.item.주문묶음 === 0 ? ` (${r.qty / r.item.주문묶음}박스)` : "";
+    return `- ${r.item.품목명} ${r.qty}${r.item.단위}${box}`;
+  });
+  const channelOf = (sup) => {
+    const m = SUP_INFO[sup]["주문 방법"] || "";
+    return m.includes("메일") ? "mail" : m.includes("전화") ? "call" : "api";
+  };
+  function supplierText(sup, list) {
+    if (channelOf(sup) !== "mail") return itemLines(list).join("\n");
+    return ["안녕하세요. 동네 슈퍼(가상)입니다.", "내일 받을 물건 주문드립니다.", "", ...itemLines(list), "", "확인 부탁드립니다."].join("\n");
   }
+  const mailSubject = (list) => `[발주] 동네 슈퍼(가상) ${list.length}개 품목`;
+  const smsText = (list) => `동네 슈퍼(가상)입니다. ${list.length}개 품목 발주서를 메일로 보냈습니다. 확인 부탁드립니다.`;
+  // 도매몰 페이지에 넘길 주문. 예: P01x6,P04x6
+  const orderSig = (list) => list.map((r) => `${r.item.품목ID}x${r.qty}`).join(",");
 
   function groupBySupplier(act) {
     const by = {};
@@ -205,22 +209,84 @@
     return SUPS.filter((s) => by[s]).map((s) => ({ sup: s, list: by[s] }));
   }
 
+  const sent = {}; // 공급처별로 마지막에 보낸 주문 { sig, step }  step: mail → sms → done
+  // 도매몰 페이지가 남긴 주문 결과. 한 시간이 지난 것은 지난 시연이므로 쓰지 않습니다.
+  const mallResult = () => {
+    try {
+      const r = JSON.parse(localStorage.getItem("mall-result"));
+      return r && Date.now() - r.at < 3600e3 ? r : null;
+    } catch { return null; }
+  };
+
   function renderSend() {
     const act = activeOrders();
     const sum = L.priceSummary(data, act);
-    $("send-lead").textContent = `${act.length}개 품목, 약 ${L.won(sum.mixTotal)}. 공급처마다 복사해서 보내세요.`;
-    $("send-list").innerHTML = groupBySupplier(act).map(({ sup, list }, i) => {
-      const info = SUP_INFO[sup] || {};
-      const method = info["주문 방법"] || "";
-      const label = method.includes("문자") ? "문자 복사" : method.includes("현장") ? "장보기 목록 복사" : "주문 목록 복사";
-      const sub = list.reduce((a, r) => a + r.min * r.qty, 0) + (sup === "C 온라인도매몰" ? sum.mixShip : 0);
-      return `<article class="sup">
-        <header class="sup__head"><h3>${esc(sup)}</h3><span>${esc(method)}, ${esc(info["받는 방법"] || "")}</span></header>
-        <pre class="sup__msg" id="msg-${i}">${esc(supplierText(sup, list, sum))}</pre>
-        <footer class="sup__foot"><span>${list.length}개 품목, 약 ${L.won(sub)}</span>
-          <button type="button" class="btn" data-copy-msg="msg-${i}" aria-label="${esc(sup)} ${label}">${label}</button></footer>
+    $("send-list").innerHTML = groupBySupplier(act).map(({ sup, list }) => {
+      const info = SUP_INFO[sup];
+      const ch = channelOf(sup);
+      const sub = list.reduce((a, r) => a + r.min * r.qty, 0) + (ch === "api" ? sum.mixShip : 0);
+      const text = esc(supplierText(sup, list));
+      const body = ch === "mail"
+        ? `<dl class="msg"><dt>메일</dt><dd class="msg__to">${esc(info.이메일)}</dd><dd><b>${esc(mailSubject(list))}</b><pre>${text}</pre></dd></dl>
+           <dl class="msg"><dt>문자</dt><dd class="msg__to">${esc(info.전화번호)}</dd><dd>${esc(smsText(list))}</dd></dl>`
+        : `<div class="msg"><pre>${text}</pre></div>`;
+      return `<article class="sup" data-sup="${esc(sup)}">
+        <header class="sup__head"><h3>${esc(sup)}</h3><span>${esc(info["주문 방법"])}, ${esc(info["받는 방법"])}</span></header>
+        ${body}
+        <p class="sup__sum">${list.length}개 품목, 약 ${L.won(sub)}</p>
+        <div class="sup__act" aria-live="polite"></div>
       </article>`;
     }).join("");
+    renderActions();
+  }
+
+  // 카드 아래쪽(다음 행동과 결과)만 다시 그립니다.
+  function renderActions() {
+    const act = activeOrders();
+    const groups = groupBySupplier(act);
+    let left = 0, calls = "";
+    groups.forEach(({ sup, list }) => {
+      const box = document.querySelector(`.sup[data-sup="${sup}"] .sup__act`);
+      if (!box) return;
+      const ch = channelOf(sup), sig = orderSig(list);
+      let html;
+      if (ch === "call") {
+        calls = sup;
+        html = `<p class="phone"><span>전화로 주문하세요</span><b>${esc(SUP_INFO[sup].전화번호)}</b></p>`;
+      } else if (ch === "mail") {
+        const s = sent[sup];
+        const same = s && s.sig === sig;
+        if (!same || s.step !== "done") left++;
+        if (same && s.step === "done") html = `<p class="done"><b>메일과 문자를 보냈어요</b><span>시연이라 실제로 나가지는 않았어요.</span></p>`;
+        else if (s && s.step !== "done") html = `<button type="button" class="btn" disabled>${s.step === "mail" ? "메일 보내는 중" : "문자 보내는 중"}</button>`;
+        else html = (s ? `<p class="changed">보낸 뒤에 주문이 바뀌었어요. 고친 내용으로 다시 보내 주세요.</p>` : "")
+          + `<button type="button" class="btn" data-send="${esc(sup)}">메일과 문자 ${s ? "다시 " : ""}보내기</button>`;
+      } else {
+        const r = mallResult();
+        const same = r && r.from === sig;
+        if (!same) left++;
+        html = same
+          ? `<p class="done"><b>주문이 접수됐어요</b><span>주문번호 ${esc(r.orderNo)}, ${L.won(r.total)}${r.adjusted ? ". 도매몰에서 수량을 고쳐 넣었어요." : ""}</span></p>`
+          : `<a class="btn" href="mall/#${sig}" target="_blank" rel="opener">도매몰에 주문 넣기</a>`;
+      }
+      if (box.innerHTML !== html) box.innerHTML = html;
+    });
+    const sum = L.priceSummary(data, act);
+    $("send-lead").textContent = left ? `${act.length}개 품목, 약 ${L.won(sum.mixTotal)}. 공급처마다 주문 방법이 달라요.`
+      : calls ? `보낼 주문은 모두 보냈어요. ${calls}에는 전화해 주세요.` : "주문을 모두 마쳤어요.";
+  }
+
+  // 메일 → 문자 순서로 보내는 시늉만 합니다. 실제 발송 서비스와 연결하려면 이 함수의 wait 자리를 바꾸면 됩니다.
+  const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  async function sendMailAndSms(sup) {
+    const g = groupBySupplier(activeOrders()).find((x) => x.sup === sup);
+    if (!g || (sent[sup] && sent[sup].step !== "done")) return;
+    const job = (sent[sup] = { sig: orderSig(g.list), step: "mail" });
+    renderActions();
+    await wait(900);
+    job.step = "sms"; renderActions();
+    await wait(900);
+    job.step = "done"; renderActions();
   }
 
   // 재고 + 주문이 내일 예상 판매량을 얼마나 덮는지 한 줄 막대로 보여 줍니다.
@@ -346,16 +412,16 @@
   }
 
   $("copy").addEventListener("click", () => {
-    const act = activeOrders();
-    const sum = L.priceSummary(data, act);
-    const text = groupBySupplier(act).map(({ sup, list }) => `[${sup}]\n` + supplierText(sup, list, sum)).join("\n\n");
+    const text = groupBySupplier(activeOrders()).map(({ sup, list }) => `[${sup}]\n` + supplierText(sup, list)).join("\n\n");
     copyText(text, "공급처별 주문 내용을 모두 복사했어요.");
   });
   $("send-list").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-copy-msg]");
-    if (!b) return;
-    copyText($(b.dataset.copyMsg).textContent, `${b.getAttribute("aria-label")}했어요. 붙여 넣어 보내세요.`);
+    const b = e.target.closest("[data-send]");
+    if (b) sendMailAndSms(b.dataset.send);
   });
+  // 도매몰 페이지(새 탭)에서 주문을 넣고 돌아오면 결과를 바로 보여 줍니다.
+  addEventListener("storage", (e) => { if (e.key === "mall-result") renderActions(); });
+  addEventListener("focus", renderActions);
 
   // 막대에 마우스를 올리거나 키보드로 초점을 옮기면 값을 보여 줍니다.
   const tip = $("tip");

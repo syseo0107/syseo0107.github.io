@@ -1,0 +1,35 @@
+/* 도매몰 주문 화면. 공통 모양은 ../css/style.css */
+.shop { font-family: var(--f-display); font-size: 17px; font-weight: 700; white-space: nowrap; }
+.headline:focus { outline: none; }
+.subline.is-error { color: var(--risk); font-weight: 600; }
+.t--mall { font-size: 15px; }
+.t--mall th, .t--mall td { padding: 11px 8px; }
+.t--mall tbody th { font-size: 16px; }
+.t--mall td { color: var(--ink-2); }
+.t--mall td:last-child { color: var(--ink); font-weight: 600; }
+.t--mall tfoot small { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.is-bad th, .is-bad td { background: #fdf5f1; }
+.why-bad { display: block; font-size: 14px; color: var(--risk); }
+.sum .btn { margin-top: 18px; }
+.again { width: 100%; margin-bottom: 10px; }
+.scenario { max-width: 220px; margin-bottom: 14px; }
+.log { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.log section { min-width: 0; }
+.log h3 { margin-bottom: 6px; font-family: var(--f-body); font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.log pre { margin: 0; height: 340px; overflow: auto; padding: 12px 14px; border-radius: 8px; background: #faf9f5; font: 13px/1.6 ui-monospace, Menlo, Consolas, "Pretendard Variable", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 1080px) { .sum .btn { margin-top: 0; } }
+@media (max-width: 720px) {
+  .t--mall .c-price { display: none; }
+  .log { grid-template-columns: minmax(0, 1fr); }
+  .log pre { height: auto; max-height: 300px; }
+}
+
+/* 상품 목록 조회 */
+.find { align-items: flex-end; }
+.find input { min-height: 44px; width: 200px; padding: 0 12px; font: inherit; color: var(--ink); background: #fff; border: 1px solid #cfccc3; border-radius: 10px; }
+.find .btn { min-height: 44px; }
+.more--page { margin-top: 20px; }
+@media (max-width: 720px) {
+  .controls.find { grid-template-columns: minmax(0, 1fr) 108px auto; }
+  .find input { width: 100%; }
+}
