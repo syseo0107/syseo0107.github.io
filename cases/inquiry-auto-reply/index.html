@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>교육 문의 자동 응대</title>
-<meta name="description" content="교육 문의가 오면 커리큘럼과 견적서를 메일로 보내는 시스템입니다. 개인 프로젝트입니다.">
+<meta name="description" content="교육 문의가 오면 커리큘럼을 메일로 보냅니다. 금액이 정해진 특강은 견적서도 보냅니다.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://uxdbea.com/cases/inquiry-auto-reply/">
@@ -13,127 +13,116 @@
 <meta property="og:site_name" content="uxdbea">
 <meta property="og:url" content="https://uxdbea.com/cases/inquiry-auto-reply/">
 <meta property="og:title" content="교육 문의 자동 응대">
-<meta property="og:description" content="교육 문의가 오면 커리큘럼과 견적서를 메일로 보내는 시스템입니다. 개인 프로젝트입니다.">
+<meta property="og:description" content="교육 문의가 오면 커리큘럼을 메일로 보냅니다. 금액이 정해진 특강은 견적서도 보냅니다.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light;--ink:#1c2b33;--sub:#53636b;--line:#c9d1d5;--green:#14734a}
+:root{color-scheme:light;--ink:#1c2b33;--sub:#53636b;--line:#c9d1d5;--soft:#f3f6f7;--green:#14734a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-main,footer{max-width:880px;margin:0 auto;padding:0 24px}
-h1,h2,h3,p,ol,ul,dl,dd,table{margin:0}
-h1{padding-top:clamp(48px,9vw,88px);font-size:clamp(32px,6vw,46px);line-height:1.2;letter-spacing:-.02em}
-h2{font-size:22px;line-height:1.4;margin-bottom:16px}
-section{margin-top:clamp(52px,8vw,76px)}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:920px;margin:0 auto;padding:0 24px 88px}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+h1{padding-top:clamp(44px,8vw,76px);font-size:clamp(32px,6vw,44px);line-height:1.2;letter-spacing:-.02em}
+h2{font-size:22px;line-height:1.4;margin-bottom:20px}
+section{margin-top:clamp(48px,7vw,72px)}
 a{color:var(--green);font-weight:600;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.lead{margin-top:16px;font-size:clamp(18px,2.6vw,20px)}
-.sub{color:var(--sub);font-size:16px}
-.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:24px}
-.go a{display:inline-flex;align-items:center;min-height:48px}
-.go .main{padding:0 24px;border-radius:4px;background:var(--ink);color:#fff;text-decoration:none}
-.ex{margin-top:40px;border:1px solid var(--ink)}
-.ex>div{padding:20px clamp(18px,4vw,32px)}
-.ex>div+div{border-top:1px solid var(--line)}
-.ex .a{font-size:clamp(20px,3.6vw,26px);line-height:1.45;font-weight:700}
-.ex dl{display:flex;flex-wrap:wrap;gap:12px 36px}
-dt{color:var(--sub);font-size:15px}dd{font-weight:600}
-.n{white-space:nowrap}
-table{width:100%;border-collapse:collapse;border-bottom:1px solid var(--line)}
-th,td{padding:14px 20px 14px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
-th[scope=row]{font-weight:600}
-thead th{color:var(--sub);font-size:15px;border-top:0;padding-top:0}
-.num{width:22%;padding-right:0;text-align:right;font-variant-numeric:tabular-nums}
-tfoot *{font-weight:700}
-ol,ul{padding-left:1.4em}li+li{margin-top:8px}
-section>p+p,table+p,ul+p,ol+p{margin-top:14px}
-.kv th{width:24%}
-footer{margin-top:72px;padding-top:20px;padding-bottom:88px}
-footer p{border-top:1px solid var(--line);padding-top:20px}
-/* 한 화면쯤 내려가면 오른쪽 아래에 나타난다. 스크립트 없이 sticky로만 움직인다. */
-body{position:relative}
-.up{position:absolute;top:170vh;bottom:20px;right:max(16px,calc(50% - 510px));pointer-events:none}
-.up a{position:sticky;top:calc(100vh - 72px);top:calc(100dvh - 72px);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);border:2px solid #fff;pointer-events:auto}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media print{.up{display:none}}
-@media(max-width:600px){
-.qa thead{display:none}.qa th,.qa td{display:block;padding-right:0}.qa th{padding-bottom:2px}.qa td{border:0;padding-top:0}
-.kv th{width:30%}
+.lead{margin-top:14px;font-size:clamp(18px,2.6vw,20px)}
+.sub{color:var(--sub);font-size:15px}
+/* 처리 순서: 네 칸과 화살표, 개인 메일만 옆으로 빠진다 */
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 36px}
+.flow>li{position:relative;padding:20px 16px;border:1px solid var(--line);border-radius:8px;text-align:center}
+.flow>li+li::before{content:"";position:absolute;left:-29px;top:50%;width:19px;border-top:2px solid var(--sub);margin-top:-1px}
+.flow>li+li::after{content:"";position:absolute;left:-19px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.flow svg{display:block;margin:0 auto 10px;width:32px;height:32px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.flow b{display:block;font-size:18px}
+.flow span{display:block;color:var(--sub);font-size:15px;line-height:1.5}
+.flow>li:last-child{border-color:var(--green)}.flow>li:last-child svg{stroke:var(--green)}
+.flow{padding-bottom:0;border-bottom:56px solid transparent}
+.flow .exit{position:absolute;left:-18px;right:-18px;top:100%;padding-top:34px}
+.exit::before{content:"";position:absolute;left:50%;top:6px;height:19px;border-left:2px solid var(--sub);margin-left:-1px}
+.exit::after{content:"";position:absolute;left:50%;top:15px;width:9px;height:9px;margin-left:-4.5px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* 체험: 왼쪽에서 고르면 오른쪽에 보낼 메일이 나온다 */
+.try{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pick{padding:24px clamp(16px,3vw,28px)}
+fieldset{border:0;margin:0;padding:0}fieldset+fieldset{margin-top:22px}
+legend{padding:0;margin-bottom:8px;color:var(--sub);font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:8px;background:#e6ebed}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;padding:4px 6px;border-radius:6px;color:var(--sub);font-weight:600;font-size:16px;text-align:center;line-height:1.3}
+.seg input:checked+span{background:#fff;color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--green);outline-offset:2px}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.opt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.mail{padding:24px clamp(16px,3vw,28px);background:var(--soft);border-left:1px solid var(--line)}
+.mail h3{color:var(--sub);font-size:15px;font-weight:400}
+.mail .res{margin-top:2px;font-size:22px;line-height:1.4;font-weight:700}
+.files{list-style:none;padding:0;margin-top:16px;display:grid;gap:8px}
+.files li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;line-height:1.4}
+.files i{font-style:normal;font-size:13px;font-weight:700;text-align:center;padding:4px 0;border-radius:4px;background:#e6ebed}
+.files .q i{background:var(--green);color:#fff}
+.why{margin-top:14px;color:var(--sub);font-size:15px}
+.about{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;padding-top:24px;border-top:1px solid var(--line);font-size:16px}
+dt{color:var(--sub)}
+@media(max-width:760px){
+.flow{grid-template-columns:1fr;gap:28px}
+.flow>li{display:grid;grid-template-columns:32px 1fr;gap:0 16px;text-align:left;padding:14px 16px;align-items:center}
+.flow svg{margin:0;grid-row:1/4}
+.flow b,.flow span{grid-column:2}
+.flow{border-bottom:0}
+.flow>li+li::before{left:50%;top:-24px;width:0;height:18px;border-top:0;border-left:2px solid var(--sub);margin:0 0 0 -1px}
+.flow>li+li::after{left:50%;top:-16px;margin:0 0 0 -4.5px;transform:rotate(135deg)}
+.flow .exit{position:static;padding:0}.exit::before,.exit::after{display:none}
+.try{grid-template-columns:1fr}.mail{border-left:0;border-top:1px solid var(--line)}
 }
-
-.panel{margin-top:40px;border:1px solid var(--ink);padding:20px clamp(18px,4vw,32px)}
-fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:600;margin-bottom:8px}
-.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 20px}
-label{display:block}.fields label>span,.lab{display:block;color:var(--sub);font-size:15px;margin-bottom:4px}
-input[type=text],input[type=number],input[type=date],input[type=email]{width:100%;min-height:48px;padding:8px 12px;border:1px solid #7c8a91;border-radius:4px;background:#fff;color:var(--ink);font:inherit}
-.opt{display:flex;gap:10px;align-items:center;min-height:44px}.opt input{flex:none;width:20px;height:20px;accent-color:var(--green)}
-.opts{margin-top:20px}
-.sum{margin-top:28px;font-weight:700;font-size:20px}
-.list{list-style:none;padding:0;margin:12px 0 0;border-bottom:1px solid var(--line)}
-.list li{margin:0;padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:76px 1fr;gap:4px 16px}
-.st{font-weight:700}.st.g{color:var(--green)}.st.h{color:#8a5a00}.st.s{color:var(--sub)}
-.list b{font-weight:600}.list p+p{margin-top:2px}
-@media(max-width:600px){.fields{grid-template-columns:1fr}.list li{grid-template-columns:1fr}.kv th{width:30%}}
 </style>
 </head>
 <body>
 <main>
 <h1>교육 문의 자동 응대</h1>
-<p class="lead">교육 문의가 오면 커리큘럼과 견적서를 메일로 보냅니다.</p>
-<p class="sub">개인 프로젝트입니다. 제 <a href="https://uxdbea.com/#contact">교육 문의 양식</a>에 연결되어 있습니다.</p>
+<p class="lead">교육 문의가 오면 커리큘럼을 메일로 보냅니다. 금액이 정해진 특강은 견적서도 보냅니다.</p>
 
-<div class="panel">
-<fieldset><legend>어디에서 필요한가요?</legend><div id="orgs"></div></fieldset>
-<fieldset class="opts"><legend>필요한 교육을 고르세요</legend><div id="items"></div></fieldset>
-<label class="opts"><span class="lab">받을 메일 주소 (예시)</span><input type="email" id="mail" value="hong@company.example" autocomplete="off"></label>
-<p class="sum" id="sum" role="status"></p>
-<p id="why"></p>
-<noscript><p>이 데모는 자바스크립트를 켜야 움직입니다.</p></noscript>
-</div>
-<p class="sub" style="margin-top:12px">이 데모는 무엇을 보낼지 보여 주기만 합니다. 메일을 보내지 않고, 적은 주소도 저장하지 않습니다.</p>
-
-<section>
-<h2>처리 순서</h2>
-<ol>
-<li>문의하는 사람이 기관과 필요한 교육을 고릅니다.</li>
-<li>회사나 기관의 메일인지 확인하고, 거듭된 신청을 거릅니다.</li>
-<li>고른 교육의 커리큘럼 PDF를 고르고, 견적서를 엑셀로 만듭니다.</li>
-<li>메일로 보내고, 저에게 알림을 보냅니다.</li>
+<section aria-labelledby="h-flow">
+<h2 id="h-flow">처리 순서</h2>
+<ol class="flow">
+<li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v24H6zM11 11h10M11 16h10M11 21h5"/></svg><b>문의 접수</b><span>기관과 교육 선택</span></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 5a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM21 21l7 7M10 14l3 3 5-6"/></svg><b>메일 확인</b><span>회사, 기관 메일만</span><span class="exit">개인 메일은 일반 문의로 안내</span></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 9V4h12l5 5v15h-5M5 9h12l5 5v14H5zM10 18h7M10 23h7"/></svg><b>자료 준비</b><span>커리큘럼, 견적서</span></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7h26v18H3zM3 8l13 10L29 8"/></svg><b>메일 발송</b><span>운영자에게도 알림</span></li>
 </ol>
 </section>
 
-<section>
-<h2>보내는 기준</h2>
-<table class="kv"><tbody>
-<tr><th scope="row">커리큘럼</th><td>교육 10종. 고른 교육의 것만 보냅니다.</td></tr>
-<tr><th scope="row">견적서</th><td>가격이 정해진 교육 2종만 보냅니다. 나머지는 상담한 뒤 정합니다.</td></tr>
-<tr><th scope="row">공공기관 메일</th><td>커리큘럼만 보냅니다.</td></tr>
-<tr><th scope="row">개인 메일</th><td>자료를 보내지 않고, 일반 문의로 안내합니다.</td></tr>
-</tbody></table>
+<section aria-labelledby="h-try">
+<h2 id="h-try">직접 해 보기</h2>
+<div class="try">
+<div class="pick">
+<fieldset><legend>기관</legend><div class="seg" id="orgs"></div></fieldset>
+<fieldset><legend>교육</legend><div id="items"></div></fieldset>
+<fieldset><legend>받는 메일</legend><div class="seg" id="mails"></div></fieldset>
+</div>
+<div class="mail" role="status">
+<h3>보내는 자료</h3>
+<p class="res" id="res"></p>
+<ul class="files" id="files"></ul>
+<p class="why" id="why"></p>
+</div>
+</div>
+<noscript><p>자바스크립트를 켜야 움직입니다.</p></noscript>
+<p class="sub" style="margin-top:12px">실제 메일은 보내지 않습니다. 실제 양식: <a href="https://uxdbea.com/#contact">교육 문의</a></p>
 </section>
 
-<section>
-<h2>한계</h2>
-<ul>
-<li>AI를 쓰지 않습니다. 견적과 메일 글은 정해 둔 규칙과 문장 틀로 만듭니다.</li>
-<li>커리큘럼은 미리 만들어 둔 PDF입니다. 문의마다 새로 쓰지 않습니다.</li>
-<li>서버가 꺼져 있으면 자동으로 보내지 못합니다. 그때는 일반 문의로 안내합니다.</li>
-</ul>
-</section>
-
-<section>
-<h2>만든 방법</h2>
-<table class="kv"><tbody>
-<tr><th scope="row">만든 사람</th><td>서승연. 기획부터 배포까지 혼자 했습니다.</td></tr>
-<tr><th scope="row">코드 작성</th><td>Claude Code</td></tr>
-<tr><th scope="row">문의 양식</th><td>HTML, JavaScript</td></tr>
-<tr><th scope="row">자동 발송</th><td>n8n, Gmail</td></tr>
-</tbody></table>
+<section aria-labelledby="h-made">
+<h2 id="h-made">만든 방법</h2>
+<dl class="about">
+<dt>제작</dt><dd>서승연. 기획부터 배포까지 혼자. 개인 프로젝트</dd>
+<dt>도구</dt><dd>Claude Code, n8n, Gmail</dd>
+<dt>판단</dt><dd>AI 없이 정해 둔 규칙</dd>
+<dt>자료</dt><dd>커리큘럼은 미리 만든 PDF 10종, 견적서는 문의마다 만드는 엑셀</dd>
+</dl>
 </section>
 </main>
-<footer><p class="sub">데모에 적은 내용은 이 브라우저 밖으로 나가지 않습니다.</p></footer>
-<div class="up"><a href="#top" aria-label="맨 위로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div>
-<script src="demo.js"></script>
+<script src="demo.js?v=2"></script>
 </body>
 </html>
