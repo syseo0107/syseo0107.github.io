@@ -209,14 +209,90 @@
     return SUPS.filter((s) => by[s]).map((s) => ({ sup: s, list: by[s] }));
   }
 
-  const sent = {}; // 공급처별로 마지막에 보낸 주문 { sig, step }  step: mail → sms → done
-  // 도매몰 페이지가 남긴 주문 결과. 한 시간이 지난 것은 지난 시연이므로 쓰지 않습니다.
-  const mallResult = () => {
-    try {
-      const r = JSON.parse(localStorage.getItem("mall-result"));
-      return r && Date.now() - r.at < 3600e3 ? r : null;
-    } catch { return null; }
-  };
+  // ── 주문 내역 ─────────────────────────────────────────────
+  // 이 브라우저에만 저장합니다. 한 번의 발주(batch)에 공급처별 주문을 모읍니다.
+  // batch = { at, key, cond, orders: 보낸 주문, rest: 전화할 곳과 아직 안 보낸 곳 }
+  const HISTORY = "order-history", HOUR = 3600e3;
+  const readStore = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  let history = readStore(HISTORY);
+  if (!Array.isArray(history)) history = [];
+  let batch = null, batchLive = false; // batchLive: 새로고침 뒤 처음 추천값으로 지난 내역을 덮지 않게 합니다.
+  const sending = {}; // 보내는 중인 단계. mail → sms
+  const saveHistory = () => { try { localStorage.setItem(HISTORY, JSON.stringify(history)); } catch { /* 저장이 막히면 화면을 닫을 때까지만 남습니다. */ } };
+  const ctxKey = () => `${state.ctx.weekday}|${state.ctx.weather}|${state.ctx.event}`;
+  const lastOrder = (sup) => batch && batch.orders.filter((o) => o.sup === sup).pop();
+  const snapshot = (sup, list, ship) => ({
+    sup, sig: orderSig(list), total: list.reduce((a, r) => a + r.min * r.qty, 0) + ship, ship,
+    items: list.map((r) => ({ name: r.item.품목명, qty: r.qty, unit: r.item.단위, amount: r.min * r.qty })),
+  });
+
+  // 조건이 같고 한 시간 안에 하던 발주가 있으면 이어서 씁니다.
+  function pickBatch() {
+    const b = history[0];
+    batch = b && b.key === ctxKey() && Date.now() - b.at < HOUR ? b : null;
+    batchLive = false;
+  }
+
+  function record(order) {
+    if (!batch) {
+      batch = { at: Date.now(), key: ctxKey(), cond: `${state.ctx.name}, ${state.ctx.weather}${state.ctx.event === "없음" ? "" : ", " + state.ctx.event}`, orders: [], rest: [] };
+      history.unshift(batch);
+      history = history.slice(0, 30);
+    }
+    batchLive = true;
+    // 메일은 고쳐 보내면 앞의 발주를 대신하고, 도매몰은 넣을 때마다 따로 접수됩니다.
+    if (channelOf(order.sup) === "mail" && lastOrder(order.sup)) {
+      batch.orders = batch.orders.filter((o) => o.sup !== order.sup);
+      order.resent = true;
+    }
+    batch.orders.push({ ...order, at: Date.now() });
+    syncRest();
+  }
+
+  // 아직 보내지 않은 공급처와 전화로 주문할 공급처도 내역에 함께 보여 줍니다.
+  function syncRest() {
+    if (batch && batchLive) {
+      const act = activeOrders();
+      const sum = L.priceSummary(data, act);
+      batch.rest = groupBySupplier(act).filter(({ sup }) => !lastOrder(sup))
+        .map(({ sup, list }) => snapshot(sup, list, channelOf(sup) === "api" ? sum.mixShip : 0));
+    }
+    saveHistory();
+    $("history-n").textContent = history.length || "";
+  }
+
+  // 도매몰 페이지가 남긴 결과를 내역으로 옮깁니다. 같은 주문번호는 한 번만 넣습니다.
+  function takeMallResult() {
+    const r = readStore("mall-result");
+    if (!r || !Array.isArray(r.items) || Date.now() - r.at > HOUR) return;
+    if (history.some((b) => b.orders.some((o) => o.ref === r.orderNo))) return;
+    record({ sup: "C 온라인도매몰", sig: r.from, ref: r.orderNo, total: r.total, ship: r.ship, items: r.items, adjusted: r.adjusted });
+  }
+
+  function historyRow(o, isRest) {
+    const ch = channelOf(o.sup);
+    const status = ch === "call" ? `전화 주문 ${SUP_INFO[o.sup].전화번호}`
+      : isRest ? "아직 주문하지 않았어요"
+      : ch === "mail" ? `메일과 문자 보냄${o.resent ? " (고쳐서 다시 보냄)" : ""}` : `접수됨 ${o.ref}`;
+    return `<details class="h-row ${isRest && ch !== "call" ? "is-wait" : ""}">
+      <summary><span class="h-row__k"><b>${esc(o.sup)}</b><small>${esc(status)}</small></span><span class="h-row__v">${o.items.length}개 품목<b>${L.won(o.total)}</b></span></summary>
+      <ul>${o.items.map((i) => `<li><span>${esc(i.name)} ${i.qty}${esc(i.unit)}</span><span>${L.won(i.amount)}</span></li>`).join("")}${o.ship ? `<li><span>배송비</span><span>${L.won(o.ship)}</span></li>` : ""}</ul>
+      ${o.adjusted ? '<p>도매몰에서 가능한 수량으로 고쳐 넣었어요.</p>' : ""}
+    </details>`;
+  }
+
+  function renderHistory() {
+    const when = (t) => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`; };
+    $("history-lead").textContent = history.length ? "공급처를 누르면 주문한 품목이 보여요." : "아직 주문한 내역이 없어요. 공급처별로 주문하면 여기에 남아요.";
+    $("history-clear").hidden = !history.length;
+    $("history-list").innerHTML = history.map((b) => {
+      const waiting = b.rest.filter((o) => channelOf(o.sup) !== "call");
+      const calls = b.rest.filter((o) => channelOf(o.sup) === "call");
+      const total = [...b.orders, ...calls].reduce((a, o) => a + o.total, 0);
+      const rows = [...b.orders.map((o) => [o, false]), ...b.rest.map((o) => [o, true])].sort((x, y) => SUPS.indexOf(x[0].sup) - SUPS.indexOf(y[0].sup));
+      return `<section class="h-batch"><header><div><h3>${when(b.at)} 주문</h3><p>${esc(b.cond)} 기준${waiting.length ? `. <b>${waiting.length}곳이 남았어요</b>` : ""}</p></div><strong>${L.won(total)}</strong></header>${rows.map(([o, r]) => historyRow(o, r)).join("")}</section>`;
+    }).join("");
+  }
 
   function renderSend() {
     const act = activeOrders();
@@ -242,6 +318,7 @@
 
   // 카드 아래쪽(다음 행동과 결과)만 다시 그립니다.
   function renderActions() {
+    syncRest();
     const act = activeOrders();
     const groups = groupBySupplier(act);
     let left = 0, calls = "";
@@ -254,24 +331,25 @@
         calls = sup;
         html = `<p class="phone"><span>전화로 주문하세요</span><b>${esc(SUP_INFO[sup].전화번호)}</b></p>`;
       } else if (ch === "mail") {
-        const s = sent[sup];
+        const s = lastOrder(sup);
         const same = s && s.sig === sig;
-        if (!same || s.step !== "done") left++;
-        if (same && s.step === "done") html = `<p class="done"><b>메일과 문자를 보냈어요</b><span>시연이라 실제로 나가지는 않았어요.</span></p>`;
-        else if (s && s.step !== "done") html = `<button type="button" class="btn" disabled>${s.step === "mail" ? "메일 보내는 중" : "문자 보내는 중"}</button>`;
+        if (!same || sending[sup]) left++;
+        if (sending[sup]) html = `<button type="button" class="btn" disabled>${sending[sup] === "mail" ? "메일 보내는 중" : "문자 보내는 중"}</button>`;
+        else if (same) html = `<p class="done"><b>메일과 문자를 보냈어요</b><span>시연이라 실제로 나가지는 않았어요.</span></p>`;
         else html = (s ? `<p class="changed">보낸 뒤에 주문이 바뀌었어요. 고친 내용으로 다시 보내 주세요.</p>` : "")
           + `<button type="button" class="btn" data-send="${esc(sup)}">메일과 문자 ${s ? "다시 " : ""}보내기</button>`;
       } else {
-        const r = mallResult();
-        const same = r && r.from === sig;
+        const r = lastOrder(sup);
+        const same = r && r.sig === sig;
         if (!same) left++;
         html = same
-          ? `<p class="done"><b>주문이 접수됐어요</b><span>주문번호 ${esc(r.orderNo)}, ${L.won(r.total)}${r.adjusted ? ". 도매몰에서 수량을 고쳐 넣었어요." : ""}</span></p>`
-          : `<a class="btn" href="mall/#${sig}" target="_blank" rel="opener">도매몰에 주문 넣기</a>`;
+          ? `<p class="done"><b>주문이 접수됐어요</b><span>주문번호 ${esc(r.ref)}, ${L.won(r.total)}${r.adjusted ? ". 도매몰에서 수량을 고쳐 넣었어요." : ""}</span></p>`
+          : (r ? `<p class="changed">이미 접수된 주문(${esc(r.ref)})이 있어요. 새로 넣으면 따로 주문돼요.</p>` : "") + `<a class="btn" href="mall/#${sig}" target="_blank" rel="opener">도매몰에 주문 넣기</a>`;
       }
       if (box.innerHTML !== html) box.innerHTML = html;
     });
     const sum = L.priceSummary(data, act);
+    $("send-history").hidden = !batch;
     $("send-lead").textContent = left ? `${act.length}개 품목, 약 ${L.won(sum.mixTotal)}. 공급처마다 주문 방법이 달라요.`
       : calls ? `보낼 주문은 모두 보냈어요. ${calls}에는 전화해 주세요.` : "주문을 모두 마쳤어요.";
   }
@@ -280,13 +358,16 @@
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
   async function sendMailAndSms(sup) {
     const g = groupBySupplier(activeOrders()).find((x) => x.sup === sup);
-    if (!g || (sent[sup] && sent[sup].step !== "done")) return;
-    const job = (sent[sup] = { sig: orderSig(g.list), step: "mail" });
+    if (!g || sending[sup]) return;
+    const order = snapshot(sup, g.list, 0);
+    sending[sup] = "mail";
     renderActions();
     await wait(900);
-    job.step = "sms"; renderActions();
+    sending[sup] = "sms"; renderActions();
     await wait(900);
-    job.step = "done"; renderActions();
+    delete sending[sup];
+    record(order);
+    renderActions();
   }
 
   // 재고 + 주문이 내일 예상 판매량을 얼마나 덮는지 한 줄 막대로 보여 줍니다.
@@ -321,6 +402,7 @@
     const res = L.run(data, ctx);
     state = { ctx, rows: res.rows, orders: res.orders, include: {}, qty: {} };
     res.orders.forEach((r) => { state.include[r.item.품목ID] = true; state.qty[r.item.품목ID] = r.qty; });
+    pickBatch();
     renderSubline();
     renderForecast(res.rows);
     renderOrders();
@@ -350,6 +432,7 @@
       document.querySelector(`[data-rec="${id}"]`).hidden = !edited;
     }
     state.edited = true;
+    if (batch) batchLive = true;
     renderSummary();
   }
   // 줄 단추: 이유 펼치기, 묶음 단위로 수량 늘리고 줄이기
@@ -420,8 +503,31 @@
     if (b) sendMailAndSms(b.dataset.send);
   });
   // 도매몰 페이지(새 탭)에서 주문을 넣고 돌아오면 결과를 바로 보여 줍니다.
-  addEventListener("storage", (e) => { if (e.key === "mall-result") renderActions(); });
-  addEventListener("focus", renderActions);
+  addEventListener("storage", (e) => { if (e.key === "mall-result") { takeMallResult(); renderActions(); } });
+  addEventListener("focus", () => { takeMallResult(); renderActions(); });
+
+  // 주문 내역 창
+  const hist = $("history");
+  $("history-open").addEventListener("click", () => openHistory());
+  $("send-history").addEventListener("click", () => { dlg.close(); openHistory(); });
+  function openHistory() {
+    takeMallResult();
+    syncRest();
+    renderHistory();
+    hist.showModal();
+    hist.scrollTop = 0;
+    document.documentElement.classList.add("is-locked");
+  }
+  $("history-close").addEventListener("click", () => hist.close());
+  hist.addEventListener("click", (e) => { if (e.target === hist) hist.close(); });
+  hist.addEventListener("close", () => document.documentElement.classList.remove("is-locked"));
+  $("history-clear").addEventListener("click", () => {
+    history = []; batch = null; batchLive = false;
+    try { localStorage.removeItem("mall-result"); } catch { /* 저장이 막혀 있으면 지울 것도 없습니다. */ }
+    syncRest();
+    renderHistory();
+    $("history-close").focus();
+  });
 
   // 막대에 마우스를 올리거나 키보드로 초점을 옮기면 값을 보여 줍니다.
   const tip = $("tip");
@@ -443,4 +549,6 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
 
   recalc();
+  takeMallResult();
+  syncRest();
 })();

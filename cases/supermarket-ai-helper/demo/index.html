@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://uxdbea.com/cases/supermarket-ai-helper/demo/og.png?v=1">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0Q2XYD97K1"></script>
 <script>
 // Leave test visits out of Analytics: local servers, automated browsers, and devices opened once with ?me=1 (?me=0 undoes it).
@@ -53,6 +53,7 @@ gtag('config', 'G-0Q2XYD97K1', {
     <div class="wrap top__in">
       <h1>동네 슈퍼 AI 발주 도우미</h1>
       <p class="notice" role="note"><strong>샘플 데이터 시연 화면</strong> 가상의 가게 1곳, 14일치(2026.11.30~12.13) 데이터입니다. 규칙 기반 계산이며 외부 AI API를 쓰지 않습니다.</p>
+      <button type="button" class="history-btn" id="history-open">주문 내역 <span id="history-n"></span></button>
     </div>
   </header>
 
@@ -154,7 +155,21 @@ gtag('config', 'G-0Q2XYD97K1', {
     </div>
     <p class="send__lead" id="send-lead"></p>
     <div class="send__list" id="send-list"></div>
-    <button type="button" class="btn btn--quiet send__all" id="copy">주문 내용 모두 복사</button>
+    <div class="send__foot">
+      <button type="button" class="btn btn--quiet" id="copy">주문 내용 모두 복사</button>
+      <button type="button" class="btn btn--quiet" id="send-history" hidden>주문 내역 보기</button>
+    </div>
+  </dialog>
+
+  <!-- 주문 내역 -->
+  <dialog class="send send--history" id="history" aria-labelledby="h-history">
+    <div class="send__head">
+      <h2 id="h-history">주문 내역</h2>
+      <button type="button" class="btn btn--quiet" id="history-close">닫기</button>
+    </div>
+    <p class="send__lead" id="history-lead"></p>
+    <div id="history-list"></div>
+    <p class="h-note">시연용 내역이라 이 브라우저에만 저장돼요. <button type="button" class="link" id="history-clear">내역 모두 지우기</button></p>
   </dialog>
 
   <div class="tip" id="tip" role="tooltip" hidden></div>
@@ -162,6 +177,6 @@ gtag('config', 'G-0Q2XYD97K1', {
 
   <script src="data/data.js?v=2"></script>
   <script src="js/logic.js?v=3"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>
