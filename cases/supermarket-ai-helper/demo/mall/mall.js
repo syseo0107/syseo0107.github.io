@@ -128,10 +128,9 @@
 
   // 발주 도우미에서 따라 하기 중에 넘어왔으면 이 페이지에서도 이어서 안내합니다.
   if (new URLSearchParams(location.search).get("tour") === "1") {
-    const press = () => $("go").click();
     window.Tour.start([
-      { no: 6, of: 7, title: "주문 넣기를 누르세요", text: "가상 API로 주문이 접수돼요. 실제 주문이나 결제는 일어나지 않아요.", until: "placed", target: () => $("go"), act: press },
-      { no: 6, of: 7, title: "발주 도우미로 돌아가세요", text: "주문번호가 나왔어요. 돌아가면 마지막 단계를 이어서 안내해요.", target: () => $("go"), act: press },
+      { no: 6, of: 7, title: "주문 넣기를 누르세요", text: "가상 API로 주문이 접수돼요. 실제 주문이나 결제는 일어나지 않아요.", until: "placed", target: () => $("go") },
+      { no: 6, of: 7, title: "발주 도우미로 돌아가세요", text: "주문번호가 나왔어요. 돌아가면 마지막 단계를 이어서 안내해요.", target: () => $("go") },
     ]);
   }
 })();
