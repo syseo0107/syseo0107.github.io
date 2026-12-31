@@ -6,6 +6,8 @@
 - 직접 써 보기(개선판): https://uxdbea.com/cases/supermarket-ai-helper/demo/
 - 공모전 제출본: https://uxdbea.com/supermarket-ai-helper/ ([저장소](https://github.com/syseo0107/supermarket-ai-helper))
 
+개선판은 오늘 주문할 목록이 가운데에 있고, 이유와 가격 비교, 예상 판매량은 필요할 때 펼쳐 봅니다. 아래 그림은 공모전 제출본 화면입니다.
+
 ![대시보드 화면. 조건 고르기, 추천 요약, 주문 목록과 가격 비교가 한 화면에 보입니다](img/02-dashboard-top.webp)
 
 ## 한눈에 보는 흐름
