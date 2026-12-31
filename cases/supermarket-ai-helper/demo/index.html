@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://uxdbea.com/cases/supermarket-ai-helper/demo/og.png?v=1">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0Q2XYD97K1"></script>
 <script>
 // Leave test visits out of Analytics: local servers, automated browsers, and devices opened once with ?me=1 (?me=0 undoes it).
@@ -53,11 +53,20 @@ gtag('config', 'G-0Q2XYD97K1', {
     <div class="wrap top__in">
       <h1>동네 슈퍼 AI 발주 도우미</h1>
       <p class="notice" role="note"><strong>샘플 데이터 시연 화면</strong> 가상의 가게 1곳, 14일치(2026.11.30~12.13) 데이터입니다. 규칙 기반 계산이며 외부 AI API를 쓰지 않습니다.</p>
-      <button type="button" class="history-btn" id="history-open">주문 내역 <span id="history-n"></span></button>
+      <div class="top__btns">
+        <button type="button" class="history-btn" id="guide-open">따라 하기</button>
+        <button type="button" class="history-btn" id="history-open">주문 내역 <span id="history-n"></span></button>
+      </div>
     </div>
   </header>
 
   <main id="main" class="wrap">
+    <!-- 처음 온 사람에게만 보이는 안내 -->
+    <section class="welcome" id="welcome" aria-label="처음 쓰는 분을 위한 안내" hidden>
+      <p><b>처음이세요?</b> 어디를 눌러야 하는지 7단계로 하나씩 알려 드려요.</p>
+      <div><button type="button" class="btn" id="welcome-go">따라 해 보기</button><button type="button" class="btn btn--quiet" id="welcome-no">닫기</button></div>
+    </section>
+
     <!-- 오늘 할 일 한 문장 + 조건 -->
     <section class="hero" aria-label="오늘의 추천">
       <div class="hero__txt" aria-live="polite">
@@ -177,6 +186,8 @@ gtag('config', 'G-0Q2XYD97K1', {
 
   <script src="data/data.js?v=2"></script>
   <script src="js/logic.js?v=3"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/tour.js?v=1"></script>
+  <script src="js/app.js?v=8"></script>
+  <script src="js/guide.js?v=1"></script>
 </body>
 </html>

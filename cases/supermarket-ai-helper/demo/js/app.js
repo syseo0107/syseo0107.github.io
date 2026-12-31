@@ -23,6 +23,7 @@
   fill($("event"), Object.keys(L.EVENT_FX).map((v) => ({ value: v, text: v })));
   $("weather").value = "비";
 
+  const emit = (name) => window.Tour && window.Tour.emit(name); // 따라 하기 안내에 무슨 일이 있었는지 알립니다.
   let state = null; // { ctx, rows, orders, include:{id:bool}, qty:{id:number} }
 
   function ctxNow() {
@@ -216,7 +217,7 @@
   const readStore = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   let history = readStore(HISTORY);
   if (!Array.isArray(history)) history = [];
-  let batch = null, batchLive = false; // batchLive: 새로고침 뒤 처음 추천값으로 지난 내역을 덮지 않게 합니다.
+  let batch = null, batchLive = false, fresh = false; // batchLive: 새로고침 뒤 처음 추천값으로 지난 내역을 덮지 않게 합니다.
   const sending = {}; // 보내는 중인 단계. mail → sms
   const saveHistory = () => { try { localStorage.setItem(HISTORY, JSON.stringify(history)); } catch { /* 저장이 막히면 화면을 닫을 때까지만 남습니다. */ } };
   const ctxKey = () => `${state.ctx.weekday}|${state.ctx.weather}|${state.ctx.event}`;
@@ -229,7 +230,7 @@
   // 조건이 같고 한 시간 안에 하던 발주가 있으면 이어서 씁니다.
   function pickBatch() {
     const b = history[0];
-    batch = b && b.key === ctxKey() && Date.now() - b.at < HOUR ? b : null;
+    batch = !fresh && b && b.key === ctxKey() && Date.now() - b.at < HOUR ? b : null;
     batchLive = false;
   }
 
@@ -247,6 +248,7 @@
     }
     batch.orders.push({ ...order, at: Date.now() });
     syncRest();
+    emit(channelOf(order.sup) === "api" ? "ordered" : "sent");
   }
 
   // 아직 보내지 않은 공급처와 전화로 주문할 공급처도 내역에 함께 보여 줍니다.
@@ -306,7 +308,7 @@
         ? `<dl class="msg"><dt>메일</dt><dd class="msg__to">${esc(info.이메일)}</dd><dd><b>${esc(mailSubject(list))}</b><pre>${text}</pre></dd></dl>
            <dl class="msg"><dt>문자</dt><dd class="msg__to">${esc(info.전화번호)}</dd><dd>${esc(smsText(list))}</dd></dl>`
         : `<div class="msg"><pre>${text}</pre></div>`;
-      return `<article class="sup" data-sup="${esc(sup)}">
+      return `<article class="sup" data-sup="${esc(sup)}" data-ch="${ch}">
         <header class="sup__head"><h3>${esc(sup)}</h3><span>${esc(info["주문 방법"])}, ${esc(info["받는 방법"])}</span></header>
         ${body}
         <p class="sup__sum">${list.length}개 품목, 약 ${L.won(sub)}</p>
@@ -344,7 +346,7 @@
         if (!same) left++;
         html = same
           ? `<p class="done"><b>주문이 접수됐어요</b><span>주문번호 ${esc(r.ref)}, ${L.won(r.total)}${r.adjusted ? ". 도매몰에서 수량을 고쳐 넣었어요." : ""}</span></p>`
-          : (r ? `<p class="changed">이미 접수된 주문(${esc(r.ref)})이 있어요. 새로 넣으면 따로 주문돼요.</p>` : "") + `<a class="btn" href="mall/#${sig}" target="_blank" rel="opener">도매몰에 주문 넣기</a>`;
+          : (r ? `<p class="changed">이미 접수된 주문(${esc(r.ref)})이 있어요. 새로 넣으면 따로 주문돼요.</p>` : "") + `<a class="btn" href="mall/${window.touring ? "?tour=1" : ""}#${sig}" target="_blank" rel="opener">도매몰에 주문 넣기</a>`;
       }
       if (box.innerHTML !== html) box.innerHTML = html;
     });
@@ -410,7 +412,8 @@
   }
 
   // 이벤트
-  ["weekday", "weather", "event"].forEach((id) => $(id).addEventListener("change", recalc));
+  ["weekday", "weather", "event"].forEach((id) => $(id).addEventListener("change", () => { recalc(); emit("condition"); }));
+  addEventListener("demo", (e) => { if (e.detail === "fresh") { fresh = true; recalc(); } });
   function onOrderEdit(e) {
     const t = e.target;
     if (t.dataset.inc) {
@@ -442,6 +445,7 @@
       const open = why.getAttribute("aria-expanded") !== "true";
       why.setAttribute("aria-expanded", String(open));
       $(why.getAttribute("aria-controls")).hidden = !open;
+      if (open) emit("why");
       return;
     }
     const b = e.target.closest("[data-step]");
@@ -453,6 +457,7 @@
     const next = b.dataset.step === "1" ? (Math.floor(now / n) + 1) * n : (Math.ceil(now / n) - 1) * n;
     input.value = Math.min(9999, Math.max(0, next));
     input.dispatchEvent(new Event("change", { bubbles: true }));
+    emit("qty");
   });
   $("order-body").addEventListener("change", onOrderEdit);
   $("order-body").addEventListener("input", (e) => { if (e.target.dataset.qty) onOrderEdit(e); });
@@ -464,6 +469,7 @@
     dlg.showModal();
     dlg.scrollTop = 0;
     document.documentElement.classList.add("is-locked");
+    emit("confirm");
   });
   $("send-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
@@ -517,6 +523,7 @@
     hist.showModal();
     hist.scrollTop = 0;
     document.documentElement.classList.add("is-locked");
+    emit("history");
   }
   $("history-close").addEventListener("click", () => hist.close());
   hist.addEventListener("click", (e) => { if (e.target === hist) hist.close(); });
