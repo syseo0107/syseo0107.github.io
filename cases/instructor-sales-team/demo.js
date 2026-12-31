@@ -35,22 +35,28 @@ var TODAY='2027-01-04',OK='조건이 모두 맞음',POSTS=[
 {id:3,title:'공공기관 보고서 작성 AI 교육',date:'2027-02-04',from:'14:00',to:'16:00',feeHour:13,region:'경기',deadline:'2027-01-25',fit:'yes',fitWhy:OK},
 {id:4,title:'평생학습관 스마트폰 활용',date:'2027-02-03',from:'10:00',to:'12:00',feeHour:12,region:'부산',deadline:'2027-01-18',fit:'yes',fitWhy:OK},
 {id:5,title:'온라인 업무 자동화 과정',date:'2027-02-10',from:'19:00',to:'21:00',region:'온라인',deadline:'2027-01-22',fit:'yes',fitWhy:OK}];
-var area=['서울','경기','온라인'],KIND=['지원','보류','건너뜀'];
+var minFee=10,area=['서울','경기','온라인'],KIND=['지원','보류','건너뜀'];
 function day(s){return +s.slice(5,7)+'월 '+ +s.slice(8)+'일'}
-function fee(p){return p.feeHour?'시간당 '+p.feeHour+'만 원':p.feeTotal?'총 '+p.feeTotal+'만 원':'강의료 없음'}
+function fee(p){return p.feeHour?'시간당\u00a0'+p.feeHour+'만\u00a0원':p.feeTotal?'총 '+p.feeTotal+'만\u00a0원':'강의료\u00a0없음'}
 function find(){
- var set={minFee:$('fee').value,regions:area.length?area.join(','):'없음'},busy=$('busy').value?[{date:$('busy').value,from:'13:00',to:'16:00',title:'다른 강의'}]:[];
+ var set={minFee:minFee,regions:area.length?area.join(','):'없음'},busy=$('busy').value?[{date:$('busy').value,from:'13:00',to:'16:00',title:'다른 강의'}]:[];
  var rows=POSTS.map(function(p){return{p:p,r:window.gigJudge(p,set,busy,TODAY)}});$('list').textContent='';
- KIND.forEach(function(k,n){rows.forEach(function(x){if(x.r[0]!==k)return;var l=el('li','ghs'[n]),d=el('div');
+ KIND.forEach(function(k,n){rows.forEach(function(x){if(x.r[0]!==k)return;var l=el('li','ghs'[n]),d=el('div');l.id='post'+x.p.id;
   l.appendChild(el('i',null,k));d.appendChild(el('b',null,x.p.title));
   d.appendChild(el('small',null,day(x.p.date)+' '+x.p.from+', '+x.p.region+', '+fee(x.p)));
   d.appendChild(el('span',null,x.r[1]));l.appendChild(d);$('list').appendChild(l)})});
  $('sum').textContent=KIND.map(function(k){return k+' '+rows.filter(function(x){return x.r[0]===k}).length}).join(', ')}
 ['서울','경기','부산','온라인'].forEach(function(a){$('regions').appendChild(opt('checkbox','area',a,area.indexOf(a)>-1,function(c){area=area.filter(function(v){return v!==a});if(c)area.push(a);find()}))});
-['fee','busy'].forEach(function(i){$(i).addEventListener('input',find)});
+[5,10,15].forEach(function(f){$('fees').appendChild(opt('radio','fee',f+'만 원',f===10,function(){minFee=f;find()}))});
+$('busy').addEventListener('input',find);
 var NOTE=['공고는 지어낸 예시입니다. AI가 읽은 값은 미리 적어 두었고, 분류는 실제 코드가 합니다.','실제 메일은 보내지 않습니다.'];
 function show(n){$('p-find').hidden=n!==0;$('p-reply').hidden=n!==1;$('note').textContent=NOTE[n]}
 ['강의 찾기','문의 답하기'].forEach(function(x,n){$('tabs').appendChild(opt('radio','tab',x,n===0,function(){show(n)}))});
 show(0);find();
+// 따라 하기(guide.js)가 처음 상태로 되돌릴 때 쓴다
+function tick(id,ok){Array.prototype.forEach.call($(id).querySelectorAll('label'),function(l){l.firstChild.checked=ok(l.textContent)})}
+window.demoReset=function(){minFee=10;area=['서울','경기','온라인'];$('busy').value='2027-01-20';org='기업, 기관';on=[0];mail='회사';
+ tick('fees',function(x){return x==='10만 원'});tick('regions',function(x){return area.indexOf(x)>-1});tick('orgs',function(x){return x===org});tick('mails',function(x){return x===mail});tick('tabs',function(x){return x==='강의 찾기'});
+ show(0);find();items();draw()};
 items();draw();
 })();
