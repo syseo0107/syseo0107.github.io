@@ -107,7 +107,8 @@
     step = res.status === 201 ? "done" : "error";
     if (step === "done") {
       try {
-        localStorage.setItem("mall-result", JSON.stringify({ at: Date.now(), from, orderNo: res.body.orderNo, total: res.body.total, adjusted: sigOf(items) !== from }));
+        localStorage.setItem("mall-result", JSON.stringify({ at: Date.now(), from, orderNo: res.body.orderNo, total: res.body.total, adjusted: sigOf(items) !== from,
+          ship: res.body.shippingFee, items: res.body.items.map((l) => ({ name: catalog[l.sku].name, unit: catalog[l.sku].unit, qty: l.quantity, amount: l.amount })) }));
       } catch { /* 저장이 막힌 브라우저에서는 이 페이지에서만 결과를 보여 줍니다. */ }
     }
     render();
