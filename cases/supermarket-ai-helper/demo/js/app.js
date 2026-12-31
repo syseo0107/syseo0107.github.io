@@ -346,7 +346,7 @@
         if (!same) left++;
         html = same
           ? `<p class="done"><b>주문이 접수됐어요</b><span>주문번호 ${esc(r.ref)}, ${L.won(r.total)}${r.adjusted ? ". 도매몰에서 수량을 고쳐 넣었어요." : ""}</span></p>`
-          : (r ? `<p class="changed">이미 접수된 주문(${esc(r.ref)})이 있어요. 새로 넣으면 따로 주문돼요.</p>` : "") + `<a class="btn" href="mall/${window.touring ? "?tour=1" : ""}#${sig}" target="_blank" rel="opener">도매몰에 주문 넣기</a>`;
+          : (r ? `<p class="changed">이미 접수된 주문(${esc(r.ref)})이 있어요. 새로 넣으면 따로 주문돼요.</p>` : "") + `<a class="btn" href="mall/?v=2${window.touring ? "&tour=1" : ""}#${sig}" target="_blank" rel="opener">도매몰에 주문 넣기</a>`;
       }
       if (box.innerHTML !== html) box.innerHTML = html;
     });
