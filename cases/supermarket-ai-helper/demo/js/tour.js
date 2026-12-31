@@ -12,15 +12,12 @@
     box.innerHTML = `<div class="tour__ring" aria-hidden="true"></div>
       <div class="tour__bubble" role="group" aria-label="따라 하기 안내">
         <div aria-live="polite"><p class="tour__n"></p><p class="tour__t"></p><p class="tour__d"></p></div>
-        <div class="tour__btns"><button type="button" class="tour__quit"></button><button type="button" class="tour__do"></button></div>
+        <div class="tour__btns"><button type="button" class="tour__quit"></button><button type="button" class="tour__do">마치기</button></div>
       </div>`;
     ring = box.querySelector(".tour__ring");
     bubble = box.querySelector(".tour__bubble");
     box.querySelector(".tour__quit").addEventListener("click", stop);
-    box.querySelector(".tour__do").addEventListener("click", () => {
-      const s = steps[at], el = s.target && s.target();
-      if (s.act) s.act(el);
-    });
+    box.querySelector(".tour__do").addEventListener("click", stop); // 마지막 단계의 "마치기"
     // 안내 단추를 눌러도 뒤의 창이 닫히지 않게 합니다.
     box.addEventListener("click", (e) => e.stopPropagation());
   }
@@ -44,7 +41,7 @@
     box.querySelector(".tour__d").textContent = s.text;
     box.querySelector(".tour__quit").textContent = s.last ? "처음부터 다시" : "그만하기";
     box.querySelector(".tour__quit").onclick = s.last ? () => s.again() : null;
-    box.querySelector(".tour__do").textContent = s.last ? "마치기" : "대신 눌러 주기";
+    box.querySelector(".tour__do").hidden = !s.last;
     box.classList.toggle("is-last", !!s.last);
     if (el) {
       el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
