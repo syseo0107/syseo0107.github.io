@@ -185,6 +185,8 @@ ${S.find[i].map(f => `<div class="f"><p>${lawTag(f)}<b>${esc(f.quote)}</b></p><p
     if (e && e.getBoundingClientRect().top < 0) e.scrollIntoView({ block: 'start' });
   }
 
+  // 빈 칸으로 누르면 무엇을 적어야 하는지 그 칸에서 알린다
+  const need = (e, text) => { e.setCustomValidity(text); e.reportValidity(); };
   document.addEventListener('click', e => {
     const b = e.target.closest('button,mark'); if (!b) return;
     const d = b.dataset;
@@ -195,22 +197,22 @@ ${S.find[i].map(f => `<div class="f"><p>${lawTag(f)}<b>${esc(f.quote)}</b></p><p
     if (d.go) return jump('s' + d.go);
     if (d.redo) { delete S.done[d.redo]; draw(); save(); return jump('s' + d.redo); }
     if (d.false) return finish(d.false, 'keep', '잘못 잡은 표현');
-    if (d.keep) { const v = $('w' + d.keep).value.trim(); return v ? finish(d.keep, 'keep', v) : $('w' + d.keep).focus(); }
+    if (d.keep) { const v = $('w' + d.keep).value.trim(); return v ? finish(d.keep, 'keep', v) : need($('w' + d.keep), d.keep[0] === 'm' ? '확인한 내용을 적어 주세요.' : '유지하는 근거를 적어 주세요.'); }
     if (d.dec) {
       const i = d.i;
       if (d.dec === 'cut') return finish(i, 'cut');
-      if (d.dec === 'fix') return (S.edit[i] || '').trim() ? finish(i, 'fix') : $('e' + i).focus();
+      if (d.dec === 'fix') return (S.edit[i] || '').trim() ? finish(i, 'fix') : need($('e' + i), '바꿔 쓸 문장을 적어 주세요.');
       const open = S.dec[i] !== 'keep'; if (open) S.dec[i] = 'keep'; else delete S.dec[i];
       b.setAttribute('aria-pressed', open); $('k' + i).hidden = !open; if (open) $('w' + i).focus();
       save();
     }
   });
   document.addEventListener('keydown', e => {
-    if (e.target.dataset?.go && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); jump('s' + e.target.dataset.go); }
+    if (e.target.dataset?.go && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.target.click(); }
     if (e.target.dataset?.why && e.key === 'Enter' && !e.isComposing) document.querySelector(`[data-keep="${e.target.dataset.why}"]`).click();
   });
   document.addEventListener('input', e => {
-    const t = e.target;
+    const t = e.target; t.setCustomValidity?.('');
     if (t.dataset.edit) { S.edit[t.dataset.edit] = t.value; $('r' + t.dataset.edit).textContent = leftover(t.dataset.edit); }
     if (t.dataset.why) S.reason[t.dataset.why] = t.value;
     if (t.id !== 'src') save();
@@ -218,7 +220,7 @@ ${S.find[i].map(f => `<div class="f"><p>${lawTag(f)}<b>${esc(f.quote)}</b></p><p
   });
   const dropDraft = () => { draft = null; try { localStorage.removeItem(KEY + '-draft'); } catch {} };
   $('run').onclick = () => {
-    const t = $('src').value; if (!t.trim()) return $('src').focus();
+    const t = $('src').value; if (!t.trim()) return need($('src'), '점검할 문구를 적어 주세요.');
     const same = S.isSample && t === S.text; dropDraft();
     go(same ? { ...S, view: 'proof' } : carry(S, fresh(S.mode, t, false))); scrollTo(0, 0);
   };

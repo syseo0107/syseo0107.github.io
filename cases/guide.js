@@ -17,6 +17,8 @@ const CSS = `
 .g-tip button{min-height:44px;padding:0 18px;border:0;border-radius:6px;background:#fff;color:#1c2b33;font:inherit;font-weight:600;cursor:pointer}
 .g-tip button.g-x{margin-left:auto;padding:0 4px;background:none;color:#fff;font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 .g-tip button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* 페이지가 움직임을 줄이려고 건 transition이 있으면 옮긴 자리를 바로 잴 수 없다 */
+.g-ring,.g-tip{transition:none!important}
 .g-ring[hidden],.g-tip[hidden],.g-tip [hidden]{display:none}`;
 
 function guide(steps        , { go, reset, auto, top: head = () => 0, bottom = () => 0 }         ) {
@@ -83,7 +85,7 @@ function guide(steps        , { go, reset, auto, top: head = () => 0, bottom = (
     if (quiet || n < 0) return;
     look();
     const t = target();
-    const f = after ? next : t?.matches("button,[tabindex]") ? t : t?.querySelector("input,button");
+    const f = after ? next : t?.matches("button,a[href],[tabindex]") ? t : t?.querySelector("input,button");
     (f                                  )?.focus({ preventScroll: true });
   }
   const later = (quiet = false) => {
@@ -121,8 +123,13 @@ function guide(steps        , { go, reset, auto, top: head = () => 0, bottom = (
     close();
     go.focus({ preventScroll: true });
   };
+  const onKey = (event               ) => {
+    // 열린 창이 있으면 Esc는 그 창을 닫는 데 쓴다
+    if (event.key === "Escape" && n >= 0 && !event.isComposing && !document.querySelector("dialog[open]")) onStop();
+  };
   document.addEventListener("click", before, true);
   document.addEventListener("click", onClick);
+  document.addEventListener("keydown", onKey);
   go.addEventListener("click", onStart);
   next.addEventListener("click", onNext);
   stop.addEventListener("click", onStop);
@@ -136,6 +143,7 @@ function guide(steps        , { go, reset, auto, top: head = () => 0, bottom = (
     clearTimeout(timer);
     document.removeEventListener("click", before, true);
     document.removeEventListener("click", onClick);
+    document.removeEventListener("keydown", onKey);
     go.removeEventListener("click", onStart);
     removeEventListener("scroll", place, true);
     removeEventListener("resize", place);

@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="구글 폼과 네이버 폼 응답 파일을 열면 개인정보를 가리고 급한 의견부터 정리해 주는 시제품입니다. 화면의 응답은 모두 지어낸 예시입니다.">
 <link rel="canonical" href="https://uxdbea.com/cases/patient-feedback/app/">
-<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://uxdbea.com/cases/patient-feedback/app/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="uxdbea"><meta name="twitter:card" content="summary"><meta property="og:url" content="https://uxdbea.com/cases/patient-feedback/app/">
 <meta property="og:title" content="환자 앱 의견 정리"><meta property="og:description" content="구글 폼과 네이버 폼 응답 파일을 열면 개인정보를 가리고 급한 의견부터 정리해 주는 시제품입니다. 화면의 응답은 모두 지어낸 예시입니다.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -214,7 +214,7 @@ function drawReport(){const a=inP(),p=per==='all'||!weeks().includes(add(per,-7)
  $('ps').textContent=a.length?`${range()}, 모두 ${a.length}건${p?`, 지난주 ${p.length}건`:''}.${per!=='all'&&live(per)?' 이번 주가 끝나지 않아 지난주보다 적게 보일 수 있습니다.':''}`:'';
  $('todo').hidden=!n;$('todo').firstElementChild.textContent=`아직 확인하지 않은 의견이 ${n}건 있습니다.`;
  $('key').hidden=!q;$('kw').textContent=live(per)?'이번 주 (진행 중)':'고른 주';
- $('bars').innerHTML=ty.map(t=>`<button class="bar${t===bad&&!tie?' top':''}" data-type="${t}" title="${t} ${c[t]}건${q?`, 지난주 ${q[t]||0}건`:''}" aria-label="${t} ${c[t]}건${q?`, 지난주 ${q[t]||0}건`:''}, 의견 보기"><span>${t}</span><i aria-hidden="true"><s style="width:${c[t]/mx*100}%"></s>${q?`<u style="left:${(q[t]||0)/mx*100}%"></u>`:''}</i><span>${c[t]}건</span></button>`).join('');
+ $('bars').innerHTML=ty.map(t=>`<button class="bar${t===bad&&!tie?' top':''}" data-type="${t}" title="${t} ${c[t]}건${q?`, 지난주 ${q[t]||0}건`:''}" aria-label="${t} ${c[t]}건${q?`, 지난주 ${q[t]||0}건`:''}, 의견 보기"><span>${t}</span> <i aria-hidden="true"><s style="width:${c[t]/mx*100}%"></s>${q?`<u style="left:${(q[t]||0)/mx*100}%"></u>`:''}</i> <span>${c[t]}건</span></button>`).join('');
  const tp=top().filter(x=>x[1]>1);$('grp').hidden=!tp.length;$('topics').innerHTML=tp.slice(0,6).map(([k,v])=>`<li><span>${esc(k)}</span><b>${v}건</b></li>`).join('');
  const rs=a.filter(r=>r.r!=null),five=rs.length&&rows.every(r=>r.r==null||r.r<=5),u=a.filter(r=>r.lv===0),cc=a.filter(r=>isC(r)&&!r.done).length;
  $('report').textContent=[`환자 앱 의견 정리 (${range()}${per!=='all'&&live(per)?', 진행 중':''})${demo?' [가상 예시]':''}`,`의견 ${a.length}건${p?` (지난주 ${p.length}건)`:''}${five?`, 만족도 평균 ${(rs.reduce((s,r)=>s+r.r,0)/rs.length).toFixed(1)}점 (응답 ${rs.length}건)`:''}`,`\n바로 확인할 의견 ${u.length}건`,...u.map(r=>`- ${r.t} (${r.why||'직접 고름'}, ${r.done?'확인함':'확인 전'})`),...(cc?[`\n아직 직접 읽어 보지 않은 의견 ${cc}건`]:[]),`\n유형별 건수`,...ty.map(t=>`- ${t} ${c[t]}건${q?` (지난주 ${q[t]||0}건)`:''}`),...(tp.length?[`\n여러 번 나온 이야기`,...tp.slice(0,5).map(([k,v])=>`- ${k} ${v}건`)]:[])].join('\n');
@@ -267,5 +267,5 @@ demoOn();route(true);
 // 따라 하기(tour.js)가 쓴다. 내 파일을 연 뒤에는 버튼을 숨긴다.
 window.feedbackDemo={fresh:()=>view==='review',reset(){demoOn();if(location.hash&&location.hash!=='#review')history.replaceState(null,'','#review');route(true)}};
 }</script>
-<script src="../../guide.js"></script>
+<script src="../../guide.js?v=2"></script>
 <script src="tour.js"></script></body></html>

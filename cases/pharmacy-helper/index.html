@@ -33,7 +33,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 html{scrollbar-gutter:stable}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 /* hangul-wrap: 제목 keep-all+balance, 문단 keep-all+pretty, 좁은 칸은 keep-all 없이 넘침만 막기 */
 h1,h2,h3,h4{word-break:keep-all;text-wrap:balance}
 p,.report,.note,.flow,.lead,label,small,.cl span{word-break:keep-all;text-wrap:pretty;overflow-wrap:anywhere}
@@ -53,7 +53,7 @@ nav a{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:
 nav a b{font-family:var(--disp);font-size:13px;color:var(--mut);font-weight:700}
 @media(hover:hover){nav a:hover{color:var(--ink)}button:not(:disabled):hover{border-color:var(--ink)}button.go:not(:disabled):hover{filter:brightness(.95)}}
 nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
-nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 main{padding-top:clamp(24px,3vw,40px);padding-bottom:56px}
 .tool[hidden]{display:none}
 .tool{animation:in .24s cubic-bezier(0.16,1,0.3,1)}
@@ -254,7 +254,7 @@ function intake(host,id,o){
  <div class="map" id="${id}-map" hidden></div><p class="msg" id="${id}-msg" role="status"></p></div>`);
  const box=$(id),pn=$(id+'-map'),msg=$(id+'-msg');
  B.rows=()=>B.items.flatMap(x=>x.rows);
- B.paint=()=>{box.querySelector('.its').innerHTML=B.items.map((x,i)=>`<div class="it"><details><summary>${esc(x.name)}<span>${x.rows.length}줄${x.cut?`, 합계나 날짜 없는 ${x.cut}줄은 뺌`:''}</span></summary><div class="scroll"><table><thead><tr>${std.map(c=>`<th>${esc(c.k)}</th>`).join('')}</tr></thead><tbody>${x.rows.slice(0,8).map(r=>`<tr>${std.map(c=>`<td>${esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${x.rows.length>8?`<p class="hint">처음 8줄만 보여 줍니다.</p>`:''}</details><button type="button" data-i="${i}" aria-label="${esc(x.name)} 빼기">빼기</button></div>`).join('')};
+ B.paint=()=>{box.querySelector('.its').innerHTML=B.items.map((x,i)=>`<div class="it"><details><summary>${esc(x.name)}<span>${x.rows.length}줄${x.cut?`, 합계나 날짜 없는 ${x.cut}줄은 뺌`:''}</span></summary><div class="scroll" tabindex="0" role="group" aria-label="${esc(x.name)} 표"><table><thead><tr>${std.map(c=>`<th>${esc(c.k)}</th>`).join('')}</tr></thead><tbody>${x.rows.slice(0,8).map(r=>`<tr>${std.map(c=>`<td>${esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${x.rows.length>8?`<p class="hint">처음 8줄만 보여 줍니다.</p>`:''}</details><button type="button" data-i="${i}" aria-label="${esc(x.name)} 빼기">빼기</button></div>`).join('')};
  const changed=()=>{S.items[id]=B.items.filter(x=>!x.sample);B.paint();keep();o.run()};
  B.sample=()=>{B.items=[{name:'예시',sample:true,rows:o.sample.map(r=>Object.fromEntries(std.map((c,i)=>[c.k,String(r[i]??'')])))}];B.paint()};
  B.boot=()=>{const peers=o.group.map(g=>S.items[g]?.length);if(peers.some(Boolean)){B.items=S.items[id]||[];B.paint()}else B.sample()};
@@ -486,7 +486,7 @@ addEventListener('claude:export',e=>{const t=document.querySelector('.tool:not([
 }
 
 </script>
-<script src="../guide.js"></script>
+<script src="../guide.js?v=2"></script>
 <script src="tour.js"></script>
 </body>
 </html>

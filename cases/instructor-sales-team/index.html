@@ -45,6 +45,7 @@ a{color:var(--green);font-weight:600;text-underline-offset:4px}
 [hidden]{display:none!important}
 button{font:inherit;font-weight:600;min-height:48px;padding:0 20px;border:0;border-radius:6px;cursor:pointer}
 .go{margin-top:24px;background:var(--green);color:#fff}
+.in:focus{outline:3px solid var(--green);outline-offset:3px}
 .in{width:100%;min-height:48px;padding:0 12px;border:1px solid #7c8a91;border-radius:6px;background:#fff;color:var(--ink);font:inherit}
 .two{display:grid;grid-template-columns:1fr 1fr}
 .note{margin-top:12px}
@@ -67,8 +68,8 @@ legend{padding:0;margin-bottom:8px;color:var(--sub);font-size:15px}
 .mail h3{color:var(--sub);font-size:15px;font-weight:400}
 .mail .res{margin-top:2px;font-size:22px;line-height:1.4;font-weight:700}
 .files{list-style:none;padding:0;margin-top:16px;display:grid;gap:8px}
-.files li{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;line-height:1.4}
-.files i{font-style:normal;font-size:13px;font-weight:700;text-align:center;padding:4px 0;border-radius:4px;background:#e6ebed}
+.files li{display:grid;grid-template-columns:minmax(60px,max-content) 1fr;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;line-height:1.4}
+.files i{font-style:normal;font-size:13px;font-weight:700;text-align:center;white-space:nowrap;padding:4px 0;border-radius:4px;background:#e6ebed}
 .files .q i{background:var(--green);color:#fff}
 .why{margin-top:14px;color:var(--sub);font-size:15px}
 .about{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;padding-top:24px;border-top:1px solid var(--line);font-size:16px}
@@ -83,6 +84,8 @@ dt{color:var(--sub)}
 .flow>li+li::after{left:50%;top:-16px;margin:0 0 0 -4.5px;transform:rotate(135deg)}
 .try{grid-template-columns:1fr}.mail{border-left:0;border-top:1px solid var(--line)}
 }
+/* 화면을 크게 확대했을 때: 담당 표시를 아래로 내려 글자가 한 자씩 끊기지 않게 */
+@media(max-width:280px){main{padding-inline:12px}.flow>li{grid-template-columns:32px 1fr}.flow em{grid-column:2;grid-row:auto;justify-self:start;margin-top:6px}.files li,.about{grid-template-columns:1fr}.files i{justify-self:start;padding:4px 8px}}
 </style>
 </head>
 <body>
@@ -156,7 +159,7 @@ dt{color:var(--sub)}
 </main>
 <script src="judge.js"></script>
 <script src="demo.js?v=3"></script>
-<script src="../guide.js"></script>
+<script src="../guide.js?v=2"></script>
 <script src="tour.js"></script>
 </body>
 </html>
