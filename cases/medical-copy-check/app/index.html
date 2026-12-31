@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
 @font-face{font-family:Paperlogy;font-weight:700;src:url(../fonts/Paperlogy-7Bold.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light dark;--desk:light-dark(#d9d9d4,#161615);--bg:light-dark(#fff,#232321);--ink:light-dark(#161616,#f2f2ee);--mut:light-dark(#595954,#b0b0a9);--line:light-dark(#cfcfc9,#454541);--soft:light-dark(#f1f1ed,#2e2e2b);--red:light-dark(#cf1f1a,#ff7a70);--redbg:light-dark(#ffe3e0,#4d211e);--chk:light-dark(#7a4b00,#f0c25e);--chkbg:light-dark(#fff0c2,#453611);--ok:light-dark(#1d5c36,#8fd3a6)}
+:root{color-scheme:light dark;--guide:var(--ink);--desk:light-dark(#d9d9d4,#161615);--bg:light-dark(#fff,#232321);--ink:light-dark(#161616,#f2f2ee);--mut:light-dark(#595954,#b0b0a9);--line:light-dark(#cfcfc9,#454541);--soft:light-dark(#f1f1ed,#2e2e2b);--red:light-dark(#cf1f1a,#ff7a70);--redbg:light-dark(#ffe3e0,#4d211e);--chk:light-dark(#7a4b00,#f0c25e);--chkbg:light-dark(#fff0c2,#453611);--ok:light-dark(#1d5c36,#8fd3a6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -74,6 +74,7 @@ article:focus,#fin:focus{outline:none}.ok{padding:14px 0;display:grid;gap:6px;ju
 <p style="margin:0 0 6px"><a href="../" style="color:inherit;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px">소개 영상과 설명</a></p>
 <h1>의료 문구 점검</h1>
 <p>홍보 문구를 올리기 전에 문제가 될 수 있는 표현과 관련 조항을 찾습니다. 위법 여부를 판정하지 않으며, 최종 판단은 담당자가 합니다.</p>
+<div class="bar" style="margin-top:14px"><button id="go">따라 해 보기</button></div>
 <div class="modes" id="modes" role="group" aria-label="문구 종류"></div>
 </header>
 <main>
@@ -113,5 +114,7 @@ article:focus,#fin:focus{outline:none}.ok{padding:14px 0;display:grid;gap:6px;ju
 </div>
 <script src="engine.js"></script>
 <script src="app.js"></script>
+<script src="../../guide.js"></script>
+<script src="tour.js"></script>
 </body>
 </html>

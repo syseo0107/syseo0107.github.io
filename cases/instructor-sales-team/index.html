@@ -45,20 +45,6 @@ a{color:var(--green);font-weight:600;text-underline-offset:4px}
 [hidden]{display:none!important}
 button{font:inherit;font-weight:600;min-height:48px;padding:0 20px;border:0;border-radius:6px;cursor:pointer}
 .go{margin-top:24px;background:var(--green);color:#fff}
-/* 따라 하기: 누를 곳에 초록 테두리, 바로 옆에 말풍선 하나 */
-.stage{position:relative;scroll-margin-top:24px}
-.on{outline:3px solid var(--green)!important;outline-offset:0;border-radius:6px;position:relative;z-index:1;animation:ring 1.4s ease-out infinite}
-.done{outline:3px solid var(--green);outline-offset:1px}
-@keyframes ring{0%{box-shadow:0 0 0 4px rgba(20,115,74,.45)}100%{box-shadow:0 0 0 18px rgba(20,115,74,0)}}
-@media(prefers-reduced-motion:reduce){.on{animation:none}}
-.tip{position:absolute;z-index:5;width:min(340px,100%);padding:16px 18px;border-radius:8px;background:var(--ink);color:#fff;font-size:16px;line-height:1.5}
-.tip::before{content:"";position:absolute;left:var(--x,40px);top:-7px;width:14px;height:14px;margin-left:-7px;background:var(--ink);transform:rotate(45deg)}
-.tip.up::before{top:auto;bottom:-7px}
-.tip :focus-visible{outline-color:#fff}
-.num{font-size:14px;color:#c9d1d5}.do{font-size:19px;font-weight:700}
-.act{display:flex;gap:8px;margin-top:12px}
-.tip button{min-height:44px;background:#fff;color:var(--ink);padding:0 18px}
-.tip .x{margin-left:auto;padding:0 4px;background:none;color:#fff;font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 .in{width:100%;min-height:48px;padding:0 12px;border:1px solid #7c8a91;border-radius:6px;background:#fff;color:var(--ink);font:inherit}
 .two{display:grid;grid-template-columns:1fr 1fr}
 .note{margin-top:12px}
@@ -153,10 +139,6 @@ dt{color:var(--sub)}
 <p class="why" id="why"></p>
 </div>
 </div>
-<div class="tip" id="tip" role="region" aria-label="따라 하기" hidden>
-<div aria-live="polite"><p class="num" id="tipnum"></p><p class="do" id="tipdo"></p><p id="tipwhy"></p></div>
-<p class="act"><button type="button" id="tipnext">다음</button><button type="button" class="x" id="tipclose">그만 보기</button></p>
-</div>
 </div>
 <noscript><p>자바스크립트를 켜야 움직입니다.</p></noscript>
 <p class="sub note" id="note"></p>
@@ -174,6 +156,7 @@ dt{color:var(--sub)}
 </main>
 <script src="judge.js"></script>
 <script src="demo.js?v=3"></script>
-<script src="guide.js"></script>
+<script src="../guide.js"></script>
+<script src="tour.js"></script>
 </body>
 </html>

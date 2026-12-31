@@ -247,6 +247,8 @@ ${S.find[i].map(f => `<div class="f"><p>${lawTag(f)}<b>${esc(f.quote)}</b></p><p
     if (draft) S.view = 'edit';
     draw(); if (draft) $('src').value = draft;
   };
+  // 따라 하기(tour.js)가 쓴다. 직접 넣은 글이 있으면 '지운 글 되돌리기'로 되찾을 수 있게 남긴다.
+  window.medicalDemo = { untouched: () => S.isSample && S.view === 'proof' && !Object.keys(S.done).length, reset() { keepUndo(); dropDraft(); go(fresh('hosp', SAMPLES.hosp.text, true)); } };
   if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
   (async () => { try { sample = await window.claude?.use?.('sample') || null; } catch { sample = null; } aiState = sample ? 'ok' : 'none'; $('where').textContent = sample ? 'AI 점검을 누를 때만 글이 Claude로 전송됩니다.' : '글은 이 브라우저 밖으로 전송되지 않습니다.'; draw(); })();
 }
