@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>2027 만다라트</title>
+<meta name="description" content="2027년 핵심 목표를 실천 과제 64개로 넓혀 적는 만다라트. 구글로 로그인하면 내 판만 보이고 자동으로 저장돼요.">
+<meta property="og:title" content="2027 만다라트"><meta property="og:description" content="핵심 목표 하나를 실천 과제 64개로 넓혀 보세요.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://uxdbea.com/2027/"><meta property="og:image" content="https://uxdbea.com/og-image.png">
+<link rel="canonical" href="https://uxdbea.com/2027/"><link rel="icon" href="/favicon.svg">
+<script src="https://accounts.google.com/gsi/client" async></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#cf2e1b,#33090c);--on:#fff;--cell:light-dark(#fff8f4,#5a1a1b);--ink:light-dark(#38090d,#ffece4);
+--area:light-dark(#ffc6b6,#8f2b23);--core:light-dark(#38090d,#ffece4);--coreink:light-dark(#fff,#38090d);
+--done:light-dark(#ffd338,#efbd2e);--doneink:#38090d;--wool:light-dark(#38090d,#b04a3c);--hint:light-dark(#8a5a52,#d9a398);--deep:light-dark(#a92010,#210508)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:clamp(16px,2.4vw,32px) max(16px,2.4vw) 40px;display:grid;gap:20px 32px}
+h1{font:400 clamp(34px,5vw,52px)/1.05 "Gasoek One","IBM Plex Sans KR",sans-serif;margin:0}
+p{margin:0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.head svg{width:clamp(84px,14vw,150px);flex:none;display:block}
+.sum{margin-top:8px}
+.bar{height:12px;border-radius:6px;background:var(--deep);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--done);transition:width .3s}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font:500 16px/1.2 inherit;font-family:inherit;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--done);outline-offset:2px}
+.tools button{min-height:44px;padding:0 14px;border-radius:8px;background:var(--deep);color:#fff}
+.tools button:hover{background:#38090d}
+.tools button:disabled{opacity:.55;cursor:default;background:var(--deep)}
+.mode{display:flex;width:100%;background:var(--deep);border-radius:8px;padding:4px}
+.mode button{flex:1;background:none;border-radius:6px}
+.mode [aria-pressed=true],.mode [aria-pressed=true]:hover{background:#fff;color:#38090d}
+#status{margin-top:12px;font-size:14px;min-height:21px}
+#gate{margin-top:16px}#gate p+*{margin-top:12px}#gsi{min-height:44px;color-scheme:light}
+[hidden]{display:none!important}
+.fine{font-size:14px;margin-top:12px}.who{font-size:14px;margin-top:12px;overflow-wrap:anywhere}
+.who button{background:none;padding:10px 6px;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.out #map,.out #board{opacity:.55}
+.link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:#fff;color:#38090d;font-weight:700;text-decoration:none}
+.fine a{color:inherit}
+#map{display:none}
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,.9vw,12px);align-self:start}
+.block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.cell{position:relative;aspect-ratio:1;background:var(--cell);color:var(--ink);display:grid;align-items:center;padding:4px;cursor:text;border-radius:3px;overflow:hidden}
+.cell:focus-within{box-shadow:inset 0 0 0 3px var(--done)}
+.area{background:var(--area);font-weight:700}
+.core{background:var(--core);color:var(--coreink);font-weight:700}
+.cell.did{background:var(--done);color:var(--doneink)}
+textarea{display:block;width:100%;max-height:100%;border:0;padding:0;margin:0;background:none;color:inherit;font:inherit;font-size:clamp(13px,1.15vw,15px);line-height:1.25;text-align:center;resize:none;outline:0;overflow:auto;scrollbar-width:none;word-break:keep-all;overflow-wrap:anywhere}
+textarea::placeholder{color:var(--hint);opacity:1;font-weight:400}
+.core textarea::placeholder{color:inherit;opacity:.8}
+.tick{display:none;position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:3px}
+.checking .tick:not(:disabled){display:block}
+.checking .tick:not(:disabled):hover{box-shadow:inset 0 0 0 3px var(--done)}
+.tick:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
+.how{font-size:15px;margin:0;padding-left:20px}
+.how li+li{margin-top:4px}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr}.side,.how{grid-column:2}
+#board{grid-area:1/1/3/2;max-width:calc(100vh - 48px);min-width:min(100%,720px);width:100%;justify-self:end}
+.side{align-self:start}.head{flex-direction:column-reverse;align-items:start}.head svg{width:190px}}
+@media(max-width:679px){
+#map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:16px}
+#map button{min-height:48px;padding:4px;border-radius:6px;background:var(--deep);color:#fff;font-size:13px;overflow:hidden}
+#map span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#map [aria-pressed=true]{background:#fff;color:#38090d}
+#board{display:block}.block{display:none;gap:4px}.block.on{display:grid}
+.block textarea{font-size:16px}.tools>button{flex:1 1 30%;padding:0 6px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="out">
+<section class="side">
+<div class="head"><div><h1>2027 만다라트</h1><p class="sum" id="sum">핵심 목표 하나를 실천 64개로 넓혀 보세요.</p></div>
+<svg viewBox="0 0 190 130" role="img" aria-label="붉은 양의 해를 뜻하는 양 그림">
+<g fill="var(--wool)"><rect x="58" y="92" width="11" height="34" rx="4"/><rect x="78" y="94" width="11" height="32" rx="4"/><rect x="112" y="94" width="11" height="32" rx="4"/><rect x="131" y="92" width="11" height="34" rx="4"/></g>
+<path fill="#fff8f4" d="M52 96c-18 2-28-16-18-28-10-14 2-32 18-29 5-17 28-21 38-9 12-12 34-8 39 7 17-3 29 14 20 28 11 12 1 31-16 30-8 12-25 12-33 3-12 10-39 10-48-2z"/>
+<path fill="#ffc6b6" d="M34 68c-10 12 0 30 18 28 9 12 36 12 48 2 8 9 25 9 33-3 17 1 27-18 16-30 0 14-14 20-26 15-9 10-26 9-33 1-12 9-29 6-34-4-10 4-21 0-22-9z"/>
+<path fill="var(--wool)" d="M134 42c10-9 32-5 36 9 3 12-2 32-15 34-14 2-25-12-25-25 0-8 1-14 4-18z"/>
+<path fill="var(--wool)" d="M134 52c-10-4-19 1-21 8 8 5 17 4 22-1z"/>
+<path fill="none" stroke="#ffd338" stroke-width="8" stroke-linecap="round" d="M144 42c-9-16-28-10-27 3 1 9 12 9 13 2"/>
+<circle cx="155" cy="56" r="4" fill="#fff"/><circle cx="156" cy="56" r="2" fill="#38090d"/>
+</svg></div>
+<div class="bar" aria-hidden="true"><i id="fill"></i></div>
+<div id="gate"><p id="ask">불러오는 중…</p><div id="gsi" hidden></div><a class="link" id="ext" hidden>기본 브라우저로 열기</a><button class="link" id="again" hidden>다시 시도</button>
+<p class="fine">로그인한 본인만 자기 판을 볼 수 있어요. 구글 계정의 식별값과 이메일, 적은 내용만 저장하고 언제든 지울 수 있어요. <a href="/privacy/">개인정보처리방침</a></p></div>
+<div id="app" hidden>
+<div class="tools">
+<div class="mode" role="group" aria-label="모드"><button id="write" aria-pressed="true">작성하기</button><button id="check" aria-pressed="false">실천 체크</button></div>
+<button id="undo" disabled>되돌리기</button><button id="png">이미지 저장</button><button id="copy">글로 복사</button><button id="sample">예시 채우기</button><button id="clear">모두 비우기</button>
+</div>
+<p id="status" role="status"></p>
+<p class="who"><span id="email"></span><br><button id="logout">로그아웃</button><button id="erase">내 기록 삭제</button></p>
+</div>
+<div id="map" role="group" aria-label="구역 고르기"></div>
+</section>
+<section id="board" aria-label="만다라트 판"></section>
+<ol class="how"><li>정가운데에 올해의 핵심 목표를 적어요.</li><li>둘레 8칸에 세부 목표를 적으면 바깥 구역으로 이어져요.</li><li>구역마다 실천 과제 8개를 채우고, 해내면 체크해요.</li></ol>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='mandalart-2027:',API='https://mandalart.uxdbea.com',CLIENT='624126053933-ammfomfqa26m87h3va5u74csn56r4d6a.apps.googleusercontent.com',P=[0,1,2,3,4,5,6,7,8];
+const ix=p=>p<4?p:p-1;
+const key=(b,c)=>b==4?(c==4?'g':'a'+ix(c)):(c==4?'a'+ix(b):'t'+ix(b)+ix(c));
+const KEYS=['g'];for(let a=0;a<8;a++){KEYS.push('a'+a);for(let i=0;i<8;i++)KEYS.push('t'+a+i,'d'+a+i)}
+const isDone=k=>k[0]=='d',norm=(k,v)=>isDone(k)?v===true:typeof v=='string'?v.slice(0,40):'';
+const name=k=>k=='g'?'핵심 목표':k[0]=='a'?`세부 목표 ${+k[1]+1}`:`실천 과제 ${+k[1]+1}-${+k[2]+1}`;
+const EX={g:'건강하고 단단한 한 해',a:['체력','일','돈','배움','관계','마음','생활','여행'],t:[
+['주 3회 운동','하루 7천 보','7시간 자기','물 1.5리터','건강검진','야식 끊기','10km 완주','스트레칭'],
+['주간 회고','오전 집중 2시간','포트폴리오 정리','발표 4번','메일 하루 2번','업무 자동화','새 프로젝트 1개','거절 연습'],
+['월 예산 짜기','가계부 쓰기','비상금 모으기','구독 정리','배달 주 1회','충동구매 3일 참기','연말정산 준비','월 1회 점검'],
+['책 24권','영어 매일 20분','강의 2개 완강','독서 노트','글 월 2편','자격증 1개','전시 6번','배운 것 나누기'],
+['부모님께 주 1회 전화','친구 월 1회','생일 챙기기','먼저 연락하기','고맙다고 말하기','모임 1개','경청하기','손편지 4통'],
+['일기 쓰기','명상 10분','SNS 30분','혼자만의 시간','감사 3가지','비교 멈추기','산책하기','쉬는 날 지키기'],
+['아침 정리','옷장 비우기','집밥 주 4회','일요일 청소','자기 전 폰 끄기','화분 키우기','안 쓰는 물건 나눔','미루지 않기'],
+['국내 4곳','해외 1곳','당일치기','사진첩 만들기','여행 적금','혼자 여행','가족 여행','맛집 지도']]};
+let S={},dirty={},hist=[],cur=4,mode='write',uid=null,busy=null,timer=0,retry=2000;
+for(const k of KEYS)S[k]=norm(k);
+
+$('board').innerHTML=P.map(b=>`<div class="block" data-b="${b}" role="group">${P.map(c=>{const k=key(b,c),t=k[0]=='t';
+return `<div class="cell ${k=='g'?'core':k[0]=='a'?'area':''}" data-k="${k}"><textarea id="c${b}${c}" data-k="${k}" rows="1" maxlength="40" enterkeyhint="next" aria-label="${name(k)}" placeholder="${k=='g'?'2027 핵심 목표':k[0]=='a'?'세부 목표 '+(+k[1]+1):''}"></textarea>${t?`<button class="tick" data-d="d${k.slice(1)}"></button>`:''}</div>`}).join('')}</div>`).join('');
+$('map').innerHTML=P.map(b=>`<button id="m${b}" data-b="${b}"><span></span><span></span></button>`).join('');
+const board=$('board'),areas=[...document.querySelectorAll('textarea')],ticks=[...document.querySelectorAll('.tick')],blocks=[...document.querySelectorAll('.block')];
+
+const fit=e=>{e.style.height='auto';e.style.height=e.scrollHeight+'px'};
+const fitAll=()=>{for(const e of areas)e.style.height='auto';const h=areas.map(e=>e.scrollHeight);areas.forEach((e,i)=>{if(h[i])e.style.height=h[i]+'px'})};
+const did=(a,i)=>S['d'+a+i]&&!!S['t'+a+i].trim();
+const count=a=>{let n=0,d=0;for(let i=0;i<8;i++){if(S[`t${a}${i}`].trim())n++;if(did(a,i))d++}return[n,d]};
+function meta(){
+  let n=0,d=0;for(let a=0;a<8;a++){const c=count(a);n+=c[0];d+=c[1]}
+  $('sum').textContent=n?`실천 과제 ${n}개 중 ${d}개 해냈어요.`:'핵심 목표 하나를 실천 64개로 넓혀 보세요.';
+  $('fill').style.width=(n?d/n*100:0)+'%';
+  for(const e of ticks){const k=e.dataset.d,t=S['t'+k.slice(1)].trim(),on=S[k]&&!!t;e.disabled=!t;e.setAttribute('aria-pressed',on);e.setAttribute('aria-label',t+' 완료');e.parentNode.classList.toggle('did',on)}
+  for(const b of P){const m=$('m'+b),[x,y]=m.children,a=ix(b),c=b==4?null:count(a);
+    x.textContent=b==4?(S.g||'핵심 목표'):(S['a'+a]||`세부 목표 ${a+1}`);
+    y.textContent=c?(mode=='check'?`완료 ${c[1]}/${c[0]}`:`작성 ${c[0]}/8`):'가운데';
+    m.setAttribute('aria-pressed',b==cur);blocks[b].classList.toggle('on',b==cur);blocks[b].setAttribute('aria-label',x.textContent)}
+  $('board').classList.toggle('checking',mode=='check');
+  $('write').setAttribute('aria-pressed',mode=='write');$('check').setAttribute('aria-pressed',mode=='check');
+  for(const e of areas)e.readOnly=mode=='check';
+  $('undo').disabled=!hist.length;
+}
+function paint(){for(const e of areas)if(e!==document.activeElement&&e.value!==S[e.dataset.k])e.value=S[e.dataset.k];meta();fitAll()}
+const say=t=>{$('status').textContent=t};
+// 아직 서버에 못 보낸 칸만 계정별로 이 브라우저에 남겨 둔다. 저장되면 지운다.
+function keep(){if(!uid)return;const ks=Object.keys(dirty);
+  try{ks.length?localStorage.setItem(KEY+uid,JSON.stringify(Object.fromEntries(ks.map(k=>[k,S[k]])))):localStorage.removeItem(KEY+uid)}catch{}}
+function touch(ks){for(const k of ks)dirty[k]=1;keep();say('저장하는 중…');clearTimeout(timer);timer=setTimeout(flush,700)}
+function change(o,log=true){const ks=Object.keys(o).filter(k=>S[k]!==o[k]);if(!ks.length)return;
+  if(log){hist.push(Object.fromEntries(ks.map(k=>[k,S[k]])));if(hist.length>100)hist.shift()}
+  for(const k of ks)S[k]=o[k];touch(ks)}
+
+async function call(method,path,body){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+  try{const r=await fetch(API+path,{method,credentials:'include',signal:c.signal,...(body&&{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});
+    if(!r.ok)throw Object.assign(new Error(path),{status:r.status});return await r.json()}finally{clearTimeout(t)}}
+// 바뀐 칸만 보내고, 실패하면 간격을 늘려 다시 시도한다.
+function flush(){return busy||(busy=send().finally(()=>{busy=null}))}
+async function send(){
+  while(uid&&Object.keys(dirty).length){
+    const id=uid,ks=Object.keys(dirty),patch=Object.fromEntries(ks.map(k=>[k,S[k]]));clearTimeout(timer);
+    try{await call('POST','/save',{uid:id,patch})}
+    catch(e){if(uid!==id)return;
+      if(e.status==401||e.status==409){gate(e.status==401?'로그인이 끝났어요. 다시 로그인하면 못 보낸 내용도 저장돼요.':'다른 탭에서 계정이 바뀌었어요. 다시 로그인해 주세요.');return}
+      say('아직 저장하지 못했어요. 다시 시도할게요.');timer=setTimeout(flush,retry);retry=Math.min(retry*2,60000);return}
+    if(uid!==id)return;for(const k of ks)if(S[k]===patch[k])delete dirty[k];keep();retry=2000;say('저장했어요.')}
+}
+function gate(msg,err){
+  clearTimeout(timer);uid=null;S={};dirty={};hist=[];mode='write';cur=4;for(const k of KEYS)S[k]=norm(k);
+  document.activeElement?.blur?.();for(const e of areas)e.value='';paint();
+  document.querySelector('main').classList.add('out');board.inert=$('map').inert=true;$('app').hidden=true;$('gate').hidden=false;$('email').textContent='';
+  $('ask').textContent=msg;$('again').hidden=!err;$('gsi').hidden=$('ext').hidden=true;if(!err)signin();
+}
+function enter(d){
+  uid=d.uid;S={};dirty={};hist=[];for(const k of KEYS)S[k]=norm(k,d.data?.[k]);
+  let left=null;try{left=JSON.parse(localStorage.getItem(KEY+uid))}catch{}
+  for(const k of KEYS)if(left&&k in left){S[k]=norm(k,left[k]);dirty[k]=1}
+  document.querySelector('main').classList.remove('out');board.inert=$('map').inert=false;$('app').hidden=false;$('gate').hidden=true;
+  $('email').textContent=d.email;resetErase();paint();say(d.data?'불러왔어요.':'적는 대로 저장돼요.');flush();
+}
+const inApp=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|\bLine\//i.test(navigator.userAgent),kakao=/KAKAOTALK/i.test(navigator.userAgent);
+let gsiUp=false,tries=0;
+function signin(){
+  if(inApp){$('ask').textContent='앱 안에서는 구글 로그인이 막혀 있어요. '+(kakao?'기본 브라우저로 열어 주세요.':'메뉴에서 기본 브라우저(크롬, 사파리)로 열어 주세요.');
+    if(kakao){$('ext').href='kakaotalk://web/openExternal?url='+encodeURIComponent('https://uxdbea.com/2027/');$('ext').hidden=false}return}
+  const g=window.google?.accounts?.id;
+  if(!g){if(tries++<50)setTimeout(()=>{if(!uid)signin()},200);else{$('ask').textContent='구글 로그인 버튼을 불러오지 못했어요. 광고 차단을 끄거나 새로 고침해 주세요.'}return}
+  $('gsi').hidden=false;if(gsiUp)return;gsiUp=true;
+  g.initialize({client_id:CLIENT,callback:login});g.renderButton($('gsi'),{theme:'outline',size:'large',text:'signin_with',locale:'ko'});
+}
+async function login(r){$('ask').textContent='로그인하는 중…';
+  try{enter(await call('POST','/login',{credential:r.credential}))}catch{$('ask').textContent='로그인하지 못했어요. 잠시 뒤 다시 시도해 주세요.'}}
+async function open(){$('again').hidden=true;$('ask').textContent='불러오는 중…';
+  try{enter(await call('GET','/me'))}catch(e){e.status==401?gate('구글로 로그인하면 내 만다라트를 만들 수 있어요.'):gate('서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.',true)}}
+// 다른 기기에서 고친 내용을 화면으로 돌아올 때 가져온다.
+async function refresh(){if(!uid||document.hidden||busy||Object.keys(dirty).length)return;const id=uid;
+  try{const d=await call('GET','/me');if(uid!==id)return;if(d.uid!==id)return enter(d);
+    if(!busy)for(const k of KEYS)if(!dirty[k])S[k]=norm(k,d.data?.[k]);paint()}
+  catch(e){if(uid===id&&e.status==401)gate('로그인이 끝났어요. 다시 로그인해 주세요.')}}
+document.addEventListener('visibilitychange',()=>document.hidden?flush():refresh());
+addEventListener('beforeunload',e=>{if(uid&&Object.keys(dirty).length){flush();e.preventDefault()}});
+$('again').onclick=open;
+$('logout').onclick=async()=>{commit();await flush();if(!uid)return;
+  if(Object.keys(dirty).length)return say('아직 저장하지 못한 내용이 있어요. 저장된 뒤에 로그아웃해 주세요.');
+  try{await call('POST','/logout')}catch(e){if(e.status!=401)return say('로그아웃하지 못했어요. 다시 눌러 주세요.')}
+  window.google?.accounts?.id.disableAutoSelect();gate('로그아웃했어요. 다시 보려면 로그인해 주세요.')};
+let sure=0;const resetErase=()=>{clearTimeout(sure);sure=0;$('erase').textContent='내 기록 삭제'};
+$('erase').onclick=async()=>{
+  if(!sure){$('erase').textContent='정말 삭제할까요? 되돌릴 수 없어요';sure=setTimeout(resetErase,5000);return}
+  resetErase();clearTimeout(timer);await busy;if(!uid)return;
+  try{await call('DELETE','/me');dirty={};keep();gate('기록을 모두 삭제했어요.')}catch{say('삭제하지 못했어요. 다시 눌러 주세요.')}};
+
+let from=null;
+board.addEventListener('focusin',e=>{if(e.target.matches('textarea'))from={k:e.target.dataset.k,v:S[e.target.dataset.k]}});
+const commit=()=>{if(from&&S[from.k]!==from.v){hist.push({[from.k]:from.v});from.v=S[from.k];$('undo').disabled=false}};
+board.addEventListener('focusout',e=>{if(e.target.matches('textarea')){commit();from=null;setTimeout(paint)}});
+board.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!e.isComposing&&/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g,' ');
+  change({[k]:t.value.slice(0,40)},false);for(const o of areas)if(o.dataset.k==k){if(o!==t)o.value=S[k];fit(o)}meta()});
+board.addEventListener('keydown',e=>{if(e.key!='Enter'||e.isComposing||e.keyCode==229||!e.target.matches('textarea'))return;
+  e.preventDefault();const l=areas.filter(x=>x.offsetParent),i=l.indexOf(e.target)+(e.shiftKey?-1:1);l[i]?.focus()});
+board.addEventListener('click',e=>{const t=e.target.closest('.tick');
+  if(t){change({[t.dataset.d]:!S[t.dataset.d]});return meta()}
+  const c=e.target.closest('.cell');if(c&&mode=='write'&&e.target===c)c.firstChild.focus()});
+$('map').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.b;paint()}});
+$('write').onclick=()=>{mode='write';paint()};
+$('check').onclick=()=>{mode='check';paint();say(KEYS.some(k=>k[0]=='t'&&S[k].trim())?'해낸 칸을 누르면 노랗게 채워져요.':'실천 과제를 먼저 적으면 체크할 수 있어요.')};
+$('undo').onclick=()=>{const h=hist.pop();if(h){change(h,false);paint()}};
+$('clear').onclick=()=>{change(Object.fromEntries(KEYS.map(k=>[k,norm(k)])));paint()};
+// 예시는 빈 칸에만 들어간다. 이미 쓴 칸은 건드리지 않는다.
+$('sample').onclick=()=>{const o={};for(const k of KEYS)if(!isDone(k)&&!S[k].trim()){o[k]=k=='g'?EX.g:k[0]=='a'?EX.a[k[1]]:EX.t[k[1]][k[2]];if(k[0]=='t')o['d'+k.slice(1)]=false}change(o);paint()};
+$('copy').onclick=async()=>{
+  const t=['2027 만다라트','핵심 목표: '+S.g,...P.slice(0,8).map(a=>`\n${a+1}. ${S['a'+a]}\n`+P.slice(0,8).filter(i=>S[`t${a}${i}`].trim()).map(i=>`${did(a,i)?'[x]':'[ ]'} ${S[`t${a}${i}`]}`).join('\n'))].join('\n');
+  try{await navigator.clipboard.writeText(t);say('글로 복사했어요. 메모장이나 노트에 붙여 넣으세요.')}catch{say('복사가 막혀 있어요. 브라우저의 클립보드 권한을 확인해 주세요.')}};
+
+function lines(x,t,w){const out=[];let l='';for(const word of t.trim().split(/\s+/)){
+  const j=l?l+' '+word:word;if(x.measureText(j).width<=w){l=j;continue}
+  if(l)out.push(l);l='';for(const ch of word){if(x.measureText(l+ch).width>w){out.push(l);l=ch}else l+=ch}}
+  if(l)out.push(l);return out}
+async function draw(){
+  const F='"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif',all=KEYS.filter(k=>!isDone(k)).map(k=>S[k]).join('')+'2027 만다라트';
+  await Promise.race([Promise.all([document.fonts.load('500 30px "IBM Plex Sans KR"',all),document.fonts.load('700 30px "IBM Plex Sans KR"',all),document.fonts.load('80px "Gasoek One"',all)]).catch(()=>0),new Promise(r=>setTimeout(r,3000))]);
+  const c=document.createElement('canvas'),x=c.getContext('2d'),M=70,G=18,g=4,W=2000,B=(W-2*M-2*G)/3,s=(B-2*g)/3,T=210;
+  c.width=W;c.height=T+W-M;x.fillStyle='#cf2e1b';x.fillRect(0,0,W,c.height);
+  x.fillStyle='#fff';x.textBaseline='middle';x.font='90px "Gasoek One",'+F;x.fillText('2027 만다라트',M,T/2+10);
+  x.textAlign='center';
+  for(const b of P)for(const q of P){const k=key(b,q),X=M+(b%3)*(B+G)+(q%3)*(s+g),Y=T+(b/3|0)*(B+G)+(q/3|0)*(s+g),on=k[0]=='t'&&did(k[1],k[2]);
+    x.fillStyle=on?'#ffd338':k=='g'?'#38090d':k[0]=='a'?'#ffc6b6':'#fff8f4';x.fillRect(X,Y,s,s);
+    x.fillStyle=k=='g'?'#fff':'#38090d';let z=34,l;
+    do{x.font=`${k[0]=='t'?500:700} ${z}px ${F}`;l=lines(x,S[k],s-24)}while(l.length*z*1.25>s-20&&(z-=2)>16);
+    l.forEach((t,i)=>x.fillText(t,X+s/2,Y+s/2+(i-(l.length-1)/2)*z*1.25))}
+  return new Promise((r,j)=>c.toBlob(v=>v?r(v):j(),'image/png'));
+}
+$('png').onclick=async()=>{$('png').disabled=true;say('이미지를 만드는 중…');
+  try{const u=URL.createObjectURL(await draw()),l=document.createElement('a');l.href=u;l.download='2027-만다라트.png';l.click();setTimeout(()=>URL.revokeObjectURL(u),60000);say('이미지를 저장했어요.')}
+  catch{say('이미지를 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.')}
+  $('png').disabled=false};
+
+let wide=0;const ro=new ResizeObserver(()=>{const w=board.clientWidth;if(w!==wide){wide=w;fitAll()}});ro.observe(board);
+document.fonts?.ready.then(fitAll);
+board.inert=$('map').inert=true;for(const k of KEYS)S[k]=norm(k);paint();open();
+}
+</script>
+</body>
+</html>
