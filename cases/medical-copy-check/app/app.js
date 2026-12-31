@@ -110,6 +110,7 @@ ${S.find[i].map(f => `<div class="f"><p>${lawTag(f)}<b>${esc(f.quote)}</b></p><p
     const M = E.MODES[S.mode];
     $('modes').innerHTML = Object.entries(E.MODES).map(([k, m]) => `<button data-mode="${k}" aria-pressed="${k === S.mode}">${m.label}</button>`).join('');
     $('base').textContent = (S.isSample ? '가상 예시입니다. ' : '') + `기준: ${M.base}`;
+    $('go').hidden = !S.isSample; // 내 글을 넣은 뒤에는 따라 하기가 글을 바꾸지 않게 숨긴다
     $('edit').hidden = S.view !== 'edit'; $('proof').hidden = S.view === 'edit';
     $('pt').textContent = S.view === 'edit' ? '점검할 문구' : '교정지';
     if (S.view === 'edit' && document.activeElement !== $('src')) $('src').value = draft ?? S.text;

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>환자 앱 의견 정리</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
 <meta name="description" content="구글 폼과 네이버 폼 응답 파일을 열면 개인정보를 가리고 급한 의견부터 정리해 주는 시제품입니다. 화면의 응답은 모두 지어낸 예시입니다.">
 <link rel="canonical" href="https://uxdbea.com/cases/patient-feedback/app/">
@@ -52,9 +52,13 @@ dialog{border:0;border-radius:14px;padding:22px;background:var(--card);color:var
 button,.file{touch-action:manipulation}button:not(:disabled):active,.file:active{transform:translateY(1px)}@media(prefers-reduced-motion:reduce){button:active,.file:active{transform:none!important}}
 nav a{flex-wrap:wrap;row-gap:2px}.chips button,#tab-n{height:auto}.bar{margin-inline:-8px;padding-inline:8px;width:calc(100% + 16px)}
 @media(max-width:420px){nav .in{padding-inline:4px}nav a{font-size:13.5px;gap:4px}}
+#guide{background:var(--act);color:var(--acti)}
+#v-review{max-width:780px;margin-inline:auto}
+.more{margin-top:28px;border-top:1px solid var(--line)}.more details{border-bottom:1px solid var(--line)}.more .in2{padding:0 0 16px 26px}
+.note{border:0;padding:0;margin:8px 0 18px;justify-content:flex-start}
+#report{max-height:300px}
 </style></head><body>
-<header><div class="in row sp"><div><h1>환자 앱 의견 정리</h1><p class="mut" id="src"></p></div><label class="lab"><span class="mut">기간</span><select id="period"></select></label></div>
-<div id="demo"><div class="in row sp"><p><strong>지어낸 예시입니다.</strong><span class="wide"> 버튼은 모두 눌러 봐도 됩니다.</span></p><button data-go="files">내 응답 파일 열기</button></div></div></header>
+<header><div class="in row sp"><div><h1>환자 앱 의견 정리</h1><p class="mut" id="src"></p></div><button id="guide" style="margin-inline-start:auto">따라 해 보기</button><label class="lab"><span class="mut">기간</span><select id="period"></select></label></div></header>
 <nav aria-label="작업 순서"><div class="in"><a href="#files"><i>1</i>파일 열기</a><a href="#review"><i>2</i>의견 확인<b id="left"></b></a><a href="#report-view"><i>3</i>주간 정리</a></div></nav>
 <main class="in">
 <section id="v-files" hidden>
@@ -70,9 +74,9 @@ nav a{flex-wrap:wrap;row-gap:2px}.chips button,#tab-n{height:auto}.bar{margin-in
 <section id="v-review" hidden>
 <h2 id="rt" tabindex="-1"></h2><p id="rs"></p>
 <div class="chips" id="chips" role="group" aria-label="의견 묶음"></div>
-<div class="two"><div><div class="row" id="find" style="margin-bottom:12px"><input type="search" id="q" placeholder="의견에서 찾기" aria-label="의견에서 찾기" style="flex:1 1 160px"><select id="ft" aria-label="유형 고르기"></select></div><ul id="list"></ul><button id="more" hidden>더 보기</button><div class="next"><button class="on" data-go="report-view" id="go2">주간 정리로 가기</button></div></div>
-<aside><section><h3>이름이 남아 있나요?</h3><p class="mut">자동으로 가리지 못한 이름이 보이면 적어 주세요. 모든 의견에서 한 번에 가립니다.</p><div class="row"><input type="search" id="hide" placeholder="예: 하윤이" aria-label="더 가릴 말" autocomplete="off" style="flex:1 1 120px"><button id="hideb">가리기</button></div></section>
-<section><h3>답장이 필요하면</h3><p class="mut">의견 아래 적힌 파일과 행 번호로 원문과 연락처를 찾아 직접 보내 주세요. 이 도구는 의학적 판단이나 답장을 하지 않습니다.</p></section></aside></div>
+<div class="row" id="find" style="margin-bottom:12px"><input type="search" id="q" placeholder="의견에서 찾기" aria-label="의견에서 찾기" style="flex:1 1 160px"><select id="ft" aria-label="유형 고르기"></select></div><ul id="list"></ul><button id="more" hidden>더 보기</button><div class="next"><button class="on" data-go="report-view" id="go2">주간 정리로 가기</button></div>
+<div class="more"><details><summary>남아 있는 이름 가리기</summary><div class="in2"><p class="mut">자동으로 가리지 못한 이름이 보이면 적어 주세요. 모든 의견에서 한 번에 가립니다.</p><div class="row"><input type="search" id="hide" placeholder="예: 하윤이" aria-label="더 가릴 말" autocomplete="off" style="flex:1 1 120px"><button id="hideb">가리기</button></div></div></details>
+<details><summary>답장이 필요할 때</summary><div class="in2"><p class="mut">의견 아래 적힌 파일과 행 번호로 원문과 연락처를 찾아 직접 보내 주세요. 이 도구는 의학적 판단이나 답장을 하지 않습니다.</p></div></details></div>
 </section>
 <section id="v-report-view" hidden>
 <h2 id="pt" tabindex="-1"></h2><p id="ps"></p><div class="note row sp" id="todo"><p></p><button data-go="review">확인하러 가기</button></div>
@@ -190,7 +194,7 @@ const pick=()=>tab=['u','c','n'].find(k=>inP().some(r=>TAB[k][1](r)&&!r.done))||
 /* 화면 */
 function draw(){const w=weeks(),n=todo().length;
  $('period').innerHTML=w.map(x=>`<option value="${x}">${kd(x)}~${kd(add(x,6))}${live(x)?' (진행 중)':''}</option>`).join('')+'<option value="all">전체 기간</option>';$('period').value=per;
- $('src').textContent=demo?'가상 응답 28건':`파일 ${files.length}개, 의견 ${rows.length}건`;$('demo').hidden=!demo||view==='files';$('left').textContent=n||'';document.querySelector('nav a').classList.toggle('ok',!demo&&rows.length>0);document.querySelectorAll('nav a')[1].classList.toggle('ok',rows.length>0&&!n);$('left').setAttribute('aria-label',n?`확인할 의견 ${n}건`:'');
+ $('src').textContent=demo?'지어낸 예시 응답 28건':`파일 ${files.length}개, 의견 ${rows.length}건`;$('guide').hidden=!demo;$('left').textContent=n||'';document.querySelector('nav a').classList.toggle('ok',!demo&&rows.length>0);document.querySelectorAll('nav a')[1].classList.toggle('ok',rows.length>0&&!n);$('left').setAttribute('aria-label',n?`확인할 의견 ${n}건`:'');
  drawFiles();drawReview();drawReport()}
 function drawFiles(){$('flab').textContent=demo?'응답 파일 열기':'파일 더 추가하기';$('todemo').hidden=demo;$('ft1').textContent=demo?'응답 파일을 열어 주세요':`파일 ${files.length}개를 열었습니다`;
  {const e=[bad,!demo&&!rows.length?'의견이 적힌 열을 찾지 못했습니다. 아래에서 ‘의견’ 열을 골라 주세요.':''].filter(Boolean).join(' ');$('err').hidden=!e;$('err').textContent=e;$('msg').textContent=demo?'':info}$('go1').hidden=demo||!rows.length;$('gob').textContent=`${per==='all'?'':range()+' '}의견 ${inP().length}건 확인하러 가기`;
@@ -202,7 +206,7 @@ function drawReview(){const a=inP(),u=a.filter(r=>r.lv===0&&!r.done).length,c=a.
  const s=$('q').value.trim(),f=$('ft').value,l=all.filter(r=>TAB[tab][1](r)&&(!f||r.type===f)&&(!s||r.t.includes(s))).sort((x,y)=>!!x.done-!!y.done||x.lv-y.lv||y.d.localeCompare(x.d));
  $('find').hidden=(tab==='u'||tab==='c')&&!s&&!f;const multi=files.length>1;
  const pend=l.filter(r=>!r.done).length;
- $('list').innerHTML=l.slice(0,shown).map((r,i)=>{const need=r.lv===0||isC(r),fst=!i&&!r.done&&need&&(tab==='u'||tab==='c');return`<li class="${[fst&&'first',r.done&&'done',r.lv===0&&'u',r.lv===3&&'out'].filter(Boolean).join(' ')}"><div>${fst?`<div class="cnt">${pend>1?`${pend}건 가운데 먼저 볼 의견`:'마지막 의견'}</div>`:''}<p class="q">${mk(r.t)}</p><div class="mut">${r.why&&r.lv===0?`<span class="hot">${esc(r.why)}</span><br>`:''}${r.done?'확인함, ':r.lv===3?'제외함, ':''}${esc(r.type)}, ${r.d?kd(r.d):'날짜 없음'}, ${multi?esc(r.file)+' ':''}<span style="white-space:nowrap">${r.line}행</span></div></div><div class="act">${need?`<button class="main" id="d${r.id}" data-done="${r.id}">${r.done?'확인 취소':'확인함'}</button>`:''}<button class="text" id="e${r.id}" data-edit="${r.id}" aria-expanded="${open===r.id}"${open===r.id?` aria-controls="ed${r.id}"`:''}>${open===r.id?'닫기':'분류 고치기'}</button></div>${open===r.id?`<div class="ed" id="ed${r.id}"><label>유형<select id="t${r.id}" data-id="${r.id}" data-k="type">${TYPES.map(t=>`<option${t===r.type?' selected':''}>${t}</option>`).join('')}</select></label><label>처리<select id="l${r.id}" data-id="${r.id}" data-k="lv">${Object.entries(LVN).map(([k,v])=>`<option value="${k}"${+k===(r.lv===1?2:r.lv)?' selected':''}>${v}</option>`).join('')}</select></label></div>`:''}</li>`}).join('')||`<li class="empty">${!rows.length?'<p>파일을 열면 여기에 의견이 나옵니다.</p><button data-go="files">파일 열러 가기</button>':s||f?'<p>조건에 맞는 의견이 없습니다.</p><button id="clr">조건 지우기</button>':tab==='u'?'<p>급한 말이 들어간 의견은 없습니다. 자동으로 찾은 결과라 놓친 의견이 있을 수 있습니다.</p><button data-tab="a">전체 의견 훑어보기</button>':'<p>이 묶음에는 의견이 없습니다.</p><button data-tab="a">전체 의견 보기</button>'}</li>`;
+ $('list').innerHTML=l.slice(0,shown).map((r,i)=>{const need=r.lv===0||isC(r),fst=!i&&!r.done&&need&&(tab==='u'||tab==='c'),rest=(tab==='u'||tab==='c')&&!fst&&!r.done&&open!==r.id;return`<li class="${[fst&&'first',r.done&&'done',r.lv===0&&'u',r.lv===3&&'out'].filter(Boolean).join(' ')}"><div>${fst?`<div class="cnt">${pend>1?`${pend}건 가운데 먼저 볼 의견`:'마지막 의견'}</div>`:''}<p class="q">${mk(r.t)}</p><div class="mut">${r.why&&r.lv===0?`<span class="hot">${esc(r.why)}</span><br>`:''}${r.done?'확인함, ':r.lv===3?'제외함, ':''}${esc(r.type)}, ${r.d?kd(r.d):'날짜 없음'}${rest?'':`, ${multi?esc(r.file)+' ':''}<span style="white-space:nowrap">${r.line}행</span>`}</div></div><div class="act">${need?`<button class="main" id="d${r.id}" data-done="${r.id}">${r.done?'확인 취소':'확인함'}</button>`:''}<button class="text"${rest?' hidden':''} id="e${r.id}" data-edit="${r.id}" aria-expanded="${open===r.id}"${open===r.id?` aria-controls="ed${r.id}"`:''}>${open===r.id?'닫기':'분류 고치기'}</button></div>${open===r.id?`<div class="ed" id="ed${r.id}"><label>유형<select id="t${r.id}" data-id="${r.id}" data-k="type">${TYPES.map(t=>`<option${t===r.type?' selected':''}>${t}</option>`).join('')}</select></label><label>처리<select id="l${r.id}" data-id="${r.id}" data-k="lv">${Object.entries(LVN).map(([k,v])=>`<option value="${k}"${+k===(r.lv===1?2:r.lv)?' selected':''}>${v}</option>`).join('')}</select></label></div>`:''}</li>`}).join('')||`<li class="empty">${!rows.length?'<p>파일을 열면 여기에 의견이 나옵니다.</p><button data-go="files">파일 열러 가기</button>':s||f?'<p>조건에 맞는 의견이 없습니다.</p><button id="clr">조건 지우기</button>':tab==='u'?'<p>급한 말이 들어간 의견은 없습니다. 자동으로 찾은 결과라 놓친 의견이 있을 수 있습니다.</p><button data-tab="a">전체 의견 훑어보기</button>':'<p>이 묶음에는 의견이 없습니다.</p><button data-tab="a">전체 의견 보기</button>'}</li>`;
  $('more').hidden=l.length<=shown;$('more').textContent=`${Math.min(60,l.length-shown)}건 더 보기`;$('go2').hidden=!rows.length;$('go2').classList.toggle('on',!todo().length)}
 function drawReport(){const a=inP(),p=per==='all'||!weeks().includes(add(per,-7))?null:inP(add(per,-7)),c=cnt(a),q=p&&cnt(p),ty=TYPES.filter(t=>c[t]).sort((x,y)=>c[y]-c[x]),mx=Math.max(1,...Object.values(c),...Object.values(q||{})),n=todo().length;
  const bad=ty.filter(t=>t!=='칭찬')[0],tie=bad&&ty.filter(t=>t!=='칭찬'&&c[t]===c[bad]).length>1;
@@ -227,7 +231,7 @@ ${a.map((r,i)=>`${i+1}. [${r.type}] ${r.t.replace(/\s+/g,' ')}`).join('\n')}`};
 
 /* 동작 */
 const go=v=>{if(location.hash.slice(1)===v)route();else location.hash=v};
-function route(first){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'review';$('bar').hidden=true;$('demo').hidden=!demo||view==='files';for(const v of VIEWS)$('v-'+v).hidden=v!==view;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'));if(first!==true)scrollTo(0,0)}
+function route(first){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'review';$('bar').hidden=true;for(const v of VIEWS)$('v-'+v).hidden=v!==view;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'));if(first!==true)scrollTo(0,0)}
 addEventListener('hashchange',route);
 let tm;const say=(t,un)=>{clearTimeout(tm);$('bar').hidden=false;$('bar').querySelector('span').textContent=t;$('undo').hidden=!un;tm=setTimeout(()=>$('bar').hidden=true,un?12000:4000)};
 const keep=a=>hist.push(a.map(r=>({...r})));
@@ -260,4 +264,8 @@ $('copy').onclick=()=>cp($('report').textContent,todo().length?`복사했습니�
 $('ai').onclick=()=>cp(ask(),'복사했습니다. AI 대화창에 붙여 넣으세요.');$('cform').onclick=()=>cp($('form').textContent,'질문을 복사했습니다.');
 $('csv').onclick=()=>{const c=v=>{v=String(v??'');if(/^[=+\-@\t]/.test(v))v="'"+v;return`"${v.replace(/"/g,'""')}"`};const u=URL.createObjectURL(new Blob(['\uFEFF'+[['날짜','의견(가림)','유형','처리','확인','만족도','파일','행'],...inP().map(r=>[r.d,r.t,r.type,LVN[r.lv]||'일반',r.done?'확인함':'',r.r,r.file,r.line])].map(r=>r.map(c).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download='의견정리.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),5000);say('표를 내려받았습니다.')};
 demoOn();route(true);
-}</script></body></html>
+// 따라 하기(tour.js)가 쓴다. 내 파일을 연 뒤에는 버튼을 숨긴다.
+window.feedbackDemo={fresh:()=>view==='review',reset(){demoOn();if(location.hash&&location.hash!=='#review')history.replaceState(null,'','#review');route(true)}};
+}</script>
+<script src="../../guide.js"></script>
+<script src="tour.js"></script></body></html>

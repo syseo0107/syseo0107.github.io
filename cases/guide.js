@@ -19,7 +19,7 @@ const CSS = `
 .g-tip button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .g-ring[hidden],.g-tip[hidden],.g-tip [hidden]{display:none}`;
 
-function guide(steps        , { go, reset, auto, bottom = () => 0 }         ) {
+function guide(steps        , { go, reset, auto, top: head = () => 0, bottom = () => 0 }         ) {
   const make = (tag        , name        , text = "") => {
     const e = document.createElement(tag);
     e.className = name;
@@ -53,7 +53,8 @@ function guide(steps        , { go, reset, auto, bottom = () => 0 }         ) {
     const w = tip.offsetWidth, wide = document.documentElement.clientWidth;
     const x = Math.max(16, Math.min(r.left, wide - w - 16));
     const up = after && !!steps[n] .up && r.top + scrollY > tip.offsetHeight + 24;
-    ring.style.cssText = `left:${r.left + scrollX - 5}px;top:${r.top + scrollY - 5}px;width:${r.width + 10}px;height:${r.height + 10}px`;
+    const from = Math.max(2, r.left - 5), to = Math.min(wide - 2, r.right + 5); // 화면 밖으로 넘치지 않게
+    ring.style.cssText = `left:${from + scrollX}px;top:${r.top + scrollY - 5}px;width:${to - from}px;height:${r.height + 10}px`;
     tip.classList.toggle("g-up", up);
     tip.style.left = `${x + scrollX}px`;
     tip.style.top = `${scrollY + (up ? r.top - tip.offsetHeight - 18 : r.bottom + 18)}px`;
@@ -63,9 +64,9 @@ function guide(steps        , { go, reset, auto, bottom = () => 0 }         ) {
   function look() {
     const a = ring.getBoundingClientRect(), b = tip.getBoundingClientRect(), view = innerHeight - bottom();
     const top = Math.min(a.top, b.top), end = Math.max(a.bottom, b.bottom);
-    if (top >= 8 && end <= view - 8) return;
+    if (top >= head() + 8 && end <= view - 8) return;
     // 한 화면에 다 안 들어오면 말풍선 쪽을 먼저 보인다
-    const by = end - top > view - 16 ? b.bottom - view + 8 : (top + end - view) / 2;
+    const by = end - top > view - head() - 16 ? b.bottom - view + 8 : (top + end - view - head()) / 2;
     scrollBy({ top: by, behavior: calm() ? "auto" : "smooth" });
   }
   function paint(quiet         ) {
