@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>C 온라인도매몰 주문(가상 API 시연) | 동네 슈퍼 AI 발주 도우미</title>
+  <meta name="description" content="발주 도우미가 가상의 도매몰 API로 주문을 넣는 과정을 보여 주는 시연 화면입니다. 실제 주문이나 결제는 일어나지 않습니다.">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../css/style.css?v=6">
+  <link rel="stylesheet" href="mall.css?v=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0Q2XYD97K1"></script>
+<script>
+// Leave test visits out of Analytics: local servers, automated browsers, and devices opened once with ?me=1 (?me=0 undoes it).
+(function () {
+  var off = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || navigator.webdriver;
+  try {
+    var me = new URLSearchParams(location.search).get('me');
+    if (me === '1') localStorage.setItem('no-ga', '1');
+    if (me === '0') localStorage.removeItem('no-ga');
+    off = off || localStorage.getItem('no-ga') === '1';
+  } catch (e) {}
+  if (off) window['ga-disable-G-0Q2XYD97K1'] = true;
+})();
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-0Q2XYD97K1', {
+  page_location: location.origin + location.pathname + location.search,
+  allow_google_signals: false,
+  allow_ad_personalization_signals: false
+});
+</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__in">
+      <p class="shop">C 온라인도매몰</p>
+      <p class="notice" role="note"><strong>가상 API 시연 화면</strong> 실제로 없는 도매몰입니다. 주문과 결제는 일어나지 않습니다.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div aria-live="polite">
+        <h1 id="title" class="headline" tabindex="-1"></h1>
+        <p id="state" class="subline"></p>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="orders" aria-label="주문할 품목">
+        <table class="t t--mall">
+          <thead><tr><th scope="col">품목</th><th scope="col" class="num">수량</th><th scope="col" class="num c-price">단가</th><th scope="col" class="num">금액</th></tr></thead>
+          <tbody id="rows"></tbody>
+          <tfoot><tr><th scope="row" colspan="2">배송비 <small>5만 원 이상 무료</small></th><td class="c-price"></td><td class="num" id="ship"></td></tr></tfoot>
+        </table>
+      </section>
+
+      <aside class="sum" aria-label="결제 금액과 주문">
+        <div class="sum__main">
+          <h2 class="sum__k">주문 금액</h2>
+          <p class="sum__v" id="total"></p>
+        </div>
+        <button type="button" class="btn" id="go"></button>
+      </aside>
+
+      <section class="more">
+        <button type="button" class="btn btn--quiet again" id="again" hidden>처음부터 다시 해 보기</button>
+        <details open>
+          <summary><span class="more__t">API가 주고받은 내용</span><span class="more__a">개발자가 보는 화면이에요</span></summary>
+          <div class="more__in">
+            <div class="field scenario"><label for="scenario">시험할 상황</label>
+              <select id="scenario"><option value="ok">정상 접수</option><option value="stock">재고 부족</option><option value="error">서버 응답 없음</option></select></div>
+            <div class="log">
+              <section><h3>요청</h3><pre id="req" tabindex="0"></pre></section>
+              <section><h3>응답</h3><pre id="res" tabindex="0"></pre></section>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <p>품목과 가격은 샘플 데이터이고, API 주소와 응답은 모두 이 화면을 위해 만든 가상의 것입니다. 요청은 브라우저 밖으로 나가지 않습니다.</p>
+      <p><a href="../">발주 도우미로 돌아가기</a></p>
+    </footer>
+  </main>
+
+  <script src="../data/data.js?v=2"></script>
+  <script src="../js/logic.js?v=3"></script>
+  <script src="api.js?v=1"></script>
+  <script src="mall.js?v=1"></script>
+</body>
+</html>

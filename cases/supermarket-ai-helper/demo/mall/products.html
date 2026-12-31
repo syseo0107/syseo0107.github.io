@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>C 온라인도매몰 상품 목록(가상 API 시연) | 동네 슈퍼 AI 발주 도우미</title>
+  <meta name="description" content="발주 도우미가 가상의 도매몰 API로 상품 목록과 가격을 조회하는 과정을 보여 주는 시연 화면입니다. 실제 주문이나 결제는 일어나지 않습니다.">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../css/style.css?v=6">
+  <link rel="stylesheet" href="mall.css?v=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0Q2XYD97K1"></script>
+<script>
+// Leave test visits out of Analytics: local servers, automated browsers, and devices opened once with ?me=1 (?me=0 undoes it).
+(function () {
+  var off = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || navigator.webdriver;
+  try {
+    var me = new URLSearchParams(location.search).get('me');
+    if (me === '1') localStorage.setItem('no-ga', '1');
+    if (me === '0') localStorage.removeItem('no-ga');
+    off = off || localStorage.getItem('no-ga') === '1';
+  } catch (e) {}
+  if (off) window['ga-disable-G-0Q2XYD97K1'] = true;
+})();
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-0Q2XYD97K1', {
+  page_location: location.origin + location.pathname + location.search,
+  allow_google_signals: false,
+  allow_ad_personalization_signals: false
+});
+</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__in">
+      <p class="shop">C 온라인도매몰</p>
+      <p class="notice" role="note"><strong>가상 API 시연 화면</strong> 실제로 없는 도매몰입니다. 주문과 결제는 일어나지 않습니다.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div>
+        <h1 class="headline">상품 목록 조회</h1>
+        <p id="state" class="subline" aria-live="polite"></p>
+      </div>
+      <form class="controls find" id="find" role="search">
+        <div class="field"><label for="q">상품 이름</label><input id="q" type="search" autocomplete="off" placeholder="예: 라면"></div>
+        <div class="field"><label for="category">분류</label><select id="category"><option value="">전체</option></select></div>
+        <button type="submit" class="btn">조회</button>
+      </form>
+    </section>
+
+    <section class="orders" aria-label="조회 결과">
+      <table class="t t--mall">
+        <thead><tr><th scope="col">상품</th><th scope="col" class="c-price">분류</th><th scope="col" class="num">주문 단위</th><th scope="col" class="num">개당 가격</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <section class="more more--page">
+      <details open>
+        <summary><span class="more__t">API가 주고받은 내용</span><span class="more__a">개발자가 보는 화면이에요</span></summary>
+        <div class="more__in">
+          <div class="log">
+            <section><h3>요청</h3><pre id="req" tabindex="0"></pre></section>
+            <section><h3>응답</h3><pre id="res" tabindex="0"></pre></section>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer class="foot">
+      <p>품목과 가격은 샘플 데이터이고, API 주소와 응답은 모두 이 화면을 위해 만든 가상의 것입니다. 요청은 브라우저 밖으로 나가지 않습니다.</p>
+      <p><a href="../">발주 도우미로 돌아가기</a></p>
+    </footer>
+  </main>
+
+  <script src="../data/data.js?v=2"></script>
+  <script src="../js/logic.js?v=3"></script>
+  <script src="api.js?v=1"></script>
+  <script src="products.js?v=1"></script>
+</body>
+</html>

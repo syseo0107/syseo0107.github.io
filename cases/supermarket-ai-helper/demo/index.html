@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://uxdbea.com/cases/supermarket-ai-helper/demo/og.png?v=1">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0Q2XYD97K1"></script>
 <script>
 // Leave test visits out of Analytics: local servers, automated browsers, and devices opened once with ?me=1 (?me=0 undoes it).
@@ -92,8 +92,8 @@ gtag('config', 'G-0Q2XYD97K1', {
           <ul class="sum__list" id="sum-list"></ul>
           <p class="sum__save" id="sum-save"></p>
         </div>
-        <button type="button" class="btn" id="confirm">확인하고 주문 글 만들기</button>
-        <p class="sum__hint">글은 복사만 돼요. 자동으로 보내지 않아요.</p>
+        <button type="button" class="btn" id="confirm">확인하고 주문하기</button>
+        <p class="sum__hint">다음 창에서 공급처마다 따로 주문해요.</p>
       </aside>
 
       <!-- 궁금할 때만 펼쳐 보는 근거 -->
@@ -102,6 +102,12 @@ gtag('config', 'G-0Q2XYD97K1', {
           <summary><span class="more__t">공급처 가격 비교</span><span class="more__a" id="buy-title"></span></summary>
           <div class="more__in">
             <div class="hbars" id="buy-bars"></div>
+            <h3 class="src__t">가격은 이렇게 받아요</h3>
+            <ul class="src">
+              <li><b>A 지역도매상</b><span>주기적으로 오는 엑셀 파일</span><a href="data/price-list-a.xlsx" download="A 지역도매상 단가표.xlsx">12/13 파일 받기</a></li>
+              <li><b>B 식자재마트</b><span>주기적으로 오는 엑셀 파일</span><a href="data/price-list-b.xlsx" download="B 식자재마트 가격 안내.xlsx">12/13 파일 받기</a></li>
+              <li><b>C 온라인도매몰</b><span>상품 목록 API로 조회</span><a href="mall/products.html" target="_blank" rel="opener">상품 목록 보기</a></li>
+            </ul>
             <p class="table-cap">품목별 개당 매입가(원). <b class="is-best">굵은 초록색</b>이 가장 싼 곳이에요.</p>
             <div class="table-wrap" tabindex="0" role="region" aria-label="공급처 가격 비교 표, 옆으로 밀어 볼 수 있어요">
               <table class="t t--price">
@@ -132,7 +138,7 @@ gtag('config', 'G-0Q2XYD97K1', {
     </div>
 
     <footer class="foot">
-      <p>이 화면의 모든 숫자는 <b>샘플 데이터 기준</b>이며 실제 가게의 성과가 아닙니다. 날씨·행사 효과는 가정값이고, 공급처 가격은 가상 데이터입니다. 재고는 12/13 마감 기준입니다.</p>
+      <p>이 화면의 모든 숫자는 <b>샘플 데이터 기준</b>이며 실제 가게의 성과가 아닙니다. 날씨·행사 효과는 가정값이고, 공급처 이름, 연락처, 가격은 가상 데이터입니다. 메일, 문자, 온라인 주문은 시연이며 실제로 나가지 않습니다. 재고는 12/13 마감 기준입니다.</p>
       <p>원본 데이터: <a href="data/receipts.csv">영수증</a> · <a href="data/daily_sales.csv">일별 판매량</a> · <a href="data/inventory.csv">재고</a> · <a href="data/supplier_prices.csv">공급처 가격</a> · <a href="data/conditions.csv">날씨·행사</a></p>
       <p>세종 생활상권 시범을 위해 만든 프로토타입입니다. 만든 과정과 수업 구성은 <a href="https://uxdbea.com/cases/supermarket-ai-helper/">교육 사례 페이지</a>에 정리했어요.
         제출 이후 화면을 고친 개선판이며, 공모전에 제출한 원래 화면은 <a href="/supermarket-ai-helper/">여기</a>에 그대로 있어요.</p>
@@ -140,22 +146,22 @@ gtag('config', 'G-0Q2XYD97K1', {
         </footer>
   </main>
 
-  <!-- 확인을 누르면 주문 글만 따로 보여 줍니다 -->
+  <!-- 확인을 누르면 공급처별 주문만 따로 보여 줍니다 -->
   <dialog class="send" id="send" aria-labelledby="h-send">
     <div class="send__head">
-      <h2 id="h-send">공급처별 주문 글</h2>
+      <h2 id="h-send">공급처별로 주문하기</h2>
       <button type="button" class="btn btn--quiet" id="send-close">닫기</button>
     </div>
     <p class="send__lead" id="send-lead"></p>
     <div class="send__list" id="send-list"></div>
-    <button type="button" class="btn btn--quiet send__all" id="copy">전체 한 번에 복사</button>
+    <button type="button" class="btn btn--quiet send__all" id="copy">주문 내용 모두 복사</button>
   </dialog>
 
   <div class="tip" id="tip" role="tooltip" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/data.js"></script>
+  <script src="data/data.js?v=2"></script>
   <script src="js/logic.js?v=3"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>
