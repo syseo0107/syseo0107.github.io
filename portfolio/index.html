@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서승연 포트폴리오 | 서비스 기획, API 기획, AI 프로덕트</title>
+<meta name="description" content="금융, 가상자산, 이커머스, 제조, 렌터카 시스템을 기획한 서비스 기획자 서승연의 포트폴리오입니다. KIDB, KB국민카드, 카페24, 아워홈 프로젝트와 직접 만든 AI 도구를 소개합니다.">
+<link rel="canonical" href="https://portfolio.uxdbea.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://portfolio.uxdbea.com/">
+<meta property="og:title" content="서승연 포트폴리오 | 서비스 기획, API 기획, AI 프로덕트">
+<meta property="og:description" content="현장 업무를 API와 화면으로 옮기는 서비스 기획자. 기획한 것을 직접 만들어 시험까지 합니다.">
+<meta property="og:image" content="https://portfolio.uxdbea.com/og.png">
+<link rel="icon" href="favicon.svg">
+<style>
+@font-face{font-family:P;src:url(fonts/p.woff2) format("woff2");font-weight:45 920;font-display:swap}
+@font-face{font-family:M;src:url(fonts/m.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--paper:#edf1f5;--card:#fff;--ink:#131a26;--sub:#4a5568;--line:#cbd4df;--cobalt:#1d43d8;--green:#0b7a45;--signal:#4fe39a;--night:#101726}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 P,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--cobalt);text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+.m{font-family:M,P,monospace}
+h1,h2,h3,p,dl,dd,figure,ul{margin:0;padding:0}
+ul{list-style:none}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;padding:8px 16px;z-index:9}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+header b{font-weight:750}
+nav{display:flex;gap:4px}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px}
+nav a:hover{color:var(--cobalt)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:80px 0 64px}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.24;font-weight:800;letter-spacing:-.025em;}h1 span{display:block}
+.hero p.lead{margin-top:24px;font-size:18px;color:var(--sub);max-width:32em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:650;text-decoration:none;border:1.5px solid var(--cobalt);color:var(--cobalt)}
+.btn.f{background:var(--cobalt);color:#fff}
+.btn:hover{background:#1535b3;border-color:#1535b3;color:#fff}
+.con{background:var(--night);color:#dfe6f2;border-radius:12px;padding:24px 28px;font-size:15px;line-height:1.75}
+.con .k{color:#93a3bd;font-size:13.5px}
+.con .q{min-height:5.25em}
+.con .q::before{content:"> ";color:var(--signal)}
+.con .a{margin-top:16px;padding-top:16px;border-top:1px solid #2b3650}
+.con strong{display:block;font:700 20px/1.5 P,sans-serif;color:#fff;margin:2px 0 10px}
+.con .ok{color:var(--signal)}
+.con .note{margin-top:16px;color:#93a3bd;font:400 13.5px/1.6 P,sans-serif}
+.con .note a{color:#b9c8ff}
+.cur{display:inline-block;width:8px;height:1.05em;background:var(--signal);vertical-align:-2px;margin-left:2px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.strip div{padding:28px 24px}
+.strip div+div{border-left:1px solid var(--line)}
+.strip div:first-child{padding-left:0}
+.strip b{display:block;font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.strip span{display:block;margin-top:6px;color:var(--sub);font-size:15.5px;line-height:1.55}
+section{padding:88px 0 0}
+h2{font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.02em}
+.intro{margin-top:10px;color:var(--sub);max-width:40em}
+.case{background:var(--card);border-radius:12px;padding:40px;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.case.t{grid-template-columns:.82fr 1.18fr}
+.slug{color:var(--cobalt);font-size:14px;line-height:1.5}
+h3{font-size:24px;line-height:1.4;font-weight:750;letter-spacing:-.015em;margin-top:6px}
+.case .d{margin-top:12px;color:var(--sub)}
+.case figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+figcaption{margin-top:10px;font-size:14px;color:var(--sub);line-height:1.6}
+dl{display:grid;grid-template-columns:5.2em 1fr;gap:14px 12px;margin-top:22px}
+dt{font-weight:700}
+dd{color:#2a3446}
+.case.t dl{margin-top:0}
+.links{margin-top:22px;display:flex;flex-wrap:wrap;gap:4px 20px}
+.links a{padding:6px 0;font-weight:600}
+.sw{margin-top:24px;display:grid;gap:8px}
+.sw p{border-radius:8px;padding:14px 16px;line-height:1.55}
+.sw span{display:block;font-size:13.5px;font-weight:650;margin-bottom:2px}
+.sw .b{background:#e9edf2;color:#3b4658}
+.sw .af{background:#e2f4ea;color:#0a3d25}
+.sw .af span{color:var(--green)}
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);line-height:1.6}
+th{font-size:14px;color:var(--sub);font-weight:650}
+td:first-child{white-space:nowrap;font-size:14.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+td:nth-child(2){font-weight:700;min-width:8em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two li{padding:13px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.two ul{margin-top:18px}
+.two li span{display:block;color:var(--sub);font-size:15.5px}
+.end{margin-top:96px;background:var(--night);color:#dfe6f2;padding:64px 0}
+.end h2{color:#fff}
+.end p{margin-top:12px;max-width:38em}
+.end .btn{border-color:#b9c8ff;color:#dbe3ff}
+.end .btn.f{background:#fff;color:#1535b3;border-color:#fff}
+.end small{display:block;margin-top:44px;color:#93a3bd;font-size:14px}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;gap:36px;padding:44px 0 40px}
+ .case,.case.t{grid-template-columns:1fr;gap:28px;padding:26px 22px}
+ .strip{grid-template-columns:1fr}.strip div,.strip div:first-child{padding:20px 0}.strip div+div{border-left:0;border-top:1px solid var(--line)}
+ .two{grid-template-columns:1fr;gap:48px}
+ section{padding-top:64px}
+ h2{font-size:26px}h3{font-size:22px}
+ thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:0}
+ .con{padding:22px 20px}
+}
+@media(max-width:420px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}nav a{padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4;margin:14mm 13mm}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:10.5pt;line-height:1.52}
+ .w{width:100%}
+ header,.cta,.skip,.cur{display:none!important}
+ .hero{grid-template-columns:1fr;gap:44px;padding:28mm 0 36px}
+ h1{font-size:36pt}.hero p.lead{font-size:13.5pt;margin-top:20px}
+ .con{font-size:11pt;padding:18px 20px}.con .q{min-height:0}
+ .con .k,.con .note{font-size:10pt}
+ .strip{grid-template-columns:repeat(3,1fr)}.strip div,.strip div:first-child{padding:14px 12px 14px 0}.strip div+div{border-top:0;border-left:1px solid var(--line);padding-left:14px}
+ .strip b{font-size:20pt}.strip span{font-size:10.5pt}
+ section{padding-top:30px}h2{font-size:18pt;break-after:avoid}h3{font-size:14.5pt}
+ .intro{break-after:avoid}
+ .case,.case.t{border:1px solid var(--line);padding:15px 18px;margin-top:10px;gap:20px;break-inside:avoid;grid-template-columns:1.1fr .9fr}
+ .case.t{grid-template-columns:.85fr 1.15fr}
+ #built{break-before:page;padding-top:0}
+ 
+ dl{gap:5px 8px;margin-top:10px;grid-template-columns:4.4em 1fr}.case .d{margin-top:6px}.links{margin-top:8px}.links a{padding:0}.sw{margin-top:10px;gap:6px}.sw p{padding:7px 12px}
+ .slug,figcaption,th,.sw span{font-size:10pt}
+ table{font-size:10.2pt;margin-top:8px}thead{display:table-header-group}tr{display:table-row;break-inside:avoid}td,th{display:table-cell;padding:5px 10px 5px 0;line-height:1.5;border-bottom:1px solid var(--line)}td:first-child{font-size:10pt}
+ .two{grid-template-columns:1fr 1fr;gap:28px}.two ul{margin-top:6px}.two li{padding:4px 0;line-height:1.45;break-inside:avoid}.two li span{font-size:10pt}
+ .p2{break-before:page;padding-top:0}
+ .end{background:none;color:var(--ink);padding:18px 0 0;margin:0;break-inside:avoid}.end h2{color:var(--ink)}.end p{margin-top:4px;max-width:none}.end small{margin-top:4px;color:var(--sub);font-size:10pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header><div class="w"><b>서승연</b><nav aria-label="페이지 안 이동"><a href="#built">직접 제작</a><a href="#client">기업</a><a href="#history">이력</a><a href="#contact">문의</a></nav></div></header>
+<main id="main">
+<div class="w">
+<div class="hero">
+ <div>
+  <h1><span>현장 업무를</span> <span>API와 화면으로 옮기는</span> <span>서비스 기획자 서승연</span></h1>
+  <p class="lead">2014년부터 금융, 가상자산, 이커머스, 제조, 렌터카 분야의 서비스와 API를 기획했습니다. 지금은 AI 개발 도구를 써서 기획한 것을 직접 만들고 시험합니다.</p>
+  <div class="cta"><a class="btn f" href="#contact">프로젝트 문의</a><a class="btn" href="seo-seungyeon-portfolio.pdf">PDF로 받기</a></div>
+ </div>
+ <div class="con m">
+  <div class="k">제조 현장 문서 도우미에 묻기</div>
+  <div class="q"><span id="q">프레스 기계에 들어가는 기름은 얼마나 돌리고 나서 새 걸로 갈아요?</span><i class="cur" aria-hidden="true"></i></div>
+  <div class="a"><div class="k">답</div><strong>2,000시간 가동마다 교체합니다.</strong>
+  <div class="k">근거</div><div><span class="ok">EM-201 개정 2</span> 2.1 정기 점검 &gt; 작동유 관리</div></div>
+  <p class="note">직접 만든 도구의 실제 답변입니다. 문서는 가상 회사의 자료입니다. <a href="https://uxdbea.com/factory-doc-assistant/">체험판 열기</a></p>
+ </div>
+</div>
+<div class="strip">
+ <div><b>28건</b><span>카페24에서 기획한 API. 신규 10건, 개선 18건</span></div>
+ <div><b>13개</b><span>2018년부터 2024년까지 기획한 금융, 커머스, 제조, 모빌리티 프로젝트</span></div>
+ <div><b>4개 → 16개</b><span>문서 도우미가 새 질문 16개 중 맞힌 수. 검색 방식을 고치기 전과 후</span></div>
+</div>
+
+<section id="built">
+ <h2>직접 만든 제품</h2>
+ <p class="intro">문제 정의와 합격 기준은 제가 정하고, 코드는 Claude Code로 작성했습니다. 세 제품 모두 예시 자료로 동작하며 브라우저에서 바로 써 볼 수 있습니다.</p>
+
+ <article class="case">
+  <div>
+   <div class="slug m">2026 / factory-doc-assistant</div>
+   <h3>제조 현장 문서 도우미</h3>
+   <p class="d">현장에서 쓰는 말로 질문하면 작업 문서에서 답을 찾아 근거 조항과 함께 보여 주는 AI 도구입니다.</p>
+   <dl>
+    <dt>문제</dt><dd>현장에서는 "씻는 물"이라고 말하지만 문서에는 다른 용어로 적혀 있어 검색이 되지 않았습니다.</dd>
+    <dt>시험</dt><dd>동의어를 넣자 시험 문항은 만점이 됐습니다. 처음 보는 질문으로 다시 재니 16개 중 4개만 맞았습니다.</dd>
+    <dt>해결</dt><dd>AI가 질문을 문서 용어로 바꾼 뒤 검색하도록 고쳤습니다. 문서에 없는 내용은 찾지 못했다고 답합니다.</dd>
+    <dt>결과</dt><dd>또 다른 새 질문 16개를 모두 맞혔습니다. 가상 문서로 한 번 잰 결과입니다.</dd>
+    <dt>기술</dt><dd>Python, FastAPI, PostgreSQL(pgvector), React, Gemini, n8n, Docker</dd>
+   </dl>
+   <div class="links"><a href="https://uxdbea.com/factory-doc-assistant/">체험판</a><a href="https://github.com/syseo0107/factory-doc-assistant">GitHub 코드와 시험 기록</a></div>
+  </div>
+  <figure><img src="img/factory.webp" width="1100" height="830" alt="볼트 토크가 25 N·m인지 묻는 질문에 32 N·m라고 바로잡고 근거 문서와 조항, 개정 번호를 보여 주는 화면"><figcaption>옛 기준값으로 물으면 최신 개정의 값으로 바로잡고 근거 조항을 보여 줍니다.</figcaption></figure>
+ </article>
+
+ <article class="case">
+  <div>
+   <div class="slug m">2026 / supermarket-ai-helper</div>
+   <h3>동네 슈퍼 발주 도우미</h3>
+   <p class="d">재고와 예상 판매량을 비교해 오늘 주문할 품목과 수량, 가장 싼 공급처를 알려 줍니다. 공공 AI 공모전에 출품한 프로토타입입니다.</p>
+   <dl>
+    <dt>문제</dt><dd>경험으로 발주하면 많이 사서 버리거나 적게 사서 품절이 납니다.</dd>
+    <dt>설계</dt><dd>요일, 날씨, 행사를 반영하는 계산 규칙을 정하고 가정값을 모두 공개했습니다. 외부 AI는 쓰지 않습니다.</dd>
+    <dt>개선</dt><dd>출품한 뒤 화면을 검수해 "오늘 주문할 것" 하나가 먼저 보이도록 고쳤습니다.</dd>
+   </dl>
+   <div class="links"><a href="https://uxdbea.com/cases/supermarket-ai-helper/demo/">체험판</a><a href="https://uxdbea.com/cases/supermarket-ai-helper/">제작 과정</a></div>
+  </div>
+  <figure><img src="img/supermarket.webp" width="1400" height="844" loading="lazy" alt="내일 비 소식에 맞춰 15개 품목 주문을 추천하고 품목별 예상 판매량과 주문 수량을 보여 주는 대시보드"><figcaption>공모전 출품 화면. 숫자는 모두 예시 자료입니다.</figcaption></figure>
+ </article>
+
+ <article class="case">
+  <div>
+   <div class="slug m">2026 / pharmacy-helper</div>
+   <h3>약국 자동화 도우미</h3>
+   <p class="d">도매상 원장과 약국 입고 내역을 맞춰 보고, 반품과 수량, 단가가 다른 건만 골라 보여 주는 웹 프로토타입입니다.</p>
+   <dl>
+    <dt>출발점</dt><dd>약국에서 일하는 분이 정리한 자동화 희망 업무 15가지에서 시작했습니다.</dd>
+    <dt>설계</dt><dd>쓰던 전산은 그대로 두고 내려받은 엑셀을 넣는 방식으로 정했습니다. 금액과 기한은 계산식으로 처리합니다.</dd>
+    <dt>보안</dt><dd>넣은 파일은 브라우저 안에서만 처리하고 밖으로 보내지 않습니다.</dd>
+   </dl>
+   <div class="links"><a href="https://uxdbea.com/cases/pharmacy-helper/">체험판</a></div>
+  </div>
+  <figure><img src="img/pharmacy.webp" width="1280" height="720" loading="lazy" alt="도매상 원장과 입고 내역을 비교해 확인할 건 4건과 차액을 보여 주는 화면"><figcaption>확인할 건만 모아 보여 줍니다. 거래처와 금액은 예시입니다.</figcaption></figure>
+ </article>
+</section>
+
+<section id="client">
+ <h2>기업 프로젝트</h2>
+ <p class="intro">회사 내부 화면과 산출물은 싣지 않고, 맡은 일과 바꾼 점을 글로 정리했습니다.</p>
+
+ <article class="case t">
+  <div><div class="slug m">2024.02 ~ 2024.06 / KIDB</div><h3>차세대 채권중개시스템 구축</h3>
+   <div class="sw"><p class="b"><span>전</span>중개인이 거래 내용을 수기로 확인</p><p class="af"><span>후</span>시스템이 검증하는 업무 흐름으로 설계</p></div></div>
+  <dl><dt>문제</dt><dd>장외 채권은 호가, 체결, 정산으로 데이터가 이어지는데 중간에 사람이 손으로 확인하는 단계가 있었습니다.</dd>
+  <dt>맡은 일</dt><dd>요구사항 정의, 업무 흐름 설계, 화면 설계</dd>
+  <dt>설계</dt><dd>호가부터 정산까지 데이터 흐름을 다시 정의하고, 거래 데이터가 서로 맞아야 하는 조건을 요구사항에 넣었습니다.</dd></dl>
+ </article>
+
+ <article class="case t">
+  <div><div class="slug m">2021.08 ~ 2021.12 / KB국민카드</div><h3>마이데이터 기반 리브메이트 앱 재구축</h3>
+   <div class="sw"><p class="b"><span>다룬 데이터</span>카드, 계좌, 투자 정보</p><p class="af"><span>만든 구조</span>항목별로 동의를 받고 한곳에서 조회</p></div></div>
+  <dl><dt>문제</dt><dd>규제에 맞게 동의를 받으면서도 사용자가 이해하고 쓸 수 있어야 했습니다.</dd>
+  <dt>맡은 일</dt><dd>마이데이터사업부에서 외부 API 상품 기획</dd>
+  <dt>설계</dt><dd>금융 표준 API로 들어오는 데이터의 흐름과 수집 항목별 동의 구조를 설계했습니다. 소비 패턴을 이용한 혜택 추천 요구사항도 정의했습니다.</dd></dl>
+ </article>
+
+ <article class="case t">
+  <div><div class="slug m">2018.07 ~ 2019.11 / 카페24</div><h3>쇼핑몰 Open API 설계와 운영</h3>
+   <div class="sw"><p class="b"><span>전</span>내부 개발자의 말로 쓴 API 문서</p><p class="af"><span>후</span>외부 개발사의 요청에 맞춰 용도별로 다시 쓴 문서</p></div></div>
+  <dl><dt>문제</dt><dd>외부 개발사의 연동 문의를 살펴보니 기능이 아니라 문서가 문제였습니다.</dd>
+  <dt>맡은 일</dt><dd>상품, 주문, 회원 API의 리소스 구조와 정책 정의, 버전 관리 정책 수립</dd>
+  <dt>설계</dt><dd>실제 요청 사례를 기준으로 문서를 다시 쓰고, 인증과 권한 범위를 API 명세와 문서에 함께 넣었습니다.</dd>
+  <dt>결과</dt><dd>외부 파트너가 필요한 API를 스스로 찾아 연동할 수 있게 됐습니다. 신규 API 10건, 기존 API 개선 18건, SDK 4건을 기획했습니다.</dd></dl>
+ </article>
+
+ <article class="case t">
+  <div><div class="slug m">2023.09 ~ 2023.10 / 아워홈</div><h3>품질관리 디지털화와 업무 자동화</h3>
+   <div class="sw"><p class="b"><span>전</span>종이와 엑셀로 품질 점검</p><p class="af"><span>후</span>점검 결과를 자동으로 집계하고 이상을 알려 주는 구조로 설계</p></div></div>
+  <dl><dt>문제</dt><dd>품질 점검을 종이와 엑셀로 하고 있어 결과를 사람이 직접 모아야 했습니다.</dd>
+  <dt>맡은 일</dt><dd>점검 프로세스의 디지털 전환 기획</dd>
+  <dt>설계</dt><dd>점검 결과의 자동 집계와 이상 탐지 리포트 구조를 설계했습니다.</dd></dl>
+ </article>
+</section>
+
+<section id="history" class="p2">
+ <h2>프로젝트 이력</h2>
+ <table>
+ <thead><tr><th>기간</th><th>회사</th><th>프로젝트와 맡은 일</th></tr></thead>
+ <tbody>
+ <tr><td>2024.02 ~ 2024.06</td><td>KIDB</td><td>차세대 채권중개시스템 구축. 데이터 흐름 정의, 화면 설계</td></tr>
+ <tr><td>2023.11 ~ 2024.01</td><td>삼성전자</td><td>한국총괄 판매 이커머스. 채널별 상품, 재고, 가격 연동 구조와 주문 예외 정책 정의</td></tr>
+ <tr><td>2023.09 ~ 2023.10</td><td>아워홈</td><td>품질관리 시스템 디지털화와 업무 자동화</td></tr>
+ <tr><td>2023.01 ~ 2023.03</td><td>SK렌터카</td><td>빌링 시스템 리뉴얼. 장기 렌탈 과금 규칙과 정산 데이터 구조 재설계</td></tr>
+ <tr><td>2023.01 ~ 2023.03</td><td>롯데쇼핑</td><td>무인양품 이커머스 옵션관리 개선. 옵션 데이터 구조와 운영자 화면</td></tr>
+ <tr><td>2022.10 ~ 2022.12</td><td>롯데렌터카</td><td>중고차 거래 플랫폼 구축. 매물, 시세 데이터 구조와 거래 절차 설계</td></tr>
+ <tr><td>2022.07 ~ 2022.09</td><td>코나아이</td><td>마이데이터 활용 이커머스 플랫폼 구축. 데이터 활용 시나리오와 API 연동 구조</td></tr>
+ <tr><td>2022.03 ~ 2022.06</td><td>빗썸</td><td>고객지원 센터 시스템 구축, 거래소 Open API의 시세, 주문, 잔고 응답과 에러 정책 정의</td></tr>
+ <tr><td>2021.08 ~ 2021.12</td><td>KB국민카드</td><td>마이데이터 기반 리브메이트 앱 재구축</td></tr>
+ <tr><td>2021.03 ~ 2021.04</td><td>글로컬라이즈</td><td>글로벌 번역 플랫폼 재구축. 번역 요청, 배정, 검수 흐름 설계</td></tr>
+ <tr><td>2020.08 ~ 2020.11</td><td>포스코ICT</td><td>산업 현장 데이터 기반 AI 서비스 기획. 활용 사례 도출과 결과 화면 설계</td></tr>
+ <tr><td>2020.06 ~ 2020.08</td><td>현대오토에버</td><td>AEM 기반 제네시스 글로벌 사이트 구축. 다국어 콘텐츠 컴포넌트 표준화</td></tr>
+ <tr><td>2018.07 ~ 2019.11</td><td>카페24</td><td>RESTful API 기반 이커머스 생태계 설계와 운영</td></tr>
+ </tbody></table>
+</section>
+
+<section><div class="two">
+ <div><h2>교육</h2><ul>
+  <li>엘리스그룹<span>AI 엔지니어 트랙(2026), TPM 부트캠프 주강사(2024 ~ 2025)</span></li>
+  <li>삼성물산 리조트부문<span>재직자 대상 Gemini 활용 교육(2026)</span></li>
+  <li>구름<span>생성형 AI 활용 프로덕트 디자인과 프론트엔드 개발(2025)</span></li>
+  <li>빗썸, 카페24<span>사내 기획자 대상 Open API 활용 기초(2022, 2019)</span></li>
+  <li>고용노동부 NCS 확인강사<span>인공지능, 정보기술개발, 정보기술전략·계획</span></li>
+ </ul></div>
+ <div><h2>할 수 있는 일</h2><ul>
+  <li>서비스 기획<span>요구사항 정의, PRD, 정책 정의, 사용자 시나리오, 화면 설계</span></li>
+  <li>API 기획<span>리소스 구조, 응답과 에러 정책, 인증과 권한 범위, 외부 개발사용 문서</span></li>
+  <li>AI 프로덕트<span>LangChain, RAG, 벡터DB, ChatGPT API, Claude API, n8n</span></li>
+  <li>데이터<span>SQL, Python(pandas, numpy), 지표 설계</span></li>
+  <li>도구<span>Figma, Notion, Jira, GitHub, Claude Code, Cursor</span></li>
+ </ul></div>
+</div></section>
+</div>
+<div class="end" id="contact"><div class="w">
+ <h2>프로젝트를 함께할 기획자를 찾으신다면</h2>
+ <p>상주와 원격 모두 가능합니다. 풀려는 문제와 일정을 알려 주시면 맡을 수 있는 범위부터 말씀드리겠습니다.</p>
+ <div class="cta"><a class="btn f" href="https://uxdbea.com/#contact">문의 남기기</a><a class="btn" href="https://github.com/syseo0107">GitHub</a></div>
+ <small>서승연 · portfolio.uxdbea.com</small>
+</div></div>
+</main>
+<script>
+(function(){var q=document.getElementById('q');if(!q||matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('print').matches)return;
+var t=q.textContent,i=0;q.setAttribute('aria-label',t);q.textContent='';
+var id=setInterval(function(){q.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(id)},38);
+addEventListener('beforeprint',function(){clearInterval(id);q.textContent=t})})();
+</script>
+</body></html>
